@@ -247,21 +247,54 @@ journalctl -u vimchallenge-web -n 50 --no-pager | grep 'sign-in/email' | tail -1
 Google sign-in needs HTTPS (or `localhost`), so it does not work on such a test; GitHub does, with a
 callback on the test address.
 
+Without a proxy in front, the web app takes a visitor's address from `X-Forwarded-For`, which the
+visitor may send themselves. On such a test, the check *forged client-address headers* therefore
+warns: anyone on the network could escape the rate limits. Behind the tunnel `CLIENT_IP_HEADER`
+closes it, which the same check confirms through the public address.
+
 ## Releases
 
-New release of `main` (or another branch or tag as the argument), then restart onto it:
+New release of `main` (or another branch or tag as the argument), then restart onto it and check it:
 
 ```bash
 sudo -u vimchallenge -H bash ~vimchallenge/current/deploy/release.sh
 systemctl restart vimchallenge-judge vimchallenge-web
-curl -s localhost:3100/api/health        # the new commit
+sudo -u vimchallenge -H bash ~vimchallenge/current/deploy/check.sh
 ```
+
+`check.sh` runs the release's checks (next section) and ends with *passed its checks* or with the
+rollback to run.
 
 A failed build leaves `~/current` unchanged and prints where the broken release is. Before switching,
 the script copies the database to `/var/backups/vimchallenge` (a failed copy stops the release). It
 keeps the two newest releases and never deletes one a running service still works in. When a
 release changes `deploy/systemd/`, copy the changed files again as in step 4 and run
 `systemctl daemon-reload` before the restart.
+
+### Checking a release
+
+`deploy/check.sh` runs `packages/deploycheck` twice: against the services on this host
+(`127.0.0.1:3100`, the judge on `127.0.0.1:3101`), then through the public address from the web
+unit's `PUBLIC_URL` (the tunnel, or the network on a test server). It takes about a minute:
+
+| Group | What it checks |
+|---|---|
+| Functional | `/api/health` (judge up, database answers, the commit of `~/current`); every page renders: the main pages, each task and its variants, each lesson and its first exercise, each leaderboard period; 404s; language redirects; static files cached for good; the judge passes, fails, refuses old versions and stops a run at its time limit; every text of every task passes on the judge (on the host only); the daily set is out and hides its tasks; two guests play a room round by round, over the event stream, to the end. |
+| Security | Headers on every page (CSP with a fresh nonce on every script, no `unsafe-eval`, `frame-ancestors 'none'`, `X-Frame-Options`, `nosniff`, HSTS on HTTPS) and on the API (JSON, `no-store`); no CORS; cookie flags (`HttpOnly`, `SameSite`, `Secure` and `__Host-` on HTTPS); every write refuses another Origin, `null`, none, and a look-alike; JSON endpoints refuse other content types; actions without an identity; outsiders in a room; names with markup; body limits (declared and chunked), malformed JSON, the judge's key cap; open redirects after sign-in; a forged Host; OAuth callbacks and email links with forged state; reflected text escaped; no stack traces, paths or secrets in errors; no files outside the app (`.env`, `.git`, the database, `..`); no source maps or development endpoints; methods; the judge port closed to the network; HTTP to HTTPS; the judge's rate limit, also with forged `X-Forwarded-For`, `CF-Connecting-IP` and the like (through the public address only). |
+
+Each check prints `PASS`, `FAIL`, `WARN` (worth a look, not a reason to roll back) or `SKIP` with the
+reason (HSTS over HTTP, the network checks on the host). The script exits with 1 when one failed,
+and keeps each run's results as JSON in `~vimchallenge/checks/`. Options after the script go to
+`run.ts`: `--only security`, `--grep cookie`, `--no-rate-limits`.
+
+The checks leave one finished room of two guests (the site deletes it after a week) and use up the
+judge's allowance of the host's address for about a minute. From another machine, e.g. a test server:
+
+```bash
+node --disable-warning=ExperimentalWarning packages/deploycheck/src/run.ts --url http://test-box:3100 --release <commit>
+```
+
+CI runs the same checks on every push against the built site on `localhost`.
 
 ### Rolling back
 
