@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { AuthContext } from '../lib/auth/context.ts';
 import type { Watcher } from '../lib/rooms/hub.ts';
 import { createRoom, roomAction, roomEvents, roomState } from '../lib/rooms/routes.ts';
+import { StreamPlaces } from '../lib/rooms/streams.ts';
 
 const SITE = 'https://vimchallenge.test';
 let clients = 0;
@@ -164,5 +165,57 @@ describe('rooms over HTTP', () => {
     expect(new TextDecoder().decode((await reader.read()).value)).toBe('event: gone\ndata: {}\n\n');
     abort.abort();
     expect((await reader.read()).done).toBe(true);
+  });
+
+  it('caps the event streams per client address and per room, and frees a place when one closes', async () => {
+    const { s, alice, bob, code } = await twoPlayers();
+    const places = new StreamPlaces({ perClient: 2, perRoom: 3, total: 10 });
+    const ctx = { ...s.ctx, streams: places };
+    const open = (who: typeof alice, signal?: AbortSignal) =>
+      roomEvents(new Request(`${SITE}/api/rooms/${code}/events`, { headers: who.get('/').headers, signal }), ctx, code, () => () => {});
+
+    const first = new AbortController();
+    expect(open(alice, first.signal).status).toBe(200);
+    expect(open(alice).status).toBe(200);
+    const refused = open(alice);
+    expect(refused.status).toBe(429);
+    expect(await refused.json()).toEqual({ error: 'too-many-streams' });
+    // Another address gets the room's last place.
+    expect(open(bob).status).toBe(200);
+    expect(open(bob).status).toBe(429);
+    expect(places.size).toBe(3);
+
+    first.abort();
+    expect(places.size).toBe(2);
+    expect(open(alice).status).toBe(200);
+    // A room that does not exist takes no place.
+    const missing = roomEvents(new Request(`${SITE}/api/rooms/nosuchroom/events`, { headers: bob.get('/').headers }), ctx, 'nosuchroom', () => () => {});
+    expect(missing.status).toBe(404);
+    expect(places.size).toBe(3);
+  });
+
+  it('gives the place back when the request was gone before the stream started', async () => {
+    const { s, alice, code } = await twoPlayers();
+    const places = new StreamPlaces({ perClient: 1, perRoom: 1, total: 1 });
+    const gone = new AbortController();
+    gone.abort();
+    const res = roomEvents(new Request(`${SITE}/api/rooms/${code}/events`, { headers: alice.get('/').headers, signal: gone.signal }), { ...s.ctx, streams: places }, code, () => () => {});
+    expect(res.status).toBe(200);
+    expect(places.size).toBe(0);
+  });
+});
+
+describe('StreamPlaces', () => {
+  it('stops at the total, and a place given back twice counts once', () => {
+    const places = new StreamPlaces({ perClient: 5, perRoom: 5, total: 2 });
+    const a = places.take('1', 'r1');
+    expect(places.take('2', 'r2')).not.toHaveProperty('full');
+    expect(places.take('3', 'r3')).toEqual({ full: 'total' });
+    if ('full' in a) throw new Error('no place');
+    a.release();
+    a.release();
+    expect(places.size).toBe(1);
+    expect(places.take('3', 'r3')).not.toHaveProperty('full');
+    expect(places.take('4', 'r4')).toEqual({ full: 'total' });
   });
 });

@@ -4,10 +4,17 @@
 export const sessionCookie = (secure: boolean) => (secure ? '__Host-vc_session' : 'vc_session');
 export const flowCookie = (secure: boolean) => (secure ? '__Host-vc_oauth' : 'vc_oauth');
 
+/** A cookie's value; one that is not valid percent-encoding counts as none (this site sets none like it). */
 export function readCookie(headers: Headers, name: string): string | undefined {
   for (const part of (headers.get('cookie') ?? '').split(';')) {
     const eq = part.indexOf('=');
-    if (eq > 0 && part.slice(0, eq).trim() === name) return decodeURIComponent(part.slice(eq + 1).trim());
+    if (eq > 0 && part.slice(0, eq).trim() === name) {
+      try {
+        return decodeURIComponent(part.slice(eq + 1).trim());
+      } catch {
+        return undefined;
+      }
+    }
   }
   return undefined;
 }

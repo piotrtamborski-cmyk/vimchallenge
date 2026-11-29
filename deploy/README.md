@@ -409,7 +409,7 @@ so it shows the change at once; there is nothing to restart.
 | Backups | `systemctl list-timers vimchallenge-backup.timer`, `journalctl -u vimchallenge-backup -n 5` | a copy every hour, none `failed` |
 | Errors | `journalctl -u vimchallenge-web -u vimchallenge-judge -p warning --since -1h` | judge timeouts, sign-in failures, database errors |
 | Check times | the judge's log lines (time per request) | most well under 500 ms |
-| Open connections | `ss -tn state established '( sport = :3100 )' \| wc -l` | about one per open room or daily page |
+| Open connections | `ss -tn state established '( sport = :3100 )' \| wc -l` | about one per open room or daily page; room streams stop at 1000 (`ROOM_STREAMS_TOTAL`) |
 
 ## Load test
 
@@ -489,6 +489,7 @@ Environment=JUDGE_WORKERS=2
 | web | `JUDGE_URL` | `http://127.0.0.1:3101` | Where the web app finds the judge. |
 | web | `CLIENT_IP_HEADER` | `cf-connecting-ip` | Header with the visitor's address, for the rate limits. |
 | web | `JUDGE_RATE_BURST`, `JUDGE_RATE_PER_MINUTE` | `20`, `30` | Checks per visitor address on `/api/judge`. |
+| web | `ROOM_STREAMS_PER_CLIENT`, `ROOM_STREAMS_TOTAL` | `50`, `1000` | Room event streams open at once per visitor address and in all (each holds about 0.1 MB); a room takes 64. A page refused one asks for the room every 4 seconds instead. Raise the first for a school behind one address. |
 | web | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `RESEND_API_KEY`, `MAIL_FROM` | in `/etc/vimchallenge/web.env` | Sign-in methods (step 6). |
 | web | `MAIL_TO_LOG` | unset | `1` on a test server without Resend: sign-in links go to the journal instead of an inbox. Ignored when `PUBLIC_URL` is `https`: whoever reads the log could sign in as anyone. |
 

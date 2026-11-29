@@ -13,12 +13,15 @@ import { forbidden, sameOrigin } from '../origin.ts';
 import { clientKey, RateLimiter } from '../rate-limit.ts';
 import type { Watcher } from './hub.ts';
 import { playerOf, playerOrGuest } from './player.ts';
+import { StreamPlaces } from './streams.ts';
 
 export interface RoomsRouteContext {
   auth: AuthContext;
   rooms: Rooms;
   /** Something in the room changed: tell the pages watching it. */
   notify: (code: string) => void;
+  /** Places for event streams; tests pass their own, with small caps. */
+  streams?: StreamPlaces;
 }
 
 /** New rooms per client address: 5 at once, then 20 an hour. */
@@ -29,6 +32,17 @@ const joining = new RateLimiter({ burst: 20, perMinute: 30, maxClients: 50_000 }
 const packets = new RateLimiter({ burst: 40, perMinute: 600, maxClients: 50_000 });
 /** Other actions per player (checks, ready, skip). */
 const actions = new RateLimiter({ burst: 20, perMinute: 60, maxClients: 50_000 });
+/** New event streams per client address: a class behind one address reconnecting at once fits. */
+const connecting = new RateLimiter({ burst: 60, perMinute: 60, maxClients: 50_000 });
+/**
+ * Event streams open at once (ROOM_STREAMS_PER_CLIENT, ROOM_STREAMS_TOTAL). A page refused a
+ * stream follows the room by asking for it every few seconds instead.
+ */
+const streams = new StreamPlaces({
+  perClient: Number(process.env.ROOM_STREAMS_PER_CLIENT) || 50,
+  perRoom: 64,
+  total: Number(process.env.ROOM_STREAMS_TOTAL) || 1000,
+});
 
 const MAX_FORM_BYTES = 4_096;
 const MAX_JSON_BYTES = 128 * 1024;
@@ -149,10 +163,18 @@ export async function roomAction(request: Request, ctx: RoomsRouteContext, code:
  * whenever it changes (by `subscribe`, which reads the room once for all its pages) and every 20
  * seconds. The 20-second message marks the player present and keeps the connection open through
  * proxies; a change sent to everyone does not write anything.
+ *
+ * Each stream takes a place (`StreamPlaces`) until it closes; with none free the answer is 429,
+ * and the page asks for the room every few seconds instead.
  */
 export function roomEvents(request: Request, ctx: RoomsRouteContext, code: string, subscribe: (code: string, watcher: Watcher) => () => void): Response {
+  const address = client(request);
+  const rate = connecting.take(address);
+  if (!rate.allowed) return tooMany(rate.retryAfterSeconds);
   const { player } = playerOf(request.headers, ctx.auth);
   if (!ctx.rooms.view(code, player)) return json(404, { error: 'not-found' });
+  const place = (ctx.streams ?? streams).take(address, code);
+  if ('full' in place) return json(429, { error: 'too-many-streams' }, { 'retry-after': '60' });
   const encoder = new TextEncoder();
   // The room in the language this page was opened in.
   const content = contentFor(requestLang(request.headers));
@@ -182,6 +204,7 @@ export function roomEvents(request: Request, ctx: RoomsRouteContext, code: strin
       stop = () => {
         if (!open) return;
         open = false;
+        place.release();
         clearInterval(heartbeat);
         unsubscribe();
         try {
@@ -191,6 +214,8 @@ export function roomEvents(request: Request, ctx: RoomsRouteContext, code: strin
         }
       };
       request.signal.addEventListener('abort', stop);
+      // Gone before the stream started: give the place back at once.
+      if (request.signal.aborted) return stop();
       beat();
       // Others see this player present again.
       ctx.notify(code);
