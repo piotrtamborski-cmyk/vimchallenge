@@ -19,7 +19,8 @@
     "judge": "npm run -w @vimchallenge/judge start",
     "build": "npm run -w @vimchallenge/web build",
     "deploycheck": "npm run -s -w @vimchallenge/deploycheck check --",
-    "conformance:browser": "npm run -w @vimchallenge/conformance browser --"
+    "conformance:browser": "npm run -w @vimchallenge/conformance browser --",
+    "i18n": "node packages/tasks/src/i18n-tool.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

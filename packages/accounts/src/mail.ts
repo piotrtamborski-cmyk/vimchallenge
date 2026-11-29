@@ -36,21 +36,28 @@ export function logMailer(log: (line: string) => void = console.log): Mailer {
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+/** The words of the sign-in message, in the reader's language (the site passes them). */
+export interface MailWords {
+  signIn: { subject: string; intro: string; button: string };
+  add: { subject: string; intro: string; button: string };
+  /** Under the link: how long it works, and what to do if it was not asked for. */
+  note: string;
+}
+
+export const ENGLISH_MAIL: MailWords = {
+  signIn: { subject: 'Sign in to vimchallenge', intro: 'Open this link to sign in to vimchallenge:', button: 'Sign in' },
+  add: {
+    subject: 'Add your email address to vimchallenge',
+    intro: 'Open this link to add this address to your vimchallenge account:',
+    button: 'Add address',
+  },
+  note: 'The link works once and expires in 15 minutes. If you didn’t ask for it, ignore this message: nothing happens unless the link is opened.',
+};
+
 /** The message with a sign-in link, or with a link that adds the address to an account. */
-export function signInMail(to: string, url: string, adding: boolean): Mail {
-  const action = adding ? 'add this address to your vimchallenge account' : 'sign in to vimchallenge';
-  const subject = adding ? 'Add your email address to vimchallenge' : 'Sign in to vimchallenge';
-  const text = [
-    `Open this link to ${action}:`,
-    '',
-    url,
-    '',
-    'The link works once and expires in 15 minutes. If you didn’t ask for it, ignore this message: nothing happens unless the link is opened.',
-  ].join('\n');
-  const html = [
-    `<p>Open this link to ${escape(action)}:</p>`,
-    `<p><a href="${escape(url)}">${escape(adding ? 'Add the address' : 'Sign in')}</a></p>`,
-    '<p>The link works once and expires in 15 minutes. If you didn’t ask for it, ignore this message: nothing happens unless the link is opened.</p>',
-  ].join('\n');
-  return { to, subject, text, html };
+export function signInMail(to: string, url: string, adding: boolean, words: MailWords = ENGLISH_MAIL): Mail {
+  const w = adding ? words.add : words.signIn;
+  const text = [w.intro, '', url, '', words.note].join('\n');
+  const html = [`<p>${escape(w.intro)}</p>`, `<p><a href="${escape(url)}">${escape(w.button)}</a></p>`, `<p>${escape(words.note)}</p>`].join('\n');
+  return { to, subject: w.subject, text, html };
 }

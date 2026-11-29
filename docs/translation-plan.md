@@ -353,6 +353,11 @@ spacja”.
 
 ## 6. Etapy
 
+> **Stan 2026-11-28:** etap 2 jest zrobiony na gałęzi `claude/i18n-content`: pliki `packages/tasks/i18n/{lang}.json`,
+> tłumaczenie stron, widoków pokoju i wyzwania dnia (JSON i SSE, według cookie `vc_lang`), e-mail w języku gracza, testy
+> backticków i nieaktualności oraz `npm run i18n -- status|todo`. Etykiety niezaliczonych kroków z serwera strona
+> dopasowuje do swojej wersji kroku, więc serwer nie musi znać języka.
+>
 > **Stan 2026-11-27:** etap 1 jest zrobiony na gałęzi `claude/i18n-infrastructure` (opis w README, sekcja
 > *Languages*). Różnica względem planu: adresy angielskie przepisuje na `/en/…` nie proxy, tylko `rewrites` w
 > `next.config.ts`. Przepisanie z proxy na `localhost` Next traktuje jak cudzą stronę, gdy serwer słucha na

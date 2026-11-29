@@ -1,5 +1,5 @@
 import { NAME_MAX, NAME_MIN, type Identity } from '@vimchallenge/accounts';
-import { taskById, tasks, textCount } from '@vimchallenge/tasks';
+import { tasks, textCount } from '@vimchallenge/tasks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -21,7 +21,7 @@ const b = (text: React.ReactNode) => <strong className="text-ink">{text}</strong
 
 export default async function AccountPage({ params, searchParams }: Props) {
   const i = i18nFor((await params).lang);
-  const { m, t, href } = i;
+  const { m, t, href, content } = i;
   const a = m.account;
   const user = await currentUser();
   if (!user) redirect(`${href('/sign-in')}?next=${encodeURIComponent(href('/account'))}`);
@@ -80,7 +80,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
                   <tr key={task.id} className="border-t border-line">
                     <td className="py-2 pr-4">
                       <Link href={href(`/tasks/${task.id}`)} className="underline">
-                        {task.title}
+                        {content.taskTitle(task.id)}
                       </Link>
                     </td>
                     <td className="py-2 pr-4 font-mono">{p.best}</td>
@@ -99,7 +99,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
               {history.map((s) => (
                 <li key={`${s.solvedAt}-${s.taskId}-${s.text}`}>
                   <span className="font-mono text-muted">{i.utc(s.solvedAt)}</span> ·{' '}
-                  {t(a.recentItem, { task: taskById(s.taskId)?.title ?? s.taskId, text: s.text, keys: t(m.common.keys, { n: s.keys }) })}
+                  {t(a.recentItem, { task: content.taskTitle(s.taskId), text: s.text, keys: t(m.common.keys, { n: s.keys }) })}
                 </li>
               ))}
             </ul>

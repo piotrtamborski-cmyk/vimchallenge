@@ -8,7 +8,8 @@
  */
 import { authorizeUrl, exchange, normalEmail, OAuthError, signInMail, SESSION_MAX_MS, type OAuthProvider, type Provider } from '@vimchallenge/accounts';
 import { readBody } from '../body.ts';
-import { LANG_NAMES, splitLang } from '../i18n/locales.ts';
+import { LANG_NAMES, localePath, requestLang, splitLang } from '../i18n/locales.ts';
+import { messagesFor } from '../i18n/messages/index.ts';
 import { forbidden, sameOrigin } from '../origin.ts';
 import { clientKey, RateLimiter } from '../rate-limit.ts';
 import { clearCookie, flowCookie, readCookie, sessionCookie, setCookie } from './cookies.ts';
@@ -157,9 +158,11 @@ export async function requestEmailLink(request: Request, ctx: AuthContext): Prom
   if (ctx.accounts.emailLinksWithin(email, HOUR) >= EMAIL_LINKS_PER_HOUR) return fail('email-limit');
 
   const token = ctx.accounts.createEmailLink(email, { linkTo: user?.id, returnTo });
-  const url = new URL(`/sign-in/email?token=${token}`, ctx.config.publicUrl).toString();
+  // In the language the player asked in, and leading back to it.
+  const lang = requestLang(request.headers);
+  const url = new URL(localePath(lang, `/sign-in/email?token=${token}`), ctx.config.publicUrl).toString();
   try {
-    await ctx.config.mailer(signInMail(email, url, link));
+    await ctx.config.mailer(signInMail(email, url, link, messagesFor(lang).mail));
   } catch (err) {
     console.error(`sign-in email not sent: ${(err as Error).message}`);
     return fail('email-failed');

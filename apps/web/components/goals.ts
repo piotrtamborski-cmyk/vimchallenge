@@ -2,7 +2,7 @@
  * Words for what the editor shows and for goals a run has not met yet, in the player's terms.
  * Mode names stay as Vim shows them (`-- INSERT --`), in every language.
  */
-import type { GoalFailure, Pos, StepGoal } from '@vimchallenge/engine';
+import { sameValue, type Expected, type GoalFailure, type Pos, type StepGoal } from '@vimchallenge/engine';
 import type { Rejection } from '@vimchallenge/engine/browser';
 import type { I18n } from '@/lib/i18n/i18n';
 import type { ClientMessages } from '@/lib/i18n/messages';
@@ -54,4 +54,18 @@ export function rejectionText(r: Rejection, i: I18n<ClientMessages>): string {
 /** Why the server's judge did not confirm a solve, or could not check it. */
 export function serverCheckText(reason: NotConfirmed | Unavailable, i: I18n<ClientMessages>, wait?: number): string {
   return i.t(i.m.serverCheck[reason], { n: wait ?? 60 });
+}
+
+/**
+ * Unmet goals from the server's judge, with each missing step's label as the page shows it: the
+ * server sends the step in English, the page has the task in its language. Steps are matched on
+ * everything but the label.
+ */
+export function withPageLabels(failures: GoalFailure[], expected: Expected): GoalFailure[] {
+  const bare = (s: StepGoal) => ({ ...s, label: '' });
+  return failures.map((f) => {
+    if (f.field !== 'steps') return f;
+    const step = expected.steps?.find((s) => sameValue(bare(s), bare(f.want as StepGoal)));
+    return step ? { ...f, want: step } : f;
+  });
 }

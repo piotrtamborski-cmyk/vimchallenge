@@ -121,3 +121,16 @@ export function englishRewrites() {
     { source: `/:path((?!(?:${codes})(?:/|$)|api(?:/|$)|_next/|__next|.*\\.).+)`, destination: `/${DEFAULT_LANG}/:path` },
   ];
 }
+
+/**
+ * The language of a request to the API: the one the browser last used on this site (the proxy
+ * keeps the cookie up to date on every page), or English.
+ */
+export function requestLang(headers: Headers): string {
+  const cookie = headers.get('cookie') ?? '';
+  const value = cookie
+    .split(';')
+    .map((c) => c.trim().split('='))
+    .find(([name]) => name === LANG_COOKIE)?.[1];
+  return isLang(value) ? value : DEFAULT_LANG;
+}

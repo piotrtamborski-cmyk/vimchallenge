@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TasksPage({ params }: Props) {
-  const { m, t, href } = await pageI18n(params);
+  const { m, t, href, content } = await pageI18n(params);
   const solved = await solvedTasks();
   return (
     <div className="space-y-6">
@@ -22,7 +22,7 @@ export default async function TasksPage({ params }: Props) {
           <li key={task.id}>
             <Link href={href(`/tasks/${task.id}`)} className="flex h-full gap-3 rounded-lg border border-line bg-panel p-4 hover:border-accent">
               <span className="font-mono text-muted">{String(i + 1).padStart(2, '0')}</span>
-              <span className="font-semibold">{task.title}</span>
+              <span className="font-semibold">{content.taskTitle(task.id)}</span>
               {solved.has(task.id) && (
                 <span className="ml-auto text-good" title={m.tasks.solved}>
                   ✓<span className="sr-only"> {m.tasks.solved}</span>

@@ -12,7 +12,7 @@ import { REJECT_REASON } from '@/lib/server-check';
 import type { AttemptStatus, CheckResult, TaskView } from '@vimchallenge/rooms';
 import { score } from '@vimchallenge/rooms/scoring';
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { describe, modeLabel, notation, rejectionText, serverCheckText } from './goals';
+import { describe, modeLabel, notation, rejectionText, serverCheckText, withPageLabels } from './goals';
 import { useI18n } from './I18n';
 import { useNonce } from './Nonce';
 import { CodeText, Prompt } from './Prompt';
@@ -115,7 +115,7 @@ export function TimedTask({ task, mine, startsAt, deadline, base, referenceMs, n
       editor.current = null;
       onDone?.();
     } else if ('result' in res && res.result === 'failed') {
-      setFailures(res.failures);
+      setFailures(withPageLabels(res.failures, task.expected));
       setMessage(null);
     } else if ('result' in res && res.result === 'error' && res.error === 'missing-keys') {
       sent.current = res.have ?? 0;

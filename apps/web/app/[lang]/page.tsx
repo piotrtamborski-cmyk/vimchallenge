@@ -7,7 +7,7 @@ import { taskLessons } from '@/lib/lesson-links';
 type Props = { params: Promise<{ lang: string }> };
 
 export default async function Home({ params }: Props) {
-  const { m, t, href } = await pageI18n(params);
+  const { m, t, href, content } = await pageI18n(params);
   const first = tasks[0]!;
   const second = tasks[1];
   return (
@@ -17,10 +17,10 @@ export default async function Home({ params }: Props) {
         <p className="text-lg text-muted">{m.home.intro}</p>
       </div>
       <TaskPlayer
-        task={first}
+        task={content.task(first, 1)}
         text={{ n: 1, count: textCount(first), nextHref: href(`/tasks/${first.id}?text=2`) }}
         next={second ? { href: href(`/tasks/${second.id}`), label: m.home.nextTask } : undefined}
-        lessons={taskLessons(first.id, undefined, href)}
+        lessons={taskLessons(first.id, undefined, href, content.lessonTitle)}
         autofocus={false}
       />
       <p className="flex flex-wrap gap-x-6 gap-y-2">

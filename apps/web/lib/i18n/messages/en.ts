@@ -445,6 +445,16 @@ export const en = {
     addButton: 'Add address',
     signInButton: 'Sign in',
   },
+  /** The email with a sign-in link (`MailWords` in @vimchallenge/accounts). */
+  mail: {
+    signIn: { subject: 'Sign in to vimchallenge', intro: 'Open this link to sign in to vimchallenge:', button: 'Sign in' },
+    add: {
+      subject: 'Add your email address to vimchallenge',
+      intro: 'Open this link to add this address to your vimchallenge account:',
+      button: 'Add address',
+    },
+    note: 'The link works once and expires in 15 minutes. If you didn’t ask for it, ignore this message: nothing happens unless the link is opened.',
+  },
   privacy: {
     title: 'Privacy',
     guestTitle: 'Playing without an account',

@@ -209,12 +209,24 @@ and the proxy adds the player's language.
 
 The interface's text is in `apps/web/lib/i18n/messages/en.ts`: places are `{name}`, links `<tag>…</tag>`,
 plurals one form per CLDR category, filled with `Intl` (numbers, dates and lists in the language's
-way). Lessons and tasks are still English only (`docs/translation-plan.md`, stage 2). To add a
-language, add `messages/xx.ts` with the shape of `en.ts` (TypeScript checks it), register it in
-`messages/index.ts` and put its code in `LANGS` (`apps/web/lib/i18n/locales.ts`);
+way). To add a language, add `messages/xx.ts` with the shape of `en.ts` (TypeScript checks it),
+register it in `messages/index.ts` and put its code in `LANGS` (`apps/web/lib/i18n/locales.ts`);
 `apps/web/test/i18n.test.ts` checks that every message keeps English's places, tags and code. In
 development `/xx/…` shows a pseudo language (every message accented and a third longer), which
 shows text left out of the dictionary and layouts too tight for longer languages.
+
+Lessons and tasks are translated in `packages/tasks/i18n/{lang}.json` (imported in
+`packages/tasks/src/i18n.ts`): only words, that is a task's title, each text's prompt and its step
+labels, and a lesson's section, title, summary, paragraphs and key descriptions. The text in the
+editor, the keys, the goals and the task versions are the same in every language, so the judge,
+the daily challenge and rooms are the same for everyone. Pages, room and daily views (JSON and
+events, in the language of the player's `vc_lang` cookie) and the sign-in email use the
+translation; a missing step the judge sends back gets the page's label by matching the step. Each
+entry keeps `source`, a hash of the English it was made from: when the English changes, the entry
+is stale and the English shows until it is translated again. `npm run i18n -- status [lang]` lists
+what is current, stale or missing; `npm run i18n -- todo <lang>` prints what needs translating, with
+the texts and keys the prompts talk about. The tests check that every file lines up with the bank
+and keeps Vim notation in backticks exactly.
 
 ## Content Security Policy
 

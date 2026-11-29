@@ -1,4 +1,4 @@
-import { lessonById, nextLesson, taskById } from '@vimchallenge/tasks';
+import { lessonById, nextLesson } from '@vimchallenge/tasks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -10,16 +10,19 @@ type Props = { params: Promise<{ lang: string; id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, id } = await params;
-  const lesson = lessonById(id);
-  return { title: lesson?.title ?? i18nFor(lang).m.lesson.notFound, description: lesson?.summary.replaceAll('`', '') };
+  const i = i18nFor(lang);
+  const found = lessonById(id);
+  const lesson = found && i.content.lesson(found);
+  return { title: lesson?.title ?? i.m.lesson.notFound, description: lesson?.summary.replaceAll('`', '') };
 }
 
 export default async function LessonPage({ params }: Props) {
   const { lang, id } = await params;
   const i = i18nFor(lang);
-  const { m, href } = i;
-  const lesson = lessonById(id);
-  if (!lesson) notFound();
+  const { m, href, content } = i;
+  const found = lessonById(id);
+  if (!found) notFound();
+  const lesson = content.lesson(found);
   const next = nextLesson(lesson.id);
   const first = lesson.tasks[0]!;
   return (
@@ -40,7 +43,7 @@ export default async function LessonPage({ params }: Props) {
             {i.rich(m.lesson.buildsOn, {
               lessons: linkList(
                 i,
-                lesson.requires.map((r) => ({ href: href(`/lessons/${r}`), title: lessonById(r)?.title ?? r })),
+                lesson.requires.map((r) => ({ href: href(`/lessons/${r}`), title: content.lessonTitle(r) })),
               ),
             })}
           </p>
@@ -81,7 +84,7 @@ export default async function LessonPage({ params }: Props) {
           {lesson.tasks.map((taskId) => (
             <li key={taskId}>
               <Link href={href(`/lessons/${lesson.id}/${taskId}`)} className="underline">
-                {taskById(taskId)?.title}
+                {content.taskTitle(taskId)}
               </Link>
             </li>
           ))}
@@ -92,7 +95,7 @@ export default async function LessonPage({ params }: Props) {
           </Link>
           {next && (
             <Link href={href(`/lessons/${next.id}`)} className="py-2 underline">
-              {i.t(m.lesson.next, { title: next.title })}
+              {i.t(m.lesson.next, { title: content.lessonTitle(next.id) })}
             </Link>
           )}
         </p>
