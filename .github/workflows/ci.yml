@@ -31,7 +31,9 @@ jobs:
       - name: Deployment checks against the built site
         run: |
           PORT=3101 npm run -s judge > "$RUNNER_TEMP/judge.log" 2>&1 &
-          (cd apps/web && DATABASE_PATH="$RUNNER_TEMP/vc/accounts.db" npx next start -p 3100 > "$RUNNER_TEMP/web.log" 2>&1 &)
+          # As the web unit starts it (deploy/systemd/vimchallenge-web.service).
+          (cd apps/web && DATABASE_PATH="$RUNNER_TEMP/vc/accounts.db" node --disable-warning=ExperimentalWarning \
+            --import ../../deploy/request-guard.ts ../../node_modules/next/dist/bin/next start -p 3100 > "$RUNNER_TEMP/web.log" 2>&1 &)
           for i in $(seq 60); do curl -sf localhost:3100/api/health | grep -q '"judge":"up"' && break; sleep 1; done
           npm run -s deploycheck -- --url http://localhost:3100 --judge-url http://127.0.0.1:3101 \
             --release "$(git rev-parse --short=12 HEAD)" --json deploycheck.json

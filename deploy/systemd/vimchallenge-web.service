@@ -27,7 +27,8 @@ Environment=DATABASE_PATH=/var/lib/vimchallenge/accounts.db
 # OAuth clients and the mail key, root-only (deploy/README.md); without it there is no sign-in.
 EnvironmentFile=-/etc/vimchallenge/web.env
 # node:sqlite is marked experimental in Node 22; its warning would print on every start.
-ExecStart=/usr/bin/node --max-old-space-size=192 --disable-warning=ExperimentalWarning /home/vimchallenge/current/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3100
+# request-guard.ts answers paths with broken percent-encoding with 400; Next.js would fail with 500.
+ExecStart=/usr/bin/node --max-old-space-size=192 --disable-warning=ExperimentalWarning --import /home/vimchallenge/current/deploy/request-guard.ts /home/vimchallenge/current/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3100
 Restart=on-failure
 RestartSec=2
 TimeoutStopSec=10
