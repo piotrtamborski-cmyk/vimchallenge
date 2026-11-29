@@ -12,9 +12,9 @@ export function CodeText({ text }: { text: string }) {
 }
 
 /** Task prompt. */
-export function Prompt({ text, className }: { text: string; className?: string }) {
+export function Prompt({ text, className, id }: { text: string; className?: string; id?: string }) {
   return (
-    <p className={className}>
+    <p id={id} className={className}>
       <CodeText text={text} />
     </p>
   );

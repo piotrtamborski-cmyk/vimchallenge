@@ -8,6 +8,8 @@
   --color-ink: #1c1917;
   --color-muted: #57534e;
   --color-line: #d6d3d1;
+  /* Borders of form fields: at least 3:1 against surface and panel (WCAG 1.4.11). */
+  --color-field: #78716c;
   --color-accent: #0f766e;
   --color-accent-ink: #ffffff;
   --color-good: #166534;
@@ -21,6 +23,7 @@
     --color-ink: #e7e5e4;
     --color-muted: #a8a29e;
     --color-line: #44403c;
+    --color-field: #857d77;
     --color-accent: #2dd4bf;
     --color-accent-ink: #042f2e;
     --color-good: #86efac;

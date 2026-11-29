@@ -127,7 +127,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
               maxLength={NAME_MAX}
               pattern="[A-Za-z0-9][A-Za-z0-9_\-]*"
               autoComplete="username"
-              className="rounded border border-line bg-panel px-3 py-1.5 font-mono"
+              className="rounded border border-field bg-panel px-3 py-1.5 font-mono"
             />
           </label>
           <button type="submit" className={button}>
@@ -206,7 +206,7 @@ export default async function AccountPage({ params, searchParams }: Props) {
                 required
                 maxLength={254}
                 autoComplete="email"
-                className="rounded border border-line bg-panel px-3 py-1.5"
+                className="rounded border border-field bg-panel px-3 py-1.5"
               />
               <button type="submit" className={button}>
                 {a.sendLink}

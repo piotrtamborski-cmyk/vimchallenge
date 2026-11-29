@@ -136,6 +136,8 @@ export const en = {
   },
   /** Keys and input the editor refuses. */
   editor: {
+    /** The editor's name for screen readers. */
+    label: 'Vim editor: {title}',
     unsupported: '{name} is not supported',
     pasteOff: 'Pasting is turned off here',
     pasteMode: 'Paste in Insert mode',

@@ -20,9 +20,9 @@ export default async function LessonsPage({ params }: Props) {
         <h1 className="text-2xl font-semibold">{m.lessons.title}</h1>
         <p className="text-muted">{m.lessons.intro}</p>
       </div>
-      {sections.map((section) => (
-        <section key={section} aria-labelledby={`section-${section}`} className="space-y-3">
-          <h2 id={`section-${section}`} className="text-lg font-semibold">
+      {sections.map((section, n) => (
+        <section key={section} aria-labelledby={`section-${n + 1}`} className="space-y-3">
+          <h2 id={`section-${n + 1}`} className="text-lg font-semibold">
             {section}
           </h2>
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

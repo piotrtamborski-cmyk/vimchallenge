@@ -50,6 +50,7 @@ export interface TimedTaskProps {
 
 export function TimedTask({ task, mine, startsAt, deadline, base, referenceMs, now, send, unit, heading, aside, waiting, onDone }: TimedTaskProps) {
   const titleId = useId();
+  const promptId = useId();
   const nonce = useNonce();
   const i = useI18n();
   const { m, t } = i;
@@ -144,6 +145,8 @@ export function TimedTask({ task, mine, startsAt, deadline, base, referenceMs, n
         initial: task.initial,
         replay: mine.keys,
         allowPaste: false,
+        label: t(m.editor.label, { title: task.title }),
+        describedBy: promptId,
         cspNonce: nonce,
         onKey(step) {
           setSnapshot(step.snapshot);
@@ -174,8 +177,9 @@ export function TimedTask({ task, mine, startsAt, deadline, base, referenceMs, n
         <h2 id={titleId} className="text-2xl font-semibold">
           {task.title}
         </h2>
-        <Prompt text={task.prompt} className="text-lg leading-relaxed" />
-        <p className="font-mono text-2xl" aria-label={m.timed.timeLeft}>
+        <Prompt id={promptId} text={task.prompt} className="text-lg leading-relaxed" />
+        <p className="font-mono text-2xl">
+          <span className="sr-only">{m.timed.timeLeft}: </span>
           {clock(deadline - now)}
         </p>
         {!closed && (
@@ -202,7 +206,8 @@ export function TimedTask({ task, mine, startsAt, deadline, base, referenceMs, n
               <span className="font-semibold text-ink">{snapshot ? `-- ${modeLabel(snapshot.mode)} --` : m.common.loadingEditor}</span>
               {snapshot && <span>{snapshot.cursor.join(':')}</span>}
             </div>
-            <p className="min-h-6 overflow-x-auto whitespace-nowrap font-mono text-sm" aria-label={m.common.keysTyped}>
+            <p className="min-h-6 overflow-x-auto whitespace-nowrap font-mono text-sm">
+              <span className="sr-only">{m.common.keysTyped}: </span>
               <span className="text-muted">{t(m.common.keys, { n: keys.length })}</span>{' '}
               {notation(keys.slice(-60))}
             </p>

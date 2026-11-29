@@ -32,6 +32,10 @@ export interface EditorOptions {
   /** Accept pasted text in Insert mode and on the command line (training). Default true. */
   allowPaste?: boolean;
   autofocus?: boolean;
+  /** The editor's name for screen readers, e.g. with the task's title. Default "Vim editor". */
+  label?: string;
+  /** Id of the element that says what to do (the task's prompt), read after the name. */
+  describedBy?: string;
   /** Nonce of the page's Content Security Policy, for the style elements CodeMirror adds. */
   cspNonce?: string;
   /** After every key the engine handled. */
@@ -79,7 +83,8 @@ export function mountEditor(parent: HTMLElement, options: EditorOptions): Browse
       view.highlightActiveLine(),
       ...(options.cspNonce ? [view.EditorView.cspNonce.of(options.cspNonce)] : []),
       view.EditorView.contentAttributes.of({
-        'aria-label': 'Vim editor',
+        'aria-label': options.label ?? 'Vim editor',
+        ...(options.describedBy ? { 'aria-describedby': options.describedBy } : {}),
         spellcheck: 'false',
         autocorrect: 'off',
         autocapitalize: 'off',

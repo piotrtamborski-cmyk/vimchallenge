@@ -57,7 +57,7 @@ export default async function RoomPage({ params, searchParams }: Props) {
             maxLength={24}
             pattern="[A-Za-z0-9][A-Za-z0-9_\-]*"
             defaultValue={name}
-            className="rounded border border-line bg-panel px-3 py-1.5 font-mono"
+            className="rounded border border-field bg-panel px-3 py-1.5 font-mono"
           />
         </label>
         <button type="submit" className="rounded bg-accent px-4 py-2 font-semibold text-accent-ink">

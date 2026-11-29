@@ -461,6 +461,24 @@ and reports each key's time to the next paint, and how much of it the page's own
 Headless Chromium on a busy machine adds waiting of its own, so compare runs on the same machine.
 Field data from real visits comes only after launch.
 
+Accessibility, from a machine with Chromium, before a release that changes pages:
+
+```bash
+node --disable-warning=ExperimentalWarning packages/loadtest/src/a11y.ts --url http://localhost:3100 \
+  --database apps/web/.data/vimchallenge.db --out a11y.json
+```
+
+It runs axe-core (WCAG 2.2 A and AA, and axe's best practices) on every main page and on the states
+a player brings about: the task with its hint, keys and a failed check, a room's lobby, and, with
+`--database` pointing at the database of a site on the same machine, the account page and the
+daily challenge before and after starting. It does that at desktop and phone width, in the light
+and the dark scheme. It also checks that the first Tab reaches the skip link, that Esc then Tab
+leaves the editor, and that no page scrolls sideways at 320 px. `FAIL` lines are WCAG failures and
+make it exit with 1. `REVIEW` lines are what axe could not decide, such as text over the editor's
+cursor, and need a person to look. `--database` creates a signed-in player in that database, so do
+not point it at a production site's database. How a screen reader announces a round or a result
+still needs someone with one.
+
 ## Logs
 
 ```bash

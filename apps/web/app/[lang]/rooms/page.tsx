@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: i18nFor((await params).lang).m.rooms.title };
 }
 
-const field = 'rounded border border-line bg-panel px-3 py-1.5';
+const field = 'rounded border border-field bg-panel px-3 py-1.5';
 
 export default async function RoomsPage({ params, searchParams }: Props) {
   const i = i18nFor((await params).lang);

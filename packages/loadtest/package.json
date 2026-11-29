@@ -6,12 +6,17 @@
   "type": "module",
   "scripts": {
     "rooms": "node --disable-warning=ExperimentalWarning src/rooms.ts",
-    "pages": "node --disable-warning=ExperimentalWarning src/pages.ts"
+    "pages": "node --disable-warning=ExperimentalWarning src/pages.ts",
+    "a11y": "node --disable-warning=ExperimentalWarning src/a11y.ts"
   },
   "dependencies": {
+    "@vimchallenge/accounts": "*",
     "@vimchallenge/engine": "*",
     "@vimchallenge/rooms": "*",
     "@vimchallenge/tasks": "*",
     "playwright-core": "^1.65.1"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
   }
 }

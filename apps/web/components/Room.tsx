@@ -243,12 +243,29 @@ function RoundTitle({ match, round }: { match: MatchView; round: RoundView }) {
   );
 }
 
-function Countdown({ match, round, now }: { match: MatchView; round: RoundView; now: number }) {
+/**
+ * "Round 2 starts in 4…", on screen every second. A screen reader is told in steps of five seconds:
+ * a live region changing every second would queue up more speech than there is time for.
+ */
+function StartsIn({ round, now, className }: { round: RoundView; now: number; className: string }) {
   const { m, t } = useI18n();
+  const seconds = Math.max(0, Math.ceil((round.startsAt - now) / 1000));
+  return (
+    <>
+      <p className={className} aria-hidden="true">
+        {t(m.room.startsIn, { round: round.number, seconds })}
+      </p>
+      <p className="sr-only">{t(m.room.startsIn, { round: round.number, seconds: Math.max(5, Math.ceil(seconds / 5) * 5) })}</p>
+    </>
+  );
+}
+
+function Countdown({ match, round, now }: { match: MatchView; round: RoundView; now: number }) {
+  const { m } = useI18n();
   return (
     <section className="space-y-3" aria-live="polite">
       <RoundTitle match={match} round={round} />
-      <p className="text-3xl font-semibold">{t(m.room.startsIn, { round: round.number, seconds: Math.max(0, Math.ceil((round.startsAt - now) / 1000)) })}</p>
+      <StartsIn round={round} now={now} className="text-3xl font-semibold" />
       <p className="text-muted">{m.room.appears}</p>
     </section>
   );
@@ -362,10 +379,9 @@ function Standings({ match, final }: { match: MatchView; final?: boolean }) {
 
 function Break({ match, round, now }: { match: MatchView; round: RoundView; now: number }) {
   const last = match.past.at(-1);
-  const { m, t } = useI18n();
   return (
     <section className="space-y-6" aria-live="polite">
-      <p className="text-2xl font-semibold">{t(m.room.startsIn, { round: round.number, seconds: Math.max(0, Math.ceil((round.startsAt - now) / 1000)) })}</p>
+      <StartsIn round={round} now={now} className="text-2xl font-semibold" />
       <RoundTitle match={match} round={round} />
       {last && <RoundResults result={last} />}
       <Standings match={match} />

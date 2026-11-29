@@ -63,7 +63,7 @@ export default async function SignInPage({ params, searchParams }: Props) {
               required
               autoComplete="email"
               maxLength={254}
-              className="block w-full rounded border border-line bg-panel px-3 py-2"
+              className="block w-full rounded border border-field bg-panel px-3 py-2"
               placeholder={m.signIn.placeholder}
             />
           </label>

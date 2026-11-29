@@ -3,7 +3,7 @@
 import { checkGoals, type GoalFailure, type Snapshot, type Step, type Task } from '@vimchallenge/engine';
 import type { BrowserEditor, Rejection } from '@vimchallenge/engine/browser';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { lessonsFor, type LessonLink, type TaskLessons } from '@/lib/failure-lessons';
 import { linkList } from '@/lib/i18n/links';
 import { confirmOnServer, type ServerCheck } from '@/lib/server-check';
@@ -43,10 +43,12 @@ export function TaskPlayer({ task, text, next, lessons, progress, autofocus = tr
   const [notice, setNotice] = useState<Rejection | null>(null);
   const [hint, setHint] = useState(false);
   const [server, setServer] = useState<ServerCheck | null>(null);
+  const promptId = useId();
   const serverRequest = useRef<AbortController | null>(null);
   const nonce = useNonce();
   const i = useI18n();
   const { m, t } = i;
+  const editorLabel = t(m.editor.label, { title: task.title });
 
   /** Forgets the server's answer about an earlier state of the run. */
   const resetServer = useCallback(() => {
@@ -85,6 +87,8 @@ export function TaskPlayer({ task, text, next, lessons, progress, autofocus = tr
       ed = mountEditor(host.current, {
         initial: task.initial,
         autofocus: autofocus || attempt > 0,
+        label: editorLabel,
+        describedBy: promptId,
         cspNonce: nonce,
         onKey(step) {
           setSnapshot(step.snapshot);
@@ -106,7 +110,7 @@ export function TaskPlayer({ task, text, next, lessons, progress, autofocus = tr
       editor.current = null;
       resetServer();
     };
-  }, [task, attempt, autofocus, check, resetServer, nonce]);
+  }, [task, attempt, autofocus, check, resetServer, nonce, editorLabel, promptId]);
 
   const restart = () => {
     setResult(null);
@@ -128,7 +132,7 @@ export function TaskPlayer({ task, text, next, lessons, progress, autofocus = tr
             {progress && t(m.task.solvedBefore, { n: progress.solves, best: t(m.common.keys, { n: progress.best }) })}
           </p>
         )}
-        <Prompt text={task.prompt} className="text-lg leading-relaxed" />
+        <Prompt id={promptId} text={task.prompt} className="text-lg leading-relaxed" />
         <div className="flex flex-wrap gap-2 text-sm">
           <button type="button" onClick={() => setHint((h) => !h)} className="rounded border border-line px-3 py-1.5 hover:bg-line/40" aria-expanded={hint}>
             {hint ? m.task.hideHint : m.task.hint}
@@ -149,7 +153,8 @@ export function TaskPlayer({ task, text, next, lessons, progress, autofocus = tr
           </span>
           {snapshot && <span>{snapshot.cursor.join(':')}</span>}
         </div>
-        <p className="min-h-6 overflow-x-auto whitespace-nowrap font-mono text-sm" aria-label={m.common.keysTyped}>
+        <p className="min-h-6 overflow-x-auto whitespace-nowrap font-mono text-sm">
+          <span className="sr-only">{m.common.keysTyped}: </span>
           <span className="text-muted">{t(m.common.keys, { n: keys.length })}</span>{' '}
           {notation(keys.slice(-60))}
         </p>
