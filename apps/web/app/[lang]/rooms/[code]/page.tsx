@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Message } from '@/components/Messages';
 import { Room } from '@/components/Room';
 import { authConfig } from '@/lib/auth/context';
+import { localRoom } from '@/lib/i18n/content';
 import { i18nFor } from '@/lib/i18n/server';
 import { roomsContext } from '@/lib/rooms/context';
 import { roomError } from '@/lib/rooms/messages';
@@ -35,7 +36,7 @@ export default async function RoomPage({ params, searchParams }: Props) {
       </div>
     );
   // The invitation has no language code: each friend gets the room in their own language.
-  if (view.you) return <Room initial={view} invite={new URL(`/rooms/${view.code}`, authConfig().publicUrl).toString()} />;
+  if (view.you) return <Room initial={localRoom(i.content, view)} invite={new URL(`/rooms/${view.code}`, authConfig().publicUrl).toString()} />;
   return (
     <div className="max-w-xl space-y-6">
       <header className="space-y-2">

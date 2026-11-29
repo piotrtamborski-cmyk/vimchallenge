@@ -1,4 +1,4 @@
-import { lessonById, lessons } from '@vimchallenge/tasks';
+import { lessons as bank } from '@vimchallenge/tasks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CodeText } from '@/components/Prompt';
@@ -11,7 +11,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LessonsPage({ params }: Props) {
-  const { m, t, href, list } = await pageI18n(params);
+  const { m, t, href, list, content } = await pageI18n(params);
+  const lessons = bank.map(content.lesson);
   const sections = [...new Set(lessons.map((l) => l.section))];
   return (
     <div className="space-y-8">
@@ -38,7 +39,7 @@ export default async function LessonsPage({ params }: Props) {
                     </span>
                     <span className="mt-auto pt-2 text-sm text-muted">
                       {t(m.lessons.exercises, { n: l.tasks.length })}
-                      {l.requires.length > 0 && <> · {t(m.lessons.after, { lessons: list(l.requires.map((r) => lessonById(r)?.title ?? r)) })}</>}
+                      {l.requires.length > 0 && <> · {t(m.lessons.after, { lessons: list(l.requires.map(content.lessonTitle)) })}</>}
                     </span>
                   </Link>
                 </li>

@@ -11,15 +11,14 @@ type Props = { params: Promise<{ lang: string; id: string; task: string }>; sear
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, id, task } = await params;
-  const lesson = lessonById(id);
-  const t = taskById(task);
-  return { title: lesson && t ? `${t.title} · ${lesson.title}` : i18nFor(lang).m.exercise.notFound };
+  const { m, content } = i18nFor(lang);
+  return { title: lessonById(id) && taskById(task) ? `${content.taskTitle(task)} · ${content.lessonTitle(id)}` : m.exercise.notFound };
 }
 
 /** A task practised inside a lesson: "Next" leads through the lesson's exercises, then to the next lesson. */
 export default async function ExercisePage({ params, searchParams }: Props) {
   const { lang, id, task: taskId } = await params;
-  const { m, t, href } = i18nFor(lang);
+  const { m, t, href, content } = i18nFor(lang);
   const n = Number((await searchParams).text ?? 1);
   const lesson = lessonById(id);
   const base = taskById(taskId);
@@ -32,22 +31,22 @@ export default async function ExercisePage({ params, searchParams }: Props) {
   const next = nextId
     ? { href: href(`/lessons/${lesson.id}/${nextId}`), label: m.exercise.next }
     : after
-      ? { href: href(`/lessons/${after.id}`), label: t(m.exercise.lessonDone, { title: after.title }) }
+      ? { href: href(`/lessons/${after.id}`), label: t(m.exercise.lessonDone, { title: content.lessonTitle(after.id) }) }
       : { href: href('/lessons'), label: m.exercise.allDone };
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted">
         <Link href={href(`/lessons/${lesson.id}`)} className="underline">
-          {lesson.title}
+          {content.lessonTitle(lesson.id)}
         </Link>{' '}
         · {t(m.exercise.position, { n: index + 1, count: lesson.tasks.length })}
       </p>
       <TaskPlayer
         key={`${task.id}:${n}`}
-        task={task}
+        task={content.task(task, n)}
         text={{ n, count, nextHref: href(`/lessons/${lesson.id}/${taskId}?text=${(n % count) + 1}`) }}
         next={next}
-        lessons={taskLessons(taskId, lesson.id, href)}
+        lessons={taskLessons(taskId, lesson.id, href, content.lessonTitle)}
         progress={await taskProgress(taskId)}
       />
     </div>

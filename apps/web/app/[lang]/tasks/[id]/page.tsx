@@ -10,12 +10,13 @@ type Props = { params: Promise<{ lang: string; id: string }>; searchParams: Prom
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, id } = await params;
-  return { title: taskById(id)?.title ?? i18nFor(lang).m.tasks.notFound };
+  const { m, content } = i18nFor(lang);
+  return { title: taskById(id) ? content.taskTitle(id) : m.tasks.notFound };
 }
 
 export default async function TaskPage({ params, searchParams }: Props) {
   const { lang, id } = await params;
-  const { m, href } = i18nFor(lang);
+  const { m, href, content } = i18nFor(lang);
   const n = Number((await searchParams).text ?? 1);
   const base = taskById(id);
   const task = base && onText(base, n);
@@ -25,10 +26,10 @@ export default async function TaskPage({ params, searchParams }: Props) {
   return (
     <TaskPlayer
       key={`${task.id}:${n}`}
-      task={task}
+      task={content.task(task, n)}
       text={{ n, count, nextHref: href(`/tasks/${id}?text=${(n % count) + 1}`) }}
       next={next ? { href: href(`/tasks/${next.id}`), label: m.tasks.next } : undefined}
-      lessons={taskLessons(id, undefined, href)}
+      lessons={taskLessons(id, undefined, href, content.lessonTitle)}
       progress={await taskProgress(id)}
     />
   );

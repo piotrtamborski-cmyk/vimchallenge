@@ -146,7 +146,7 @@ export default async function LeaderboardsPage({ params: route, searchParams }: 
             {board.set.map((task) => (
               <li key={task.position} className={task.voided ? 'text-muted' : ''}>
                 <Link href={i.href(`/tasks/${task.taskId}?text=${task.text}`)} className="underline">
-                  {task.title}
+                  {i.content.taskTitle(task.taskId, task.title)}
                 </Link>{' '}
                 <span className="text-sm text-muted">
                   {t(l.levelN, { level: task.level })}

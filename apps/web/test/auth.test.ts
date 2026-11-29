@@ -3,6 +3,7 @@ import { Accounts, openDatabase, type Mail } from '@vimchallenge/accounts';
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose';
 import { describe, expect, it } from 'vitest';
 import type { AuthContext } from '../lib/auth/context.ts';
+import { pseudo } from '../lib/i18n/format.ts';
 import { accountAction, oauthCallback, requestEmailLink, safeReturn, signOut, startOAuth, verifyEmailLink } from '../lib/auth/routes.ts';
 
 const SITE = 'https://vimchallenge.test';
@@ -94,10 +95,37 @@ function site() {
     return { start, authorize, state, back };
   }
 
-  return { ctx, mails, github, google, cookies: () => cookies, keep, get, post, where, user, emailSignIn, oauth, forget: () => (cookies = {}) };
+  return {
+    ctx,
+    mails,
+    github,
+    google,
+    cookies: () => cookies,
+    setCookie: (name: string, value: string) => void (cookies[name] = value),
+    keep,
+    get,
+    post,
+    where,
+    user,
+    emailSignIn,
+    oauth,
+    forget: () => (cookies = {}),
+  };
 }
 
 describe('sign-in with an email link', () => {
+  it('writes the email in the language the player browses in, with a link back to it', async () => {
+    const s = site();
+    s.setCookie('vc_lang', 'xx');
+    const { link } = await s.emailSignIn('ada@example.com');
+    expect(link.pathname).toBe('/xx/sign-in/email');
+    expect(s.mails[0]!.subject).toBe(pseudo('Sign in to vimchallenge'));
+    s.setCookie('vc_lang', 'en');
+    await s.emailSignIn('bob@example.com');
+    expect(new URL(s.mails[1]!.text.match(/https:\S+/)![0]).pathname).toBe('/sign-in/email');
+    expect(s.mails[1]!.subject).toBe('Sign in to vimchallenge');
+  });
+
   it('sends a one-time link that signs in after the player confirms', async () => {
     const s = site();
     const { asked, link, done } = await s.emailSignIn('Ada@Example.com', { next: '/tasks/undo-a-change' });

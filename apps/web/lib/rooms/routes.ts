@@ -7,6 +7,8 @@
 import type { Player, Rooms, RoomSettings, RoomView } from '@vimchallenge/rooms';
 import type { AuthContext } from '../auth/context.ts';
 import { readBody } from '../body.ts';
+import { contentFor, localRoom } from '../i18n/content.ts';
+import { requestLang } from '../i18n/locales.ts';
 import { forbidden, sameOrigin } from '../origin.ts';
 import { clientKey, RateLimiter } from '../rate-limit.ts';
 import type { Watcher } from './hub.ts';
@@ -83,7 +85,7 @@ export async function joinRoom(request: Request, ctx: RoomsRouteContext, code: s
 export function roomState(request: Request, ctx: RoomsRouteContext, code: string): Response {
   const { player } = playerOf(request.headers, ctx.auth);
   const view = ctx.rooms.view(code, player);
-  return view ? json(200, view) : json(404, { error: 'not-found' });
+  return view ? json(200, localRoom(contentFor(requestLang(request.headers)), view)) : json(404, { error: 'not-found' });
 }
 
 /** POST /api/rooms/{code}/{action} with JSON: ready, start, leave, keys, check, skip. */
@@ -152,6 +154,8 @@ export function roomEvents(request: Request, ctx: RoomsRouteContext, code: strin
   const { player } = playerOf(request.headers, ctx.auth);
   if (!ctx.rooms.view(code, player)) return json(404, { error: 'not-found' });
   const encoder = new TextEncoder();
+  // The room in the language this page was opened in.
+  const content = contentFor(requestLang(request.headers));
   let stop = () => {};
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
@@ -159,7 +163,7 @@ export function roomEvents(request: Request, ctx: RoomsRouteContext, code: strin
       const write = (view: RoomView | undefined) => {
         if (!open) return;
         try {
-          controller.enqueue(encoder.encode(view ? `data: ${JSON.stringify(view)}\n\n` : 'event: gone\ndata: {}\n\n'));
+          controller.enqueue(encoder.encode(view ? `data: ${JSON.stringify(localRoom(content, view))}\n\n` : 'event: gone\ndata: {}\n\n'));
         } catch {
           stop();
         }

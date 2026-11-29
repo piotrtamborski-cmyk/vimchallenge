@@ -45,3 +45,21 @@ export function nextTask(id: string): BankTask | undefined {
 
 export { lessonById, lessons, lessonsForTask, nextLesson, TOPIC_LESSONS, type Lesson, type Topic } from './lessons.ts';
 export { validateLessons, validateTasks } from './validate.ts';
+export {
+  currentLesson,
+  currentTask,
+  lessonSource,
+  lessonTexts,
+  localizeLesson,
+  localizeTask,
+  sourceHash,
+  taskSource,
+  taskTexts,
+  TRANSLATIONS,
+  translationStatus,
+  validateTranslation,
+  type ContentTranslation,
+  type TranslationStatus,
+  type LessonTranslation,
+  type TaskTranslation,
+} from './i18n.ts';

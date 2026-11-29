@@ -1,6 +1,11 @@
+import type { DailyView } from '@vimchallenge/daily';
+import type { RoomView } from '@vimchallenge/rooms';
+import { onText, taskById } from '@vimchallenge/tasks';
 import { describe, expect, it } from 'vitest';
+import { withPageLabels } from '../components/goals.ts';
+import { contentFor, localDaily, localRoom } from '../lib/i18n/content.ts';
 import { fill, pseudo, type Message } from '../lib/i18n/format.ts';
-import { localePath, negotiate, routeLang, splitLang } from '../lib/i18n/locales.ts';
+import { localePath, negotiate, requestLang, routeLang, splitLang } from '../lib/i18n/locales.ts';
 import { DICTIONARIES, messagesFor } from '../lib/i18n/messages/index.ts';
 import { en } from '../lib/i18n/messages/en.ts';
 
@@ -100,5 +105,54 @@ describe('messages', () => {
         expect(extra, `${lang}: ${path}`).toEqual([]);
       }
     }
+  });
+});
+
+describe('lessons and tasks in the page’s language', () => {
+  const xx = contentFor('xx');
+  const en = contentFor('en');
+  const task = taskById('undo-a-change')!;
+
+  it('translates the words of a task, never what the judge uses', () => {
+    const shown = xx.task(onText(task, 2)!, 2);
+    expect(shown.title).toBe(pseudo(task.title));
+    expect(shown.prompt).toBe(pseudo(onText(task, 2)!.prompt));
+    expect(shown.prompt).toContain('`?`');
+    expect(shown.initial).toEqual(onText(task, 2)!.initial);
+    expect(shown.expected.lines).toEqual(onText(task, 2)!.expected.lines);
+    expect(en.task(onText(task, 2)!, 2)).toEqual(onText(task, 2));
+    expect(xx.taskTitle('no-such-task', 'Old title')).toBe('Old title');
+    expect(xx.lessonTitle('registers')).toBe(pseudo('Registers'));
+  });
+
+  it('translates the tasks in a room and in the daily challenge', () => {
+    const t = onText(task, 3)!;
+    const taskView = { id: t.id, version: t.version, text: 3, title: t.title, prompt: t.prompt, initial: t.initial, expected: t.expected };
+    const room = {
+      match: { round: { task: taskView }, past: [{ number: 1, taskId: task.id, title: task.title, text: 1, level: 2, results: [] }] },
+    } as unknown as RoomView;
+    const local = localRoom(xx, room);
+    expect(local.match!.round!.task!.prompt).toBe(xx.task(t, 3).prompt);
+    expect(local.match!.past[0]!.title).toBe(xx.taskTitle(task.id));
+    const daily = { you: { eligible: true, onBoards: null, run: { tasks: [{ taskId: task.id, title: task.title }, { status: 'not-reached' }], current: { task: taskView } } } } as unknown as DailyView;
+    const d = localDaily(xx, daily);
+    expect(d.you!.run!.tasks[0]!.title).toBe(xx.taskTitle(task.id));
+    expect(d.you!.run!.tasks[1]!.title).toBeUndefined();
+    expect(d.you!.run!.current!.task.title).toBe(xx.taskTitle(task.id));
+  });
+
+  it('shows a missing step the server sent in English with the page’s label', () => {
+    const english = onText(task, 1)!.expected;
+    const local = xx.task(onText(task, 1)!, 1).expected;
+    const fromServer = [{ field: 'steps' as const, want: english.steps![1]!, got: undefined }, { field: 'text' as const, want: [], got: [] }];
+    const shown = withPageLabels(fromServer, local);
+    expect((shown[0]!.want as { label: string }).label).toBe(local.steps![1]!.label);
+    expect(shown[1]).toBe(fromServer[1]);
+  });
+
+  it('takes the language of an API request from the cookie the proxy keeps', () => {
+    expect(requestLang(new Headers({ cookie: 'a=1; vc_lang=xx' }))).toBe('xx');
+    expect(requestLang(new Headers({ cookie: 'vc_lang=zz' }))).toBe('en');
+    expect(requestLang(new Headers())).toBe('en');
   });
 });

@@ -5,6 +5,7 @@ import { LocalTime } from '@/components/LocalTime';
 import { SignInLink } from '@/components/SignInLink';
 import { currentUser } from '@/lib/auth/session';
 import { dailyContext } from '@/lib/daily/context';
+import { localDaily } from '@/lib/i18n/content';
 import { i18nFor } from '@/lib/i18n/server';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -18,7 +19,7 @@ export default async function DailyPage({ params }: Props) {
   const i = i18nFor((await params).lang);
   const { m, href } = i;
   const user = await currentUser();
-  const view = dailyContext().view(user?.id);
+  const view = localDaily(i.content, dailyContext().view(user?.id));
   const you = view.you;
   const link = (to: string) => (text: React.ReactNode) => (
     <Link href={href(to)} className="underline">
