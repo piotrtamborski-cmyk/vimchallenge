@@ -234,7 +234,7 @@ Environment=PUBLIC_URL=http://test-box:3100
 Environment=CLIENT_IP_HEADER=x-vc-client-address
 Environment=MAIL_TO_LOG=1
 ExecStart=
-ExecStart=/usr/bin/node --max-old-space-size=192 --disable-warning=ExperimentalWarning --import /home/vimchallenge/current/deploy/client-address.ts /home/vimchallenge/current/node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3100
+ExecStart=/usr/bin/node --max-old-space-size=192 --disable-warning=ExperimentalWarning --import /home/vimchallenge/current/deploy/request-guard.ts --import /home/vimchallenge/current/deploy/client-address.ts /home/vimchallenge/current/node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3100
 ```
 
 With no proxy in front, nothing else tells visitors apart that they cannot forge: Next.js keeps an
@@ -243,6 +243,8 @@ With no proxy in front, nothing else tells visitors apart that they cannot forge
 `x-vc-client-address` on every request (replacing one the visitor sent), and `CLIENT_IP_HEADER`
 names it. Without those two lines anyone on the network could escape the rate limits, which the
 check *forged client-address headers* reports as a failure (see [Checking a release](#checking-a-release)).
+`deploy/request-guard.ts` is loaded by the production unit too: it answers a path with broken
+percent-encoding (`/tasks/%ff`) with 400, where Next.js would fail with a bare 500.
 
 With `MAIL_TO_LOG=1` and no Resend, *Email me a link* prints the message to the journal; open the link
 from there:

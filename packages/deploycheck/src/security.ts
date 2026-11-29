@@ -22,7 +22,6 @@ import {
   request,
   scriptTags,
   Skip,
-  Warn,
   type Check,
   type Reply,
   type Site,
@@ -416,16 +415,16 @@ export const securityChecks = (): Check[] => [
     }
   }),
 
-  check(G, 'broken percent-encoding in the address', async (site) => {
-    const answers: string[] = [];
-    for (const p of ['/tasks/%ff', '/api/rooms/%ff', '/%e0%a4%a']) {
+  check(G, 'broken percent-encoding in the address is a bad request', async (site) => {
+    const failures: string[] = [];
+    for (const p of ['/tasks/%ff', '/api/rooms/%ff', '/%e0%a4%a', '/_next/static/%ff', '/tasks/%C0%AF']) {
       const r = await rawRequest(site, p);
       const leak = leaks(r.text);
       assert(!leak, `${p}: the answer shows ${leak}`);
-      if (r.status >= 500) answers.push(`${p}: HTTP ${r.status}`);
+      if (r.status !== 400 && r.status !== 404) failures.push(`${p}: HTTP ${r.status}`);
     }
-    // Next.js answers these itself, before the app (and its headers) see the request.
-    if (answers.length) throw new Warn(`${answers.join(', ')}: Next.js fails on it before the app; harmless but logged as an error`);
+    // Next.js fails on these with 500 before the app sees them; deploy/request-guard.ts answers first.
+    assert(failures.length === 0, `${failures.join(', ')} (is the web unit loading deploy/request-guard.ts?)`);
   }),
 
   check(G, 'no files outside the app are served', async (site) => {
