@@ -11,7 +11,7 @@ The web app keeps accounts and rooms in one SQLite file, `/var/lib/vimchallenge/
 built-in `node:sqlite`, no database server). Rooms run inside the web app: their state is in the
 database, and pages follow them over Server-Sent Events, which pass through the tunnel like any
 response (a message every 20 seconds keeps the connection open). The daily challenge needs no timer
-either: a day is settled by the first request after its last run could have ended. `vimchallenge-backup.timer` copies it every six hours to
+either: a day is settled by the first request after its last run could have ended. `vimchallenge-backup.timer` copies it every hour to
 `/var/backups/vimchallenge`. Releases live in the home directory of the `vimchallenge` user:
 
 ```text
@@ -31,7 +31,7 @@ Files in `deploy/systemd/`:
 | File | Installed as | What |
 |---|---|---|
 | `vimchallenge-web.service`, `vimchallenge-judge.service` | `/etc/systemd/system/` | The services: user, port, memory cap, journal rate limit, the web app's database directory and secrets file. The judge may connect to localhost only. |
-| `vimchallenge-backup.service`, `vimchallenge-backup.timer` | `/etc/systemd/system/` | The database copy, every six hours; copies older than 14 days are deleted. |
+| `vimchallenge-backup.service`, `vimchallenge-backup.timer` | `/etc/systemd/system/` | The database copy, every hour; every copy is kept for two days, then the last of each day, for 14 days. |
 | `sandbox.conf` | `/etc/systemd/system/<service>.service.d/` for both services | No privileges or capabilities, a system call filter. Works in LXC. |
 | `sandbox-mounts.conf` | same directories | Read-only file system (except the database directory), private `/tmp` and `/dev`. Needs mount namespaces, which some LXC containers refuse. |
 
@@ -298,9 +298,13 @@ available, and the solve still counts in training.
 
 ## Backups and restore
 
-`vimchallenge-backup.timer` runs at 00:17, 06:17, 12:17 and 18:17 (and after a boot that missed one).
-Each copy is a complete SQLite file, `vimchallenge-<UTC time>.db`, checked with `PRAGMA integrity_check`
-before it is kept; copies older than 14 days are deleted. Pull them off the host like other backups.
+`vimchallenge-backup.timer` runs at 17 minutes past every hour (and after a boot that missed one), so a
+failure loses at most about an hour of changes. Each copy is a complete SQLite file,
+`vimchallenge-<UTC time>.db`, checked with `PRAGMA integrity_check` before it is kept. Every copy stays
+for 48 hours; after that only the last copy of each UTC day stays, and none past 14 days. `release.sh`
+makes its own copy just before it switches releases, `vimchallenge-<UTC time>-release.db`, and that one
+stays the full 14 days: it is the database the previous release can read (see Rolling back). That is
+about 60 copies at a time. Pull them off the host like other backups.
 `journalctl -u vimchallenge-backup` shows each run; a failed one leaves the unit `failed`.
 
 To restore a copy:
@@ -364,8 +368,8 @@ so it shows the change at once; there is nothing to restart.
 | Both services up, the release | `curl -s localhost:3100/api/health` | `"ok":true`, `"judge":"up"`, `"accounts":"ok"`, the expected commit |
 | The judge's pool | `curl -s localhost:3101/healthz` | busy workers and the queue; a queue that does not drain means more checks than workers |
 | Memory and CPU of each service | `systemctl show -p MemoryCurrent,MemoryPeak,CPUUsageNSec vimchallenge-web vimchallenge-judge` | memory well under `MemoryMax` (web 400 MB, judge 350 MB); CPU seconds per minute |
-| Disk | `df -h /home /var/lib /var/backups` | room for two releases (about 700 MB each) and 14 days of copies |
-| Backups | `systemctl list-timers vimchallenge-backup.timer`, `journalctl -u vimchallenge-backup -n 5` | a copy every six hours, none `failed` |
+| Disk | `df -h /home /var/lib /var/backups` | room for two releases (about 700 MB each) and about 60 copies of the database |
+| Backups | `systemctl list-timers vimchallenge-backup.timer`, `journalctl -u vimchallenge-backup -n 5` | a copy every hour, none `failed` |
 | Errors | `journalctl -u vimchallenge-web -u vimchallenge-judge -p warning --since -1h` | judge timeouts, sign-in failures, database errors |
 | Check times | the judge's log lines (time per request) | most well under 500 ms |
 | Open connections | `ss -tn state established '( sport = :3100 )' \| wc -l` | about one per open room or daily page |

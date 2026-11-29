@@ -1,5 +1,5 @@
-# Copies the accounts database to /var/backups/vimchallenge and keeps 14 days of copies
-# (packages/accounts/src/backup.ts). Started by vimchallenge-backup.timer (deploy/README.md).
+# Copies the accounts database to /var/backups/vimchallenge, keeps every copy for two days and the
+# last of each day for 14 days (packages/accounts/src/backup.ts). Started by vimchallenge-backup.timer.
 [Unit]
 Description=vimchallenge accounts database backup
 Documentation=https://github.com/piotrtamborski-cmyk/vimchallenge/blob/main/deploy/README.md

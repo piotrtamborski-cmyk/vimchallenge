@@ -36,7 +36,7 @@ NEXT_TELEMETRY_DISABLED=1 npm run -s build
 touch "$release/.complete"
 
 if [ -f "$database" ]; then
-  copy=$(node --disable-warning=ExperimentalWarning "$release/packages/accounts/src/backup.ts" "$database" "$backups")
+  copy=$(node --disable-warning=ExperimentalWarning "$release/packages/accounts/src/backup.ts" "$database" "$backups" 14 --release)
   echo "$copy"
   # The database as the releases before this one used it: what a rollback past a schema change restores.
   printf '%s\n' "${copy#backup }" > "$release/.backup-before"

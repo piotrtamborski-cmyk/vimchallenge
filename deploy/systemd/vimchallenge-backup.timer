@@ -1,9 +1,9 @@
-# Every six hours, and at the next boot when one was missed.
+# Every hour, and at the next boot when one was missed: at most about an hour of changes is lost.
 [Unit]
-Description=vimchallenge accounts database backup, every six hours
+Description=vimchallenge accounts database backup, every hour
 
 [Timer]
-OnCalendar=*-*-* 00/6:17:00
+OnCalendar=*-*-* *:17:00
 RandomizedDelaySec=5m
 Persistent=true
 
