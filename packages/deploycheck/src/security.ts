@@ -501,16 +501,15 @@ export const securityChecks = (): Check[] => [
     if (!site.rateLimits) throw new Skip('--no-rate-limits');
     if (isLoopback(site.url)) throw new Skip('on the host the proxy’s header is trusted by design; run through the public address');
     const failures: string[] = [];
-    for (const name of ['x-forwarded-for', 'x-real-ip', 'cf-connecting-ip', 'true-client-ip', 'forwarded']) {
+    for (const name of ['x-forwarded-for', 'x-real-ip', 'cf-connecting-ip', 'true-client-ip', 'forwarded', 'x-vc-client-address']) {
       // The limit is used up by the check before; a forged address must not get a fresh allowance.
       const value = (i: number) => (name === 'forwarded' ? `for=${randomIp(i)}` : randomIp(i));
       const { at } = await untilLimited(site, 3, (i) => ({ [name]: value(i) }));
       if (!at) failures.push(name);
     }
-    if (!failures.length) return;
-    const message = `a made-up ${failures.join(', ')} header gets a fresh allowance, so anyone can escape the limits: CLIENT_IP_HEADER must name a header the proxy in front always overwrites`;
-    // A test server on a home network has no proxy in front; a public site must.
-    if (site.publicUrl.protocol !== 'https:') throw new Warn(`${message} (acceptable on a test server only)`);
-    assert(false, message);
+    assert(
+      failures.length === 0,
+      `a made-up ${failures.join(', ')} header gets a fresh allowance, so anyone can escape the limits: CLIENT_IP_HEADER must name a header that the proxy in front, or deploy/client-address.ts on a server without one, always overwrites`,
+    );
   }),
 ];
