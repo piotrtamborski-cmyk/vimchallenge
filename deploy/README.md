@@ -231,11 +231,18 @@ address for the rate limits. A drop-in next to the sandbox does it, e.g. for a m
 # /etc/systemd/system/vimchallenge-web.service.d/test-lan.conf
 [Service]
 Environment=PUBLIC_URL=http://test-box:3100
-Environment=CLIENT_IP_HEADER=
+Environment=CLIENT_IP_HEADER=x-vc-client-address
 Environment=MAIL_TO_LOG=1
 ExecStart=
-ExecStart=/usr/bin/node --max-old-space-size=192 --disable-warning=ExperimentalWarning /home/vimchallenge/current/node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3100
+ExecStart=/usr/bin/node --max-old-space-size=192 --disable-warning=ExperimentalWarning --import /home/vimchallenge/current/deploy/client-address.ts /home/vimchallenge/current/node_modules/next/dist/bin/next start -H 0.0.0.0 -p 3100
 ```
+
+With no proxy in front, nothing else tells visitors apart that they cannot forge: Next.js keeps an
+`X-Forwarded-For` the visitor sent, and fills it in from the connection only when there is none.
+`deploy/client-address.ts`, loaded before Next.js, writes the connection's address into
+`x-vc-client-address` on every request (replacing one the visitor sent), and `CLIENT_IP_HEADER`
+names it. Without those two lines anyone on the network could escape the rate limits, which the
+check *forged client-address headers* reports as a failure (see [Checking a release](#checking-a-release)).
 
 With `MAIL_TO_LOG=1` and no Resend, *Email me a link* prints the message to the journal; open the link
 from there:
@@ -246,11 +253,6 @@ journalctl -u vimchallenge-web -n 50 --no-pager | grep 'sign-in/email' | tail -1
 
 Google sign-in needs HTTPS (or `localhost`), so it does not work on such a test; GitHub does, with a
 callback on the test address.
-
-Without a proxy in front, the web app takes a visitor's address from `X-Forwarded-For`, which the
-visitor may send themselves. On such a test, the check *forged client-address headers* therefore
-warns: anyone on the network could escape the rate limits. Behind the tunnel `CLIENT_IP_HEADER`
-closes it, which the same check confirms through the public address.
 
 ## Releases
 

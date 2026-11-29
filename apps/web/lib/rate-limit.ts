@@ -54,8 +54,10 @@ export class RateLimiter {
 
 /**
  * The client's address from the request headers. `header` names one set by a trusted proxy, e.g.
- * `cf-connecting-ip` behind Cloudflare. Without it, the last `x-forwarded-for` entry is used: the
- * address the nearest proxy saw, or the socket address Next fills in when there is no proxy.
+ * `cf-connecting-ip` behind Cloudflare, or by deploy/client-address.ts on a server without one.
+ * Without it, the last `x-forwarded-for` entry is used: the address the nearest proxy saw. With no
+ * proxy, Next fills it in from the socket only when the client sent none, so the client can pick it:
+ * fine for `next dev`, never for a server others reach.
  * IPv6 clients are grouped by /64, the block one subscriber usually gets.
  */
 export function clientKey(headers: Headers, header?: string): string {
