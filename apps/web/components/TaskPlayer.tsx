@@ -10,6 +10,8 @@ import { confirmOnServer, type ServerCheck } from '@/lib/server-check';
 import { useNonce } from './Nonce';
 import { describe, modeLabel, notation, rejectionText, serverCheckText } from './goals';
 import { useI18n } from './I18n';
+import { useKeyboard } from './keyboard';
+import { NeedsKeyboard } from './NeedsKeyboard';
 import { CodeText, Prompt } from './Prompt';
 import { SignInLink } from './SignInLink';
 
@@ -49,6 +51,7 @@ export function TaskPlayer({ task, text, next, lessons, progress, autofocus = tr
   const i = useI18n();
   const { m, t } = i;
   const editorLabel = t(m.editor.label, { title: task.title });
+  const keyboard = useKeyboard();
 
   /** Forgets the server's answer about an earlier state of the run. */
   const resetServer = useCallback(() => {
@@ -81,6 +84,7 @@ export function TaskPlayer({ task, text, next, lessons, progress, autofocus = tr
   useEffect(() => {
     let cancelled = false;
     let ed: BrowserEditor | undefined;
+    if (!keyboard) return;
     // The editor is loaded on demand, only on pages with a task.
     void import('@vimchallenge/engine/browser').then(({ mountEditor }) => {
       if (cancelled || !host.current) return;
@@ -110,7 +114,7 @@ export function TaskPlayer({ task, text, next, lessons, progress, autofocus = tr
       editor.current = null;
       resetServer();
     };
-  }, [task, attempt, autofocus, check, resetServer, nonce, editorLabel, promptId]);
+  }, [task, attempt, autofocus, check, resetServer, nonce, editorLabel, promptId, keyboard]);
 
   const restart = () => {
     setResult(null);
@@ -145,88 +149,92 @@ export function TaskPlayer({ task, text, next, lessons, progress, autofocus = tr
         )}
       </div>
 
-      <div className="space-y-3">
-        <div ref={host} className="vc-editor min-h-28" />
-        <div className="flex items-center justify-between font-mono text-sm text-muted" aria-live="off">
-          <span>
-            <span className="font-semibold text-ink">{snapshot ? `-- ${modeLabel(snapshot.mode)} --` : m.common.loadingEditor}</span>
-          </span>
-          {snapshot && <span>{snapshot.cursor.join(':')}</span>}
-        </div>
-        <p className="min-h-6 overflow-x-auto whitespace-nowrap font-mono text-sm">
-          <span className="sr-only">{m.common.keysTyped}: </span>
-          <span className="text-muted">{t(m.common.keys, { n: keys.length })}</span>{' '}
-          {notation(keys.slice(-60))}
-        </p>
+      {!keyboard ? (
+        <NeedsKeyboard reason="task" />
+      ) : (
+        <div className="space-y-3">
+          <div ref={host} className="vc-editor min-h-28" />
+          <div className="flex items-center justify-between font-mono text-sm text-muted" aria-live="off">
+            <span>
+              <span className="font-semibold text-ink">{snapshot ? `-- ${modeLabel(snapshot.mode)} --` : m.common.loadingEditor}</span>
+            </span>
+            {snapshot && <span>{snapshot.cursor.join(':')}</span>}
+          </div>
+          <p className="min-h-6 overflow-x-auto whitespace-nowrap font-mono text-sm">
+            <span className="sr-only">{m.common.keysTyped}: </span>
+            <span className="text-muted">{t(m.common.keys, { n: keys.length })}</span>{' '}
+            {notation(keys.slice(-60))}
+          </p>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            // Keep focus (and the current mode) in the editor while clicking.
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => check()}
-            className="rounded bg-accent px-4 py-2 font-semibold text-accent-ink"
-          >
-            {m.common.check}
-          </button>
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={restart}
-            className="rounded border border-line px-4 py-2 hover:bg-line/40"
-          >
-            {m.task.startOver}
-          </button>
-          <span className="text-sm text-muted">
-            {i.rich(m.task.leaveEditor, { kbd })} · {i.rich(m.common.altEnter, { kbd })}
-          </span>
-        </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              // Keep focus (and the current mode) in the editor while clicking.
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => check()}
+              className="rounded bg-accent px-4 py-2 font-semibold text-accent-ink"
+            >
+              {m.common.check}
+            </button>
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={restart}
+              className="rounded border border-line px-4 py-2 hover:bg-line/40"
+            >
+              {m.task.startOver}
+            </button>
+            <span className="text-sm text-muted">
+              {i.rich(m.task.leaveEditor, { kbd })} · {i.rich(m.common.altEnter, { kbd })}
+            </span>
+          </div>
 
-        <div role="status" className="min-h-6">
-          {notice && <p className="text-bad">{rejectionText(notice, i)}</p>}
-          {result?.passed && (
-            <div className="space-y-1">
-              <p className="font-semibold text-good">
-                {t(m.task.solvedIn, { n: result.keys })}{' '}
-                {next && (
-                  <Link href={next.href} className="underline">
-                    {next.label}
-                  </Link>
+          <div role="status" className="min-h-6">
+            {notice && <p className="text-bad">{rejectionText(notice, i)}</p>}
+            {result?.passed && (
+              <div className="space-y-1">
+                <p className="font-semibold text-good">
+                  {t(m.task.solvedIn, { n: result.keys })}{' '}
+                  {next && (
+                    <Link href={next.href} className="underline">
+                      {next.label}
+                    </Link>
+                  )}
+                </p>
+                {text && text.count > 1 && (
+                  <p>
+                    <Link href={text.nextHref} className="underline">
+                      {m.task.practiseAnother}
+                    </Link>
+                  </p>
                 )}
-              </p>
-              {text && text.count > 1 && (
-                <p>
-                  <Link href={text.nextHref} className="underline">
-                    {m.task.practiseAnother}
-                  </Link>
-                </p>
-              )}
-              {server && <ServerStatus check={server} />}
-            </div>
-          )}
-          {result && !result.passed && (
-            <div className="space-y-2">
-              <p className="font-semibold text-bad">{m.common.notYet}</p>
-              <ul className="list-inside list-disc space-y-1">
-                {result.failures.map((f) => (
-                  <li key={f.field}>
-                    <CodeText text={describe(f, i)} />
-                  </li>
-                ))}
-              </ul>
-              {result.failures.some((f) => f.field === 'text') && <TextDiff want={task.expected.lines!} got={snapshot?.lines ?? []} />}
-              <Stuck lessons={lessonsFor(result.failures, lessons)} />
-              {text && text.count > 1 && (
-                <p className="text-sm">
-                  <Link href={text.nextHref} className="underline">
-                    {m.task.tryAnother}
-                  </Link>
-                </p>
-              )}
-            </div>
-          )}
+                {server && <ServerStatus check={server} />}
+              </div>
+            )}
+            {result && !result.passed && (
+              <div className="space-y-2">
+                <p className="font-semibold text-bad">{m.common.notYet}</p>
+                <ul className="list-inside list-disc space-y-1">
+                  {result.failures.map((f) => (
+                    <li key={f.field}>
+                      <CodeText text={describe(f, i)} />
+                    </li>
+                  ))}
+                </ul>
+                {result.failures.some((f) => f.field === 'text') && <TextDiff want={task.expected.lines!} got={snapshot?.lines ?? []} />}
+                <Stuck lessons={lessonsFor(result.failures, lessons)} />
+                {text && text.count > 1 && (
+                  <p className="text-sm">
+                    <Link href={text.nextHref} className="underline">
+                      {m.task.tryAnother}
+                    </Link>
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

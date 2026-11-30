@@ -143,6 +143,8 @@ const PATTERN = ['l', 'h', 'j', 'k', 'w', 'b', 'i', 'a', 'b', 'c', 'Escape', 'x'
 
 async function measureTyping(browser: Browser, profile: Profile) {
   const { ctx, page } = await context(browser, profile);
+  // A touch-only phone gets a note instead of the editor; this one stands for a tablet with a keyboard.
+  await page.addInitScript(() => localStorage.setItem('vc-hardware-keyboard', 'yes'));
   await page.goto(new URL(`/tasks/${args.task}`, site).href, { waitUntil: 'load' });
   await page.locator('.cm-content').waitFor();
   // The editor waits for the engine before it takes keys.

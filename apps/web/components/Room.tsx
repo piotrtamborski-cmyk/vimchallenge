@@ -9,8 +9,10 @@
 import type { AttemptStatus, MatchView, RoomView, RoundResult, RoundView } from '@vimchallenge/rooms';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useI18n } from './I18n';
+import { useKeyboard } from './keyboard';
+import { NeedsKeyboard } from './NeedsKeyboard';
 import { clock, TimedTask, type Send } from './TimedTask';
 
 /** Message names of the reasons the match cannot start yet. */
@@ -121,8 +123,12 @@ export function Room({ initial, invite }: { initial: RoomView; invite: string })
   );
 }
 
+const noSubscription = () => () => {};
+
 function RoomHeader({ view, invite: url }: { view: RoomView; invite: string }) {
   const [copied, setCopied] = useState(false);
+  // The clipboard exists only on HTTPS and localhost; elsewhere the address is there to select.
+  const canCopy = useSyncExternalStore(noSubscription, () => !!navigator.clipboard, () => true);
   const i = useI18n();
   const { m, t } = i;
   return (
@@ -140,14 +146,16 @@ function RoomHeader({ view, invite: url }: { view: RoomView; invite: string }) {
       {(view.phase === 'lobby' || view.phase === 'finished') && (
         <p className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-muted">{m.room.invite}</span>
-          <code className="rounded bg-line/50 px-1.5 py-0.5 font-mono">{url}</code>
-          <button
-            type="button"
-            className="rounded border border-line px-2 py-1 hover:bg-line/40"
-            onClick={() => void navigator.clipboard?.writeText(url).then(() => setCopied(true))}
-          >
-            {copied ? m.room.copied : m.room.copy}
-          </button>
+          <code className="select-all break-all rounded bg-line/50 px-1.5 py-0.5 font-mono">{url}</code>
+          {canCopy && (
+            <button
+              type="button"
+              className="rounded border border-line px-2 py-1 hover:bg-line/40"
+              onClick={() => void navigator.clipboard.writeText(url).then(() => setCopied(true), () => {})}
+            >
+              {copied ? m.room.copied : m.room.copy}
+            </button>
+          )}
         </p>
       )}
     </header>
@@ -161,6 +169,7 @@ function Lobby({ view, engineReady }: { view: RoomView; engineReady: boolean }) 
   const i = useI18n();
   const { m } = i;
   const me = view.you;
+  const keyboard = useKeyboard();
   const act = async (action: string, body: object = {}) => {
     setBusy(true);
     setError(null);
@@ -187,16 +196,20 @@ function Lobby({ view, engineReady }: { view: RoomView; engineReady: boolean }) 
           </li>
         ))}
       </ul>
+      {me && !keyboard && !me.ready && <NeedsKeyboard reason="room" compact />}
       {me && (
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            disabled={busy || !engineReady}
-            onClick={() => void act('ready', { ready: !me.ready })}
-            className="rounded border border-line px-4 py-2 hover:bg-line/40 disabled:opacity-50"
-          >
-            {!engineReady ? m.common.loadingEditor : me.ready ? m.room.notReadyButton : m.room.imReady}
-          </button>
+          {/* Without a keyboard a player watches: only those who are ready play the match. */}
+          {(keyboard || me.ready) && (
+            <button
+              type="button"
+              disabled={busy || !engineReady}
+              onClick={() => void act('ready', { ready: !me.ready })}
+              className="rounded border border-line px-4 py-2 hover:bg-line/40 disabled:opacity-50"
+            >
+              {!engineReady ? m.common.loadingEditor : me.ready ? m.room.notReadyButton : m.room.imReady}
+            </button>
+          )}
           {(me.host || view.start.allowed) && (
             <button
               type="button"
