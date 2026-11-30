@@ -14,6 +14,8 @@ import { score } from '@vimchallenge/rooms/scoring';
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { describe, modeLabel, notation, rejectionText, serverCheckText, withPageLabels } from './goals';
 import { useI18n } from './I18n';
+import { useKeyboard } from './keyboard';
+import { NeedsKeyboard } from './NeedsKeyboard';
 import { useNonce } from './Nonce';
 import { CodeText, Prompt } from './Prompt';
 
@@ -68,6 +70,7 @@ export function TimedTask({ task, mine, startsAt, deadline, base, referenceMs, n
   );
   const [skipping, setSkipping] = useState(false);
   const closed = mine.status !== 'open' || !!solve;
+  const keyboard = useKeyboard();
 
   /** Sends the keys the server does not have yet, at most 500 at a time. */
   const flush = useCallback((): Promise<void> => {
@@ -136,7 +139,7 @@ export function TimedTask({ task, mine, startsAt, deadline, base, referenceMs, n
   checkRef.current = check;
 
   useEffect(() => {
-    if (closed) return;
+    if (closed || !keyboard) return;
     let cancelled = false;
     let ed: BrowserEditor | undefined;
     void import('@vimchallenge/engine/browser').then(({ mountEditor }) => {
@@ -165,8 +168,9 @@ export function TimedTask({ task, mine, startsAt, deadline, base, referenceMs, n
       ed?.destroy();
       editor.current = null;
     };
-    // One editor per attempt (the parent keys this component by it): later updates do not remount it.
-  }, []);
+    // One editor per attempt (the parent keys this component by it): later updates do not remount
+    // it. Without a keyboard there is none until the player says they have one.
+  }, [keyboard]);
 
   const bonusNow = score(base, referenceMs, now - startsAt).bonus;
 
@@ -199,6 +203,8 @@ export function TimedTask({ task, mine, startsAt, deadline, base, referenceMs, n
           <p role="status" className="text-muted">
             {mine.status === 'skipped' ? u.skipped : u.timeUp} {waiting}
           </p>
+        ) : !keyboard ? (
+          <NeedsKeyboard reason={unit === 'round' ? 'room' : 'daily'} />
         ) : (
           <>
             <div ref={host} className="vc-editor min-h-28" />

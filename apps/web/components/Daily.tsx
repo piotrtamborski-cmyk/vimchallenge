@@ -10,6 +10,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ClientMessages } from '@/lib/i18n/messages';
 import { useI18n } from './I18n';
+import { useKeyboard } from './keyboard';
+import { NeedsKeyboard } from './NeedsKeyboard';
 import { LocalTime } from './LocalTime';
 import { clock, TimedTask, type Send } from './TimedTask';
 
@@ -116,6 +118,7 @@ function Start({ view, engineReady, apply }: { view: DailyView; engineReady: boo
   const [boards, setBoards] = useState(you.onBoards ?? false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const keyboard = useKeyboard();
   const start = async () => {
     setBusy(true);
     setError(null);
@@ -167,14 +170,19 @@ function Start({ view, engineReady, apply }: { view: DailyView; engineReady: boo
             <span className="block text-sm text-muted">{m.daily.showNameNote}</span>
           </span>
         </label>
-        <button
-          type="button"
-          disabled={busy || !engineReady}
-          onClick={() => void start()}
-          className="rounded bg-accent px-4 py-2 font-semibold text-accent-ink disabled:opacity-50"
-        >
-          {engineReady ? m.daily.start : m.common.loadingEditor}
-        </button>
+        {keyboard ? (
+          <button
+            type="button"
+            disabled={busy || !engineReady}
+            onClick={() => void start()}
+            className="rounded bg-accent px-4 py-2 font-semibold text-accent-ink disabled:opacity-50"
+          >
+            {engineReady ? m.daily.start : m.common.loadingEditor}
+          </button>
+        ) : (
+          // One go a day: not to be spent on a phone that cannot play it.
+          <NeedsKeyboard reason="daily" />
+        )}
         <p role="status" className="min-h-6 text-bad">
           {error}
         </p>

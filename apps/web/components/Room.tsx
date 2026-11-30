@@ -11,6 +11,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useI18n } from './I18n';
+import { useKeyboard } from './keyboard';
+import { NeedsKeyboard } from './NeedsKeyboard';
 import { clock, TimedTask, type Send } from './TimedTask';
 
 /** Message names of the reasons the match cannot start yet. */
@@ -161,6 +163,7 @@ function Lobby({ view, engineReady }: { view: RoomView; engineReady: boolean }) 
   const i = useI18n();
   const { m } = i;
   const me = view.you;
+  const keyboard = useKeyboard();
   const act = async (action: string, body: object = {}) => {
     setBusy(true);
     setError(null);
@@ -187,16 +190,20 @@ function Lobby({ view, engineReady }: { view: RoomView; engineReady: boolean }) 
           </li>
         ))}
       </ul>
+      {me && !keyboard && !me.ready && <NeedsKeyboard reason="room" compact />}
       {me && (
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            disabled={busy || !engineReady}
-            onClick={() => void act('ready', { ready: !me.ready })}
-            className="rounded border border-line px-4 py-2 hover:bg-line/40 disabled:opacity-50"
-          >
-            {!engineReady ? m.common.loadingEditor : me.ready ? m.room.notReadyButton : m.room.imReady}
-          </button>
+          {/* Without a keyboard a player watches: only those who are ready play the match. */}
+          {(keyboard || me.ready) && (
+            <button
+              type="button"
+              disabled={busy || !engineReady}
+              onClick={() => void act('ready', { ready: !me.ready })}
+              className="rounded border border-line px-4 py-2 hover:bg-line/40 disabled:opacity-50"
+            >
+              {!engineReady ? m.common.loadingEditor : me.ready ? m.room.notReadyButton : m.room.imReady}
+            </button>
+          )}
           {(me.host || view.start.allowed) && (
             <button
               type="button"
