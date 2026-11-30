@@ -1,17 +1,19 @@
 /**
- * Browser leg of the conformance check: types every case into the real browser editor in
- * Chromium (trusted key events, real layout, real focus handling), then replays the key log the
- * browser recorded in the headless judge and compares the state after every key.
+ * Browser leg of the conformance check: types every case into the real browser editor (trusted
+ * key events, real layout, real focus handling), then replays the key log the browser recorded in
+ * the headless judge and compares the state after every key.
  * Together with the matrix (judge vs reference Vim) this checks browser = judge = Vim.
  *
- *   npm run conformance:browser              # all cases
+ *   npm run conformance:browser              # all cases, in Chromium
  *   npm run conformance:browser -- V033      # selected cases
  *   CHROMIUM_PATH=/path/to/chrome npm run conformance:browser
+ *   VC_BROWSER=firefox npm run conformance:browser   # or webkit: Playwright's own builds
+ *                                                     # (npx playwright-core install firefox webkit)
  */
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { build } from 'esbuild';
-import { chromium, type Page } from 'playwright-core';
+import { chromium, firefox, webkit, type Browser, type Page } from 'playwright-core';
 import { parseKeys, sameValue, type Change, type InitialState, type Snapshot, type Step } from '@vimchallenge/engine';
 import { loadCases, root } from './cases.ts';
 import { runCm } from './cm-run.ts';
@@ -41,6 +43,27 @@ function findChromium(): string {
   return found;
 }
 
+/** Chromium from the system (CHROMIUM_PATH); Firefox and WebKit as Playwright installs them. */
+function launch(): Promise<Browser> {
+  const name = process.env.VC_BROWSER ?? 'chromium';
+  if (name === 'firefox') return firefox.launch();
+  if (name === 'webkit') return webkit.launch();
+  if (name !== 'chromium') throw new Error(`VC_BROWSER must be chromium, firefox or webkit, not ${name}`);
+  return chromium.launch({ executablePath: findChromium() });
+}
+
+/**
+ * Text an input method composes and commits, as IME, dead keys and phone keyboards send it: in
+ * Chromium through the DevTools protocol, in Firefox Playwright's insertText already composes.
+ */
+async function compose(page: Page, text: string) {
+  if ((process.env.VC_BROWSER ?? 'chromium') !== 'chromium') return page.keyboard.insertText(text);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length });
+  await cdp.send('Input.insertText', { text });
+  await cdp.detach();
+}
+
 /** Browser-only input paths: each must leave a log that the judge replays to the same state. */
 const SCENARIOS: { id: string; initial: InitialState; run(page: Page): Promise<void>; expect(s: BrowserState): string[] }[] = [
   {
@@ -54,6 +77,37 @@ const SCENARIOS: { id: string; initial: InitialState; run(page: Page): Promise<v
     expect: (s) => check(s, { log: ['x'], lines: ['ello world'], focused: true }),
   },
   {
+    id: 'browser:composed-text-in-insert-mode',
+    initial: { lines: ['ab'], cursor: [1, 1] },
+    async run(page) {
+      await page.keyboard.press('i');
+      await compose(page, 'ż');
+      await page.keyboard.press('Escape');
+    },
+    expect: (s) => check(s, { log: ['i', 'ż', '<Esc>'], lines: ['żab'], mode: 'normal' }),
+  },
+  {
+    id: 'browser:composed-text-after-r',
+    initial: { lines: ['ab'], cursor: [1, 1] },
+    async run(page) {
+      await page.keyboard.press('r');
+      await compose(page, 'ą');
+    },
+    expect: (s) => check(s, { log: ['r', 'ą'], lines: ['ąb'] }),
+  },
+  {
+    id: 'browser:composed-text-on-the-command-line',
+    initial: { lines: ['ala ma ląd'], cursor: [1, 1] },
+    async run(page) {
+      await page.keyboard.press('Shift+Semicolon');
+      for (const k of ['s', '/', 'l']) await page.keyboard.press(k);
+      await compose(page, 'ą');
+      for (const k of ['d', '/', 'x', '/']) await page.keyboard.press(k);
+      await page.keyboard.press('Enter');
+    },
+    expect: (s) => check(s, { log: [':', 's', '/', 'l', 'ą', 'd', '/', 'x', '/', '<CR>'], lines: ['ala ma x'] }),
+  },
+  {
     id: 'browser:paste-in-insert-mode',
     initial: { lines: ['ab'], cursor: [1, 1] },
     async run(page) {
@@ -61,7 +115,10 @@ const SCENARIOS: { id: string; initial: InitialState; run(page: Page): Promise<v
       await page.evaluate(() => {
         const data = new DataTransfer();
         data.setData('text/plain', 'x y\n');
-        document.querySelector('.cm-content')!.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+        const e = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+        // Firefox ignores clipboardData given to the constructor; a real paste has it.
+        Object.defineProperty(e, 'clipboardData', { value: data });
+        document.querySelector('.cm-content')!.dispatchEvent(e);
       });
     },
     expect: (s) => check(s, { log: ['i', 'x', '<Space>', 'y', '<CR>'], lines: ['x y', 'ab'] }),
@@ -73,7 +130,10 @@ const SCENARIOS: { id: string; initial: InitialState; run(page: Page): Promise<v
       await page.evaluate(() => {
         const data = new DataTransfer();
         data.setData('text/plain', 'dd');
-        document.querySelector('.cm-content')!.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+        const e = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+        // Firefox ignores clipboardData given to the constructor; a real paste has it.
+        Object.defineProperty(e, 'clipboardData', { value: data });
+        document.querySelector('.cm-content')!.dispatchEvent(e);
       });
     },
     expect: (s) => check(s, { log: [], lines: ['ab'], rejected: 1 }),
@@ -157,7 +217,8 @@ async function main() {
     target: 'es2022',
     logLevel: 'error',
   });
-  const browser = await chromium.launch({ executablePath: findChromium() });
+  const browser = await launch();
+  const engine = process.env.VC_BROWSER ?? 'chromium';
   const page = await browser.newPage();
   await page.setContent('<!doctype html><html><body><div id="editor"></div></body></html>');
   await page.addScriptTag({ content: bundle.outputFiles[0]!.text });
@@ -211,8 +272,9 @@ async function main() {
 
   const failed = outcomes.filter((o) => !o.ok);
   await mkdir(`${root}out`, { recursive: true });
-  await writeFile(`${root}out/browser-report.json`, JSON.stringify({ browser: browser.version(), outcomes }, null, 2) + '\n');
-  console.log(`\n${outcomes.length - failed.length}/${outcomes.length} cases and browser scenarios: browser and judge agree (${browser.version()})`);
+  const report = engine === 'chromium' ? 'browser-report.json' : `browser-report-${engine}.json`;
+  await writeFile(`${root}out/${report}`, JSON.stringify({ browser: `${engine} ${browser.version()}`, outcomes }, null, 2) + '\n');
+  console.log(`\n${outcomes.length - failed.length}/${outcomes.length} cases and browser scenarios: browser and judge agree (${engine} ${browser.version()})`);
   if (failed.length) process.exitCode = 1;
 }
 

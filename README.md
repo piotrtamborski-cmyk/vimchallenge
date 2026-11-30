@@ -24,7 +24,7 @@ day at the daily challenge, which feeds daily, weekly, monthly and all-time lead
 | `deploy` | Running on a server: [`deploy/README.md`](deploy/README.md), systemd units and sandbox for the web app and the judge, the database backup timer, release and rollback scripts. |
 | `packages/engine` | The editing engine: CodeMirror 6 + [`@replit/codemirror-vim`](https://github.com/replit/codemirror-vim), the shared editor profile, key notation, positions and goal checks. `@vimchallenge/engine/browser` is the editor in the page; `@vimchallenge/engine/headless` runs the same session in Node (jsdom) for the server-side judge. |
 | `packages/vim-core` | Vendored fork of `@replit/codemirror-vim-core` (MIT) with the fixes found by conformance. npm links it in place of the published package. |
-| `packages/conformance` | Replays every case key by key in reference Vim and in the headless engine and writes [`MATRIX.md`](packages/conformance/MATRIX.md); types every case into the browser editor in Chromium and checks that the judge reproduces it. |
+| `packages/conformance` | Replays every case key by key in reference Vim and in the headless engine and writes [`MATRIX.md`](packages/conformance/MATRIX.md); types every case into the browser editor in Chromium (or Firefox or WebKit) and checks that the judge reproduces it. |
 | `packages/conformance/cases` | `plan-bank-v1.json` — the 80 planned tasks with the author's keys; `probes.json` — extra cases aimed at known weak spots (undo grouping, Unicode, regex). |
 
 ## Requirements
@@ -42,6 +42,8 @@ npm test
 npm run conformance            # all cases, rewrites packages/conformance/MATRIX.md
 npm run conformance -- V033    # selected cases, report in packages/conformance/out/
 npm run conformance:browser    # browser editor vs judge, key by key, in headless Chromium
+VC_BROWSER=firefox npm run conformance:browser   # or webkit: Playwright's builds
+                               # (npx playwright-core install firefox webkit)
 npm run build
 ```
 
@@ -243,10 +245,12 @@ reporting and the Next.js overlay need. `npm run -w @vimchallenge/judge bench` m
 
 The browser never lets CodeMirror or vim-core react to DOM events directly. Each key press becomes one
 token in Vim notation (`x`, `<Esc>`, `<C-v>`) and goes through `Session.feed`, the same function the judge
-calls when it replays the key log. Text input that arrives without a key event (AltGr, dead keys) and pasted
-text become the same tokens; a transaction filter drops every other change to the text or cursor, so mouse
-clicks, drag and drop or cut cannot move the editor away from its log. IME composition is not supported yet
-(the filter drops it). Losing focus with the command line open
+calls when it replays the key log. Text input that arrives without a key event (AltGr on some systems) and
+pasted text become the same tokens. Text an input method composes (IME, dead keys, phone keyboards) becomes
+tokens when the composition commits (`compositionend`): while it is composed the transaction filter keeps it
+out of the text, and on the command line the field goes back to its value from before. The filter drops every
+other change to the text or cursor, so mouse clicks, drag and drop or cut cannot move the editor away from its
+log. Losing focus with the command line open
 is logged as the `<Esc>` it amounts to. `npm run conformance:browser` types every case with real key events
 and compares the browser with the judge after every key.
 

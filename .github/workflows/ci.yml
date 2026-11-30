@@ -27,6 +27,12 @@ jobs:
         run: npm run -s conformance:browser
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
+      - name: Firefox and WebKit for the browser check
+        run: npx playwright-core install --with-deps firefox webkit
+      - name: Browser editor agrees with the judge (Firefox)
+        run: VC_BROWSER=firefox npm run -s conformance:browser
+      - name: Browser editor agrees with the judge (WebKit)
+        run: VC_BROWSER=webkit npm run -s conformance:browser
       - run: npm run build
       - name: Deployment checks against the built site
         run: |

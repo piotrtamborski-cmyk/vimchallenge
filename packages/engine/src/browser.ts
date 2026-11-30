@@ -121,7 +121,7 @@ export function mountEditor(parent: HTMLElement, options: EditorOptions): Browse
   function onKeydown(e: KeyboardEvent) {
     // Our own events into the command line input (see session.ts) must reach it.
     if (!e.isTrusted) return;
-    // IME and dead keys: the text arrives as `beforeinput` (handled below).
+    // IME and dead keys: the text arrives as `beforeinput` or with `compositionend` (handled below).
     if (e.isComposing || e.keyCode === 229 || e.key === 'Dead' || e.key === 'Process' || e.key === 'Unidentified') return;
     if (e.key === 'Enter' && e.altKey && !e.ctrlKey && !e.metaKey) {
       stop(e);
@@ -146,13 +146,43 @@ export function mountEditor(parent: HTMLElement, options: EditorOptions): Browse
 
   function onBeforeInput(e: InputEvent) {
     // Composition text cannot be cancelled; the guard drops it and CodeMirror restores the DOM.
-    if (e.inputType === 'insertCompositionText') return;
+    // What the composition commits is fed at its end (onCompositionEnd).
+    if (e.inputType === 'insertCompositionText' || e.inputType === 'deleteCompositionText') return;
     stop(e);
+    // Safari also commits a composition this way, after compositionend has fed it.
+    if (e.inputType === 'insertFromComposition') return;
+    if (e.inputType === 'insertText' && e.data && e.data === composed) {
+      composed = undefined;
+      return;
+    }
     if (e.inputType === 'insertText' && e.data) for (const t of textTokens(e.data)) feed(t);
     else if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph') feed('<CR>');
     else if (e.inputType === 'deleteContentBackward') feed('<BS>');
     else if (e.inputType === 'deleteContentForward') feed('<Del>');
     else options.onRejected?.({ code: 'unsupported', name: e.inputType });
+  }
+
+  /**
+   * IME, dead keys and phone keyboards compose text: Chromium and Firefox send it as
+   * `insertCompositionText`, which cannot be cancelled, and commit it with `compositionend`, which
+   * is where it is fed, as if typed. A command line's input already holds the composed text then,
+   * so it goes back to its value from before the composition first.
+   */
+  let composed: string | undefined;
+  let promptBefore: string | undefined;
+  function onCompositionStart() {
+    const input = session.inPrompt() ? dom.querySelector<HTMLInputElement>('.cm-panels input') : null;
+    promptBefore = input?.value;
+  }
+  function onCompositionEnd(e: CompositionEvent) {
+    const input = session.inPrompt() ? dom.querySelector<HTMLInputElement>('.cm-panels input') : null;
+    if (input && promptBefore !== undefined) input.value = promptBefore;
+    promptBefore = undefined;
+    if (!e.data) return;
+    // A browser that also sends the committed text as insertText right after: fed once.
+    composed = e.data;
+    setTimeout(() => (composed = undefined));
+    for (const t of textTokens(e.data)) feed(t);
   }
 
   function onPaste(e: ClipboardEvent) {
@@ -189,6 +219,8 @@ export function mountEditor(parent: HTMLElement, options: EditorOptions): Browse
   const listeners: [string, (e: never) => void][] = [
     ['keydown', onKeydown],
     ['beforeinput', onBeforeInput],
+    ['compositionstart', onCompositionStart],
+    ['compositionend', onCompositionEnd],
     ['paste', onPaste],
     ['cut', refuse],
     ['drop', refuse],

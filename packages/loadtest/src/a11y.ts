@@ -3,11 +3,13 @@
  * warnings, and what axe could not decide (`REVIEW`: a person looks at those).
  *
  *   node --disable-warning=ExperimentalWarning packages/loadtest/src/a11y.ts --url http://localhost:3100 \
- *     [--database apps/web/.data/vimchallenge.db] [--task delete-a-line] [--out a11y.json]
+ *     [--database apps/web/.data/vimchallenge.db] [--task delete-a-line] [--browser chromium] [--out a11y.json]
  *
- * In Chromium (CHROMIUM_PATH, or the usual paths), at desktop and phone width, in the light and the
- * dark colour scheme. Pages are checked as they load, and in the states a player brings about:
- * the task page with its hint open, after a few keys and after a failed check, and a room's lobby.
+ * In Chromium (CHROMIUM_PATH, or the usual paths), or with `--browser firefox` or `webkit` in
+ * Playwright's own build (npx playwright-core install firefox webkit), at desktop and phone width,
+ * in the light and the dark colour scheme. Pages are checked as they load, and in the states a
+ * player brings about: the task page with its hint open, after a few keys and after a failed
+ * check, and a room's lobby.
  * With `--database` (the database file of a site on this machine) a signed-in player is made for
  * the pages that need one: the account page and the daily challenge before and after starting.
  *
@@ -22,13 +24,14 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright-core';
+import { chromium, firefox, webkit, type Browser, type BrowserContext, type Page } from 'playwright-core';
 
 const { values: args } = parseArgs({
   options: {
     url: { type: 'string' },
     database: { type: 'string' },
     task: { type: 'string', default: 'delete-a-line' },
+    browser: { type: 'string', default: 'chromium' },
     out: { type: 'string' },
   },
 });
@@ -142,6 +145,7 @@ function steps(): Step[] {
           await page.waitForURL((u) => u.pathname === room && !u.search);
         }
         await page.waitForLoadState('networkidle');
+        await page.getByRole('heading', { name: /room/i }).first().waitFor();
       },
     },
   ];
@@ -174,7 +178,13 @@ async function context(browser: Browser, scheme: 'light' | 'dark', width: number
   return ctx;
 }
 
-const browser = await chromium.launch({ executablePath: chromiumPath() });
+const browser = await (args.browser === 'firefox'
+  ? firefox.launch()
+  : args.browser === 'webkit'
+    ? webkit.launch()
+    : args.browser === 'chromium'
+      ? chromium.launch({ executablePath: chromiumPath() })
+      : Promise.reject(new Error(`--browser must be chromium, firefox or webkit, not ${args.browser}`)));
 const session = args.database ? await signedIn(args.database) : undefined;
 const results: PageResult[] = [];
 try {
@@ -186,7 +196,13 @@ try {
         const page = await ctx.newPage();
         try {
           await step.run(page);
-          results.push({ page: step.page, state: step.state, scheme, width, findings: await check(page) });
+          // A page that navigates while axe runs (a redirect finishing) is checked again once loaded.
+          const findings = await check(page).catch(async (err: Error) => {
+            if (!/context was destroyed|navigation/i.test(err.message)) throw err;
+            await page.waitForLoadState('networkidle');
+            return check(page);
+          });
+          results.push({ page: step.page, state: step.state, scheme, width, findings });
         } catch (err) {
           results.push({
             page: step.page,
@@ -261,6 +277,6 @@ for (const [key, { f, where }] of seen) {
 }
 const count = (level: Finding['level']) => [...seen.values()].filter((e) => e.f.level === level).length;
 const failures = count('violation');
-console.log(`\n${results.length} views of ${steps().length} pages and states: ${failures} WCAG failures, ${count('warning')} warnings, ${count('review')} to review`);
+console.log(`\n${args.browser} ${browser.version()}: ${results.length} views of ${steps().length} pages and states: ${failures} WCAG failures, ${count('warning')} warnings, ${count('review')} to review`);
 if (args.out) writeFileSync(args.out, JSON.stringify(results, null, 2));
 process.exit(failures ? 1 : 0);
