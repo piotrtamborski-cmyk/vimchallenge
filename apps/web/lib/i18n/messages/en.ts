@@ -149,7 +149,8 @@ export const en = {
       daily:
         'Today’s set is one go against the clock, and Vim needs keys like Esc and Ctrl, which on-screen keyboards don’t have. Start it on a computer, or connect a keyboard first.',
       room: 'Vim needs keys like Esc and Ctrl, which on-screen keyboards don’t have. You can watch the match from here; to play, join from a computer or connect a keyboard.',
-      anyway: 'Keyboard connected? Press any key on it, or <button>continue anyway</button>.',
+      pressKey: 'Keyboard connected? Press any key on it.',
+      address: 'The address of this page:',
       share: 'Send this page to yourself',
       copy: 'Copy the link',
       copied: 'Link copied',

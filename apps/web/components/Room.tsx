@@ -9,7 +9,7 @@
 import type { AttemptStatus, MatchView, RoomView, RoundResult, RoundView } from '@vimchallenge/rooms';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useI18n } from './I18n';
 import { useKeyboard } from './keyboard';
 import { NeedsKeyboard } from './NeedsKeyboard';
@@ -123,8 +123,12 @@ export function Room({ initial, invite }: { initial: RoomView; invite: string })
   );
 }
 
+const noSubscription = () => () => {};
+
 function RoomHeader({ view, invite: url }: { view: RoomView; invite: string }) {
   const [copied, setCopied] = useState(false);
+  // The clipboard exists only on HTTPS and localhost; elsewhere the address is there to select.
+  const canCopy = useSyncExternalStore(noSubscription, () => !!navigator.clipboard, () => true);
   const i = useI18n();
   const { m, t } = i;
   return (
@@ -142,14 +146,16 @@ function RoomHeader({ view, invite: url }: { view: RoomView; invite: string }) {
       {(view.phase === 'lobby' || view.phase === 'finished') && (
         <p className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-muted">{m.room.invite}</span>
-          <code className="rounded bg-line/50 px-1.5 py-0.5 font-mono">{url}</code>
-          <button
-            type="button"
-            className="rounded border border-line px-2 py-1 hover:bg-line/40"
-            onClick={() => void navigator.clipboard?.writeText(url).then(() => setCopied(true))}
-          >
-            {copied ? m.room.copied : m.room.copy}
-          </button>
+          <code className="select-all break-all rounded bg-line/50 px-1.5 py-0.5 font-mono">{url}</code>
+          {canCopy && (
+            <button
+              type="button"
+              className="rounded border border-line px-2 py-1 hover:bg-line/40"
+              onClick={() => void navigator.clipboard.writeText(url).then(() => setCopied(true), () => {})}
+            >
+              {copied ? m.room.copied : m.room.copy}
+            </button>
+          )}
         </p>
       )}
     </header>

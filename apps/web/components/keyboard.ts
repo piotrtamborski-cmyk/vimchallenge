@@ -7,11 +7,13 @@
  *
  * The guess comes from the pointers: a touch screen and no mouse or touchpad means no keyboard
  * either. It is undone by the first key from a real keyboard (a tablet with one attached but no
- * touchpad), or by the player saying they have one; both are remembered in this browser.
+ * touchpad), and that is remembered in this browser. There is no button for it: a player who
+ * says they have a keyboard while on a phone only gets an editor they cannot use.
  */
 import { useSyncExternalStore } from 'react';
 
-const STORAGE_KEY = 'vc-keyboard';
+// Renamed from vc-keyboard, which a "continue anyway" button could set on a phone.
+const STORAGE_KEY = 'vc-hardware-keyboard';
 /** Media queries for "some pointer is a finger" and "some pointer is a mouse or a touchpad". */
 const COARSE = '(any-pointer: coarse)';
 const FINE = '(any-pointer: fine)';
@@ -30,8 +32,8 @@ function isConfirmed(): boolean {
   return confirmed;
 }
 
-/** The player has a keyboard after all: show the editor, now and on later pages. */
-export function confirmKeyboard() {
+/** A real keyboard is attached: show the editor, now and on later pages. */
+function confirmKeyboard() {
   if (isConfirmed()) return;
   confirmed = true;
   try {
