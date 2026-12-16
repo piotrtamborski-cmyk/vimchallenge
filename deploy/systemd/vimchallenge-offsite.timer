@@ -1,0 +1,11 @@
+# Every hour, 20 minutes after the backup: a lost host loses at most about two hours of changes.
+[Unit]
+Description=vimchallenge encrypted copies off the host, every hour
+
+[Timer]
+OnCalendar=*-*-* *:37:00
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

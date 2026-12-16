@@ -1,0 +1,27 @@
+# Sends the newest database copy, and once a day the server's configuration, off the host, encrypted
+# with age (deploy/offsite.sh). Started by vimchallenge-offsite.timer; does nothing until
+# /etc/vimchallenge/offsite.env exists (deploy/README.md, Off-host copies).
+[Unit]
+Description=vimchallenge encrypted copies off the host
+Documentation=https://github.com/piotrtamborski-cmyk/vimchallenge/blob/main/deploy/README.md
+ConditionPathExists=/etc/vimchallenge/offsite.env
+After=network-online.target vimchallenge-backup.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Root: the database copies and /etc/vimchallenge/web.env are readable by their owners only.
+EnvironmentFile=/etc/vimchallenge/offsite.env
+ExecStart=/usr/bin/flock -w 600 /run/lock/vimchallenge-offsite.lock /usr/bin/bash /home/vimchallenge/current/deploy/offsite.sh
+StateDirectory=vimchallenge-offsite
+StateDirectoryMode=0755
+TimeoutStartSec=30min
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077

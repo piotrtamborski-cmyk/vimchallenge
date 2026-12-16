@@ -32,6 +32,7 @@ Files in `deploy/systemd/`:
 |---|---|---|
 | `vimchallenge-web.service`, `vimchallenge-judge.service` | `/etc/systemd/system/` | The services: user, port, memory cap, journal rate limit, the web app's database directory and secrets file. The judge may connect to localhost only. |
 | `vimchallenge-backup.service`, `vimchallenge-backup.timer` | `/etc/systemd/system/` | The database copy, every hour; every copy is kept for two days, then the last of each day, for 14 days. |
+| `vimchallenge-offsite.service`, `vimchallenge-offsite.timer` | `/etc/systemd/system/` | The newest copy and the server's configuration, encrypted with age, to another machine every hour (`deploy/offsite.sh`). Idle until `/etc/vimchallenge/offsite.env` exists. |
 | `sandbox.conf` | `/etc/systemd/system/<service>.service.d/` for both services | No privileges or capabilities, a system call filter. Works in LXC. |
 | `sandbox-mounts.conf` | same directories | Read-only file system (except the database directory), private `/tmp` and `/dev`. Needs mount namespaces, which some LXC containers refuse. |
 
@@ -74,12 +75,13 @@ memory, run it with `NODE_OPTIONS=--max-old-space-size=1024` in front of `bash`.
 
 ```bash
 cd /home/vimchallenge/current/deploy/systemd
-cp vimchallenge-web.service vimchallenge-judge.service vimchallenge-backup.service vimchallenge-backup.timer /etc/systemd/system/
+cp vimchallenge-web.service vimchallenge-judge.service vimchallenge-backup.service vimchallenge-backup.timer \
+  vimchallenge-offsite.service vimchallenge-offsite.timer /etc/systemd/system/
 for s in vimchallenge-web vimchallenge-judge; do
   mkdir -p /etc/systemd/system/$s.service.d
   cp sandbox.conf sandbox-mounts.conf /etc/systemd/system/$s.service.d/
 done
-systemd-analyze verify /etc/systemd/system/vimchallenge-{web,judge,backup}.service /etc/systemd/system/vimchallenge-backup.timer
+systemd-analyze verify /etc/systemd/system/vimchallenge-{web,judge,backup,offsite}.service /etc/systemd/system/vimchallenge-{backup,offsite}.timer
 systemctl daemon-reload
 systemctl enable --now vimchallenge-judge vimchallenge-web vimchallenge-backup.timer
 systemctl status vimchallenge-judge vimchallenge-web --no-pager
@@ -341,7 +343,8 @@ failure loses at most about an hour of changes. Each copy is a complete SQLite f
 for 48 hours; after that only the last copy of each UTC day stays, and none past 14 days. `release.sh`
 makes its own copy just before it switches releases, `vimchallenge-<UTC time>-release.db`, and that one
 stays the full 14 days: it is the database the previous release can read (see Rolling back). That is
-about 60 copies at a time. Pull them off the host like other backups.
+about 60 copies at a time. They are on the same host as the database, so they do not survive losing
+it: [Off-host copies](#off-host-copies) sends them elsewhere.
 `journalctl -u vimchallenge-backup` shows each run; a failed one leaves the unit `failed`.
 
 To restore a copy:
@@ -381,6 +384,89 @@ differs. The live side has more rows when the site changed since the copy. For t
 recovery-time targets (2 h and 4 h to begin with), note the age of the newest copy
 (`ls -l /var/backups/vimchallenge | tail -2`) and how long the steps above take by hand.
 
+## Off-host copies
+
+`vimchallenge-offsite.timer` runs `deploy/offsite.sh` at 37 minutes past every hour, after the hourly
+copy. It sends the newest copy to another machine, and once a day a bundle of the server's
+configuration that git does not have: `/etc/vimchallenge` (the sign-in secrets), the `vimchallenge-*`
+units and drop-ins, and the cloudflared configuration and tunnel credentials. Everything is encrypted
+with [age](https://age-encryption.org) before it leaves the host. The host keeps only the public key,
+so neither the host nor the other machine can read the copies. If the host is lost, at most about two
+hours of changes are lost (the recovery-point target).
+
+On the other machine, under the directory you choose:
+
+```text
+db/vimchallenge-<UTC time>.db.age       the copy, encrypted
+db/vimchallenge-<UTC time>.db.sha256    checksum of the copy before encryption
+config/config-<UTC day>.tar.gz.age      the configuration, with MANIFEST.txt (release, timers)
+```
+
+Each file goes to `.incoming/` first and is moved into place only when its checksum matches there.
+Every copy stays for 48 hours, then the last copy of each day for 30 days and the last of each month
+for 12 months (`OFFSITE_KEEP_DAYS`, `OFFSITE_KEEP_MONTHS`). Pruning runs only after a verified
+upload. That is about 80 copies; a copy compresses poorly once encrypted, so plan for 80 times the
+database size.
+
+**The key pair.** Make it on your own computer, not on a server:
+
+```bash
+age-keygen -o vimchallenge-offsite.agekey    # prints the public key: age1…
+```
+
+Put the private key file in your password manager, and keep a printed copy. Then delete the loose
+file. Without it the off-host copies cannot be read; the copies on the host do not need it.
+
+**The other machine** needs ssh, `rsync` and `sha256sum`, and an account the host may write to with
+a key of its own. A storage box, another server or a home machine will do, as long as it does not
+share a failure with the host. Restrict the key there as far as it allows. Then, on the host:
+
+```bash
+apt install -y age rsync
+ssh-keygen -t ed25519 -N '' -C vimchallenge-offsite -f /etc/vimchallenge/offsite-key
+cat /etc/vimchallenge/offsite-key.pub                 # add it to the account on the other machine
+install -m 0644 /dev/stdin /etc/vimchallenge/offsite-recipients.txt <<'EOF'
+# public key of vimchallenge-offsite.agekey; the private half is off the servers
+age1…
+EOF
+install -m 0600 /dev/stdin /etc/vimchallenge/offsite.env <<'EOF'
+OFFSITE_TARGET=user@backup-host:vimchallenge
+EOF
+```
+
+`OFFSITE_TARGET` is `user@host:directory` (the directory is relative to that account's home), or an
+absolute directory on a mounted disk. `OFFSITE_SSH_PORT` sets another port; `OFFSITE_SSH_KEY` and
+`OFFSITE_RECIPIENTS` point elsewhere than the files above. The first connection records the other
+machine's host key in `/var/lib/vimchallenge-offsite/known_hosts`.
+
+```bash
+systemctl start vimchallenge-offsite.service
+journalctl -u vimchallenge-offsite -n 20 --no-pager    # offsite: sent … / done
+systemctl enable --now vimchallenge-offsite.timer
+```
+
+A run fails when the newest copy on the host is more than 3 hours old (`OFFSITE_MAX_AGE_HOURS`),
+so it does not hide a broken hourly backup. After that it checks the newest copy against what is
+already sent and sends nothing new until there is a new copy.
+
+**Read a copy back, once now and then after each change of key.** An encrypted copy nobody has
+decrypted is not a backup. On your own computer, with the private key:
+
+```bash
+rsync -a user@backup-host:vimchallenge/db/vimchallenge-<time>.db.{age,sha256} .
+age -d -i vimchallenge-offsite.agekey -o vimchallenge-<time>.db vimchallenge-<time>.db.age
+sha256sum -c vimchallenge-<time>.db.sha256
+rsync -a user@backup-host:vimchallenge/config/config-<day>.tar.gz.age .
+age -d -i vimchallenge-offsite.agekey config-<day>.tar.gz.age | tar -tzvf -    # look; extract into an empty directory, never over /
+```
+
+Then run the [restore drill](#restore-drill) on the decrypted copy: put it on the host (or on a new
+one), as root, in a directory the service user can read, and pass that path instead of the newest
+local copy. To restore from it, follow [Backups and restore](#backups-and-restore) with that file.
+
+Check now, not during an incident, that you can log in to the other machine without this host.
+Note how next to the private key.
+
 ## Daily challenge corrections
 
 When a task of a day's set turns out to be faulty (a wrong goal, a judge fault), take it out of that
@@ -407,6 +493,7 @@ so it shows the change at once; there is nothing to restart.
 | Memory and CPU of each service | `systemctl show -p MemoryCurrent,MemoryPeak,CPUUsageNSec vimchallenge-web vimchallenge-judge` | memory well under `MemoryMax` (web 400 MB, judge 350 MB); CPU seconds per minute |
 | Disk | `df -h /home /var/lib /var/backups` | room for two releases (about 700 MB each) and about 60 copies of the database |
 | Backups | `systemctl list-timers vimchallenge-backup.timer`, `journalctl -u vimchallenge-backup -n 5` | a copy every hour, none `failed` |
+| Off-host copies | `bash ~vimchallenge/current/deploy/offsite.sh --status` | `last good run N minutes ago`; it exits with 1 past 3 hours |
 | Errors | `journalctl -u vimchallenge-web -u vimchallenge-judge -p warning --since -1h` | judge timeouts, sign-in failures, database errors |
 | Check times | the judge's log lines (time per request) | most well under 500 ms |
 | Open connections | `ss -tn state established '( sport = :3100 )' \| wc -l` | about one per open room or daily page; room streams stop at 1000 (`ROOM_STREAMS_TOTAL`) |
@@ -519,12 +606,13 @@ minutes; an address gets at most 5 links an hour.
 ## Remove
 
 ```bash
-systemctl disable --now vimchallenge-web vimchallenge-judge vimchallenge-backup.timer
+systemctl disable --now vimchallenge-web vimchallenge-judge vimchallenge-backup.timer vimchallenge-offsite.timer
 rm -r /etc/systemd/system/vimchallenge-{web,judge}.service /etc/systemd/system/vimchallenge-{web,judge}.service.d \
-  /etc/systemd/system/vimchallenge-backup.{service,timer}
+  /etc/systemd/system/vimchallenge-{backup,offsite}.{service,timer}
 systemctl daemon-reload
 ```
 
 Then remove the public hostname from the tunnel, and the user with `deluser --remove-home vimchallenge`.
 The database (`/var/lib/vimchallenge`), its copies (`/var/backups/vimchallenge`) and the secrets
 (`/etc/vimchallenge`) stay until you delete them; revoke the OAuth clients and the Resend key too.
+The off-host copies stay on the other machine; remove the host's key from it.
