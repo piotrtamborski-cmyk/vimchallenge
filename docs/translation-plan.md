@@ -197,7 +197,7 @@ Szczegóły:
 - `<html lang={lang}>`, przetłumaczone `title` i `description`.
 - `alternates.languages` w metadanych każdej strony (Next generuje `<link rel="alternate" hreflang>`): `en`, `de`, `es`,
   `fr`, `it`, `pl`, `pt` i `x-default` → wersja bez prefiksu.
-- Do rozważenia `app/sitemap.ts` z wersjami językowymi (lekcje, zadania i strony główne to ok. 100 adresów na język).
+- `app/sitemap.ts` z wersjami językowymi (lekcje, zadania i strony główne: 105 adresów na język) — zrobione 2026-12-21.
 
 ---
 
@@ -356,9 +356,10 @@ spacja”.
 > **Stan 2026-12-21:** etapy 3 i 4 mają pierwszą wersję: interfejs, 18 lekcji i 80 zadań po polsku, niemiecku,
 > francusku, hiszpańsku, włosku i portugalsku (pt-BR), wszystkie w `LANGS` i oznaczone w przełączniku jako „beta”
 > (`BETA_LANGS`), dopóki ktoś znający język i Vima ich nie przejdzie. Glosariusz i zasady stylu, których się trzymają,
-> są w `packages/tasks/i18n/GLOSSARY.md`. Do zrobienia: recenzje (polski — Ty, na .250), zdjęcie „beta” po recenzji
-> i sitemap (etap 5). Szablon zgłaszania błędów jest w `.github/ISSUE_TEMPLATE/translation.yml`; każda strona w innym
-> języku niż angielski ma w stopce link, który otwiera go z wypełnionym językiem i adresem strony.
+> są w `packages/tasks/i18n/GLOSSARY.md`. Do zrobienia: recenzje (polski — Ty, na .250) i zdjęcie „beta” po recenzji.
+> Szablon zgłaszania błędów jest w `.github/ISSUE_TEMPLATE/translation.yml`; każda strona w innym języku niż angielski
+> ma w stopce link, który otwiera go z wypełnionym językiem i adresem strony. `/sitemap.xml` (`apps/web/lib/sitemap.ts`)
+> wymienia każdą publiczną stronę w każdym języku z wersjami językowymi i `x-default`, a `/robots.txt` na nią wskazuje.
 >
 > **Stan 2026-11-28:** etap 2 jest zrobiony na gałęzi `claude/i18n-content`: pliki `packages/tasks/i18n/{lang}.json`,
 > tłumaczenie stron, widoków pokoju i wyzwania dnia (JSON i SSE, według cookie `vc_lang`), e-mail w języku gracza, testy

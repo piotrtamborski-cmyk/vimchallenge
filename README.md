@@ -237,6 +237,11 @@ Vim has reviewed them (`BETA_LANGS` in `locales.ts`); the terms and style they s
 translation error" link in the footer: it opens a new issue from
 `.github/ISSUE_TEMPLATE/translation.yml` with the language and the page's address filled in.
 
+`/sitemap.xml` lists every public page (home, lessons, tasks, daily, rooms, leaderboards, privacy)
+in every language, each with the addresses of the same page in the others and English as
+`x-default`, as the `hreflang` links on the pages do (`apps/web/lib/sitemap.ts`); `/robots.txt`
+points to it. Both use `PUBLIC_URL`.
+
 ## Content Security Policy
 
 Every page gets a Content Security Policy with a fresh nonce (`apps/web/proxy.ts`, policy in
