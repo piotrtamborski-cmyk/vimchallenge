@@ -33,7 +33,7 @@ export const pt: Messages = {
     keys: { one: '{n} tecla', other: '{n} teclas' },
     points: { one: '{n} ponto', other: '{n} pontos' },
     keysTyped: 'Teclas digitadas',
-    altEnter: '<kbd>Alt+Enter</kbd> verifica sem sair do modo',
+    altEnter: '<kbd>Alt+Enter</kbd> verifica sem sair do modo atual',
     localTime: '{time} no seu horário',
     utcTime: '{time} UTC',
     seconds: '{n} s',
@@ -93,7 +93,7 @@ export const pt: Messages = {
     hideHint: 'Esconder a dica',
     oneSolution: 'Uma solução possível:',
     startOver: 'Recomeçar',
-    leaveEditor: '<kbd>Esc</kbd> e depois <kbd>Tab</kbd> sai do editor',
+    leaveEditor: 'Aperte <kbd>Esc</kbd> e depois <kbd>Tab</kbd> para sair do editor',
     solvedIn: { one: 'Resolvida com {n} tecla.', other: 'Resolvida com {n} teclas.' },
     practiseAnother: 'Praticar com outro texto →',
     tryAnother: 'Ou tente outro texto →',
@@ -141,7 +141,7 @@ export const pt: Messages = {
     keyError: '{key}: {detail}',
     needsKeyboard: {
       title: 'Isto precisa de um teclado',
-      task: 'O Vim se joga com teclas como Esc e Ctrl, que os teclados na tela não têm. Abra esta página em um computador ou conecte um teclado.',
+      task: 'Para jogar com o Vim você precisa de teclas como Esc e Ctrl, que os teclados na tela não têm. Abra esta página em um computador ou conecte um teclado.',
       daily:
         'A série de hoje é uma tentativa contra o relógio, e o Vim precisa de teclas como Esc e Ctrl, que os teclados na tela não têm. Comece em um computador ou conecte um teclado antes.',
       room: 'O Vim precisa de teclas como Esc e Ctrl, que os teclados na tela não têm. Daqui você pode assistir à partida; para jogar, entre de um computador ou conecte um teclado.',
@@ -216,7 +216,7 @@ export const pt: Messages = {
     timeLeft: 'Tempo restante para a série inteira: {clock}',
     finishing: 'Encerrando sua tentativa…',
     resultTitle: 'Sua tentativa de {day}: {points} de {max} pontos',
-    league: '{league} pontos de liga (sua parte do máximo da série, em escala até 1000) · <link>Ver o ranking →</link>',
+    league: '{league} pontos de liga (sua proporção do máximo da série, numa escala de 0 a 1000) · <link>Ver o ranking →</link>',
     levelN: 'nível {level}',
     voided: '(anulada: não conta)',
     practise: 'Praticar →',
@@ -232,7 +232,7 @@ export const pt: Messages = {
     signedOut: '<signin>Entre</signin> para jogar a série de hoje. Até a meia-noite UTC ({time}) todos recebem as mesmas cinco tarefas.',
     guests: 'Sem conta, você pode <tasks>praticar qualquer tarefa</tasks> ou jogar com amigos em uma <rooms>sala</rooms>.',
     needsEmail:
-      'O desafio diário precisa de um endereço de e-mail verificado na sua conta, para que cada jogador tenha uma só tentativa. Conecte um link por e-mail, ou uma conta do GitHub ou do Google com endereço verificado, na <link>página da sua conta</link>.',
+      'O desafio diário precisa de um endereço de e-mail verificado na sua conta, para que cada jogador tenha uma só tentativa. Adicione um e-mail para entrar por link, ou conecte uma conta do GitHub ou do Google com endereço verificado, na <link>página da sua conta</link>.',
   },
   room: {
     levelName: { mixed: 'níveis crescentes', level: 'nível {level}' },
@@ -284,7 +284,7 @@ export const pt: Messages = {
   rooms: {
     title: 'Salas',
     intro:
-      'Joguem com amigos as mesmas tarefas no mesmo instante. Todos recebem o mesmo texto; toda solução correta pontua, e as mais rápidas pontuam mais. Não precisa de conta.',
+      'Jogue com seus amigos as mesmas tarefas no mesmo instante. Todos recebem o mesmo texto; toda solução correta pontua, e as mais rápidas pontuam mais. Não precisa de conta.',
     error: {
       settings: 'Escolha de 1 a 5 rodadas e um nível.',
       rate: 'Salas demais criadas pela sua rede agora há pouco. Espere alguns minutos.',
@@ -334,7 +334,7 @@ export const pt: Messages = {
     notFinal: 'Ainda não é definitivo: tentativas deste período podem estar em andamento, então as posições podem mudar.',
     dailyRule: 'Primeiro mais pontos, depois mais soluções, depois menos tempo nelas (em segundos inteiros); resultados iguais dividem a posição.',
     leagueRule:
-      'Pontos de liga somados ao longo dos dias: cada dia vale até 1000, sua parte do máximo daquele dia em escala até 1000. Somas iguais dividem a posição.',
+      'Pontos de liga somados ao longo dos dias: cada dia vale até 1000, sua proporção do máximo daquele dia, numa escala de 0 a 1000. Somas iguais dividem a posição.',
     empty: 'Ainda não há ninguém no ranking público.',
     playToday: 'Jogar a série de hoje →',
     pages: 'Páginas',

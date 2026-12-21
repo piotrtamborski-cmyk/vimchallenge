@@ -1307,7 +1307,7 @@
       "title": "Wiersze",
       "summary": "Otwieraj, usuwaj, kopiuj i przenoś całe wiersze.",
       "body": [
-        "Podwojony operator działa na cały wiersz: `dd` usuwa bieżący wiersz, a `yy` go kopiuje (ang. *yank*).",
+        "Podwojony operator działa na cały wiersz: `dd` usuwa bieżący wiersz, a `yy` go kopiuje (ang. „yank”).",
         "`p` wkleja to, co usunięto lub skopiowano, za kursorem; całe wiersze trafiają pod bieżący wiersz. `P` wkleja nad nim.",
         "Dlatego `ddp` zamienia wiersz z następnym, a `yyp` powiela wiersz.",
         "`o` i `O` otwierają nowy wiersz poniżej lub powyżej, gotowy do pisania."

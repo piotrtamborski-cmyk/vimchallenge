@@ -37,7 +37,7 @@ export const it: Messages = {
     points: { one: '{n} punto', other: '{n} punti' },
     keysTyped: 'Tasti premuti',
     altEnter: '<kbd>Alt+Invio</kbd> verifica senza uscire dalla modalità',
-    localTime: '{time} ora tua',
+    localTime: '{time}, ora locale',
     utcTime: '{time} UTC',
     seconds: '{n} s',
   },
@@ -103,8 +103,8 @@ export const it: Messages = {
     goal: 'Obiettivo',
     now: 'Adesso',
     stuck: {
-      one: 'Bloccato? La lezione {lessons} spiega i tasti per farlo.',
-      other: 'Bloccato? Le lezioni {lessons} spiegano i tasti per farlo.',
+      one: 'Serve una mano? La lezione {lessons} spiega i tasti per farlo.',
+      other: 'Serve una mano? Le lezioni {lessons} spiegano i tasti per farlo.',
     },
     confirming: 'Conferma sul server…',
     confirmedSaved: 'Il server ha rieseguito i tuoi tasti, ha confermato la soluzione e l’ha salvata nei tuoi progressi.',
@@ -231,11 +231,11 @@ export const it: Messages = {
     title: 'Sfida del giorno',
     description: 'Cinque prove di Vim al giorno, una per livello, uguali per tutti: un solo tentativo, a tempo, per le classifiche.',
     intro:
-      'Cinque prove, una per livello, oggi uguali per tutti. Un tentativo per account; il tuo risultato conta per le <link>classifiche</link> giornaliera, settimanale, mensile e di sempre.',
+      'Cinque prove, una per livello, oggi uguali per tutti. Un tentativo per account; il tuo risultato conta per le <link>classifiche</link> giornaliere, settimanali, mensili e di sempre.',
     signedOut: '<signin>Accedi</signin> per giocare la serie di oggi. Fino a mezzanotte UTC ({time}) tutti ricevono le stesse cinque prove.',
     guests: 'Senza account puoi <tasks>esercitarti su qualsiasi prova</tasks> o giocare con gli amici in una <rooms>stanza</rooms>.',
     needsEmail:
-      'La sfida del giorno richiede un indirizzo email verificato sul tuo account, così ogni giocatore ha un solo tentativo. Collega un link via email, o un account GitHub o Google con un indirizzo verificato, nella <link>pagina del tuo account</link>.',
+      'La sfida del giorno richiede un indirizzo email verificato sul tuo account, così ogni giocatore ha un solo tentativo. Collega l’accesso con link via email, o un account GitHub o Google con un indirizzo verificato, nella <link>pagina del tuo account</link>.',
   },
   room: {
     levelName: { mixed: 'livelli crescenti', level: 'livello {level}' },
@@ -260,8 +260,8 @@ export const it: Messages = {
     ready: 'pronto',
     notReady: 'non pronto',
     away: '(assente)',
-    imReady: 'Sono pronto',
-    notReadyButton: 'Non pronto',
+    imReady: 'Ci sono',
+    notReadyButton: 'Non ancora',
     startMatch: 'Avvia la partita',
     leave: 'Esci dalla stanza',
     roundTitle:
@@ -287,7 +287,7 @@ export const it: Messages = {
   rooms: {
     title: 'Stanze',
     intro:
-      'Giocate con gli amici le stesse prove nello stesso momento. Tutti ricevono lo stesso testo; ogni soluzione corretta fa punti, e quelle più veloci ne fanno di più. Non serve un account.',
+      'Gioca con gli amici le stesse prove nello stesso momento. Tutti ricevono lo stesso testo; ogni soluzione corretta fa punti, e quelle più veloci ne fanno di più. Non serve un account.',
     error: {
       settings: 'Scegli da 1 a 5 round e un livello.',
       rate: 'Troppe stanze create dalla tua rete in questo momento. Aspetta qualche minuto.',

@@ -41,7 +41,7 @@ export const de: Messages = {
   lang: {
     menu: 'Sprache',
     autoNotice:
-      'Diese Seite wird auf {language} angezeigt, weil dein Browser das so wünscht. <link>Zu Englisch wechseln</link> oder unten auf jeder Seite eine andere Sprache wählen.',
+      'Diese Seite wird auf {language} angezeigt, weil dein Browser diese Sprache anfordert. <link>Auf Englisch umstellen</link> oder unten auf jeder Seite eine andere Sprache wählen.',
   },
   home: {
     question: 'Kannst du diesen Text in Vim korrigieren?',
@@ -293,7 +293,7 @@ export const de: Messages = {
       full: 'Dieser Raum ist voll: höchstens acht Spieler.',
       joinRate: 'Gerade gab es zu viele Beitritte aus deinem Netzwerk. Bitte warte eine Minute.',
     },
-    create: 'Raum eröffnen',
+    create: 'Raum erstellen',
     yourName: 'Dein Name im Raum',
     rounds: 'Runden',
     tasks: 'Aufgaben',
@@ -309,11 +309,11 @@ export const de: Messages = {
       'Eine richtige Lösung bringt die Punkte ihrer Stufe: {levels}. Eine Lösung innerhalb der Referenzzeit der Aufgabe bringt ein Viertel mehr; danach schrumpft der Bonus bis zur doppelten Zeit auf null. Eine Runde dauert viermal die Referenzzeit (mindestens eine Minute) oder endet früher, sobald alle fertig sind.',
     levelPoints: '{points} (Stufe {level})',
     scoringChecks:
-      'Eine fehlgeschlagene Prüfung kostet nichts, aber die Uhr läuft weiter. Es zählt die Zeit, zu der der Server deine Prüfung erhalten hat. Der Stand ordnet die Spieler nach Punkten, dann nach Lösungen, dann nach der Zeit für die Lösungen.',
+      'Eine fehlgeschlagene Prüfung kostet nichts, aber die Uhr läuft weiter. Es zählt die Zeit, zu der der Server deine Prüfung erhalten hat. Die Rangliste ordnet die Spieler nach Punkten, dann nach Lösungen, dann nach der Zeit für die Lösungen.',
     roomTitle: 'Raum',
     noSuchTitle: 'Diesen Raum gibt es nicht',
     noSuchBody: 'Der Code ist falsch oder der Raum ist abgelaufen: Räume werden eine Woche nach ihrem letzten Spiel gelöscht.',
-    startNew: 'Neuen Raum eröffnen',
+    startNew: 'Neuen Raum erstellen',
     joinTitle: 'Raum {code} beitreten',
     here: { one: '{n} Spieler hier: {names}.', other: '{n} Spieler hier: {names}.' },
     underWay: 'Ein Match läuft gerade. Du spielst beim nächsten mit.',
@@ -330,7 +330,7 @@ export const de: Messages = {
     earlier: '← früher',
     later: 'später →',
     final: 'Endgültig.',
-    allSoFar: 'Alle bisherigen Tage, heute eingeschlossen, solange seine Durchgänge laufen.',
+    allSoFar: 'Alle bisherigen Tage, einschließlich heute, solange heutige Durchgänge noch laufen.',
     notFinal: 'Noch nicht endgültig: Durchgänge in diesem Zeitraum können noch laufen, Plätze können sich also ändern.',
     dailyRule: 'Zuerst die meisten Punkte, dann mehr Lösungen, dann weniger Zeit dafür (in ganzen Sekunden); gleiche Ergebnisse teilen sich einen Platz.',
     leagueRule:

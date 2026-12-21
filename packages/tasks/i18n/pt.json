@@ -200,9 +200,9 @@
       "source": "e804d503",
       "title": "Encontrar um caractere",
       "prompts": [
-        "Salte para os dois-pontos desta linha.",
-        "Salte para o sinal de igual desta linha.",
-        "Salte para a vírgula desta linha."
+        "Pule para os dois-pontos desta linha.",
+        "Pule para o sinal de igual desta linha.",
+        "Pule para a vírgula desta linha."
       ],
       "steps": [
         [],
@@ -284,9 +284,9 @@
       "source": "b42097a0",
       "title": "Pular palavras com um número",
       "prompts": [
-        "Salte da primeira palavra para o começo da terceira.",
-        "Salte da primeira palavra para o começo da terceira.",
-        "Salte da primeira palavra para o começo da quarta."
+        "Pule da primeira palavra para o começo da terceira.",
+        "Pule da primeira palavra para o começo da terceira.",
+        "Pule da primeira palavra para o começo da quarta."
       ],
       "steps": [
         [],
@@ -637,7 +637,7 @@
     },
     "delete-around-brackets": {
       "source": "52fe2d76",
-      "title": "Apagar com os colchetes",
+      "title": "Apagar em volta dos colchetes",
       "prompts": [
         "Apague os colchetes com tudo o que está dentro deles, de modo que as letras dos dois lados se encontrem.",
         "Apague o primeiro par de colchetes com o que está dentro.",
@@ -679,11 +679,11 @@
     },
     "jump-to-the-matching-bracket": {
       "source": "af5c27d4",
-      "title": "Saltar para o parêntese correspondente",
+      "title": "Pular para o parêntese correspondente",
       "prompts": [
-        "Do parêntese de abertura de `call`, salte para o parêntese que o fecha.",
-        "Do primeiro `(`, salte para o parêntese que o fecha.",
-        "Do primeiro `[`, salte para o colchete que o fecha."
+        "Do parêntese de abertura de `call`, pule para o parêntese que o fecha.",
+        "Do primeiro `(`, pule para o parêntese que o fecha.",
+        "Do primeiro `[`, pule para o colchete que o fecha."
       ],
       "steps": [
         [],
@@ -737,9 +737,9 @@
       "source": "a77ce404",
       "title": "Trocar dois campos",
       "prompts": [
-        "Transforme cada registro `surname,name` em `name surname`.",
-        "Transforme cada registro `colour,fruit` em `fruit colour`.",
-        "Transforme cada registro `letter,digit` em `digit letter`."
+        "Transforme cada entrada `surname,name` em `name surname`.",
+        "Transforme cada entrada `colour,fruit` em `fruit colour`.",
+        "Transforme cada entrada `letter,digit` em `digit letter`."
       ],
       "steps": [
         [],
@@ -985,11 +985,11 @@
     },
     "macro-on-records": {
       "source": "812f86bf",
-      "title": "Uma macro em registros",
+      "title": "Uma macro em entradas",
       "prompts": [
-        "Grave em `a` uma macro que transforme um registro `name:role` em `role (name)` e vá para a próxima linha. Reproduza-a nos dois registros seguintes.",
-        "Grave em `a` uma macro que transforme um registro `key:value` em `value (key)` e vá para a próxima linha. Reproduza-a nos dois registros seguintes.",
-        "Grave em `a` uma macro que transforme um registro `letter:digit` em `digit (letter)` e vá para a próxima linha. Reproduza-a nos três registros seguintes."
+        "Grave em `a` uma macro que transforme uma entrada `name:role` em `role (name)` e vá para a próxima linha. Reproduza-a nas duas entradas seguintes.",
+        "Grave em `a` uma macro que transforme uma entrada `key:value` em `value (key)` e vá para a próxima linha. Reproduza-a nas duas entradas seguintes.",
+        "Grave em `a` uma macro que transforme uma entrada `letter:digit` em `digit (letter)` e vá para a próxima linha. Reproduza-a nas três entradas seguintes."
       ],
       "steps": [
         [
@@ -1019,7 +1019,7 @@
     },
     "trim-a-block": {
       "source": "489137e1",
-      "title": "Aparar um bloco",
+      "title": "Limpar um bloco",
       "prompts": [
         "Remova os espaços no fim das linhas só entre `BEGIN` e `END`. Mantenha as linhas vazias e a indentação.",
         "Remova os espaços no fim das linhas só entre `BEGIN` e `END`.",
@@ -1173,9 +1173,9 @@
       "source": "4b0b6887",
       "title": "Uma macro para pares chave-valor",
       "prompts": [
-        "Grave em `a` uma macro que transforme `key: value` em `key=value` e vá para o começo da próxima linha. Aplique-a aos três registros.",
-        "Grave em `a` uma macro que transforme `key: value` em `key=value` e vá para o começo da próxima linha. Aplique-a aos dois registros.",
-        "Grave em `a` uma macro que transforme `key: value` em `key=value` e vá para o começo da próxima linha. Aplique-a aos quatro registros."
+        "Grave em `a` uma macro que transforme `key: value` em `key=value` e vá para o começo da próxima linha. Aplique-a às três entradas.",
+        "Grave em `a` uma macro que transforme `key: value` em `key=value` e vá para o começo da próxima linha. Aplique-a às duas entradas.",
+        "Grave em `a` uma macro que transforme `key: value` em `key=value` e vá para o começo da próxima linha. Aplique-a às quatro entradas."
       ],
       "steps": [
         [
@@ -1244,12 +1244,12 @@
       "source": "d86d8068",
       "section": "Primeiros minutos",
       "title": "Movendo o cursor",
-      "summary": "Ande por caracteres e linhas, e salte para as pontas de uma linha e do arquivo.",
+      "summary": "Ande por caracteres e linhas, e vá para o começo e o fim de uma linha e do arquivo.",
       "body": [
         "No modo normal, `h`, `j`, `k` e `l` movem o cursor para a esquerda, para baixo, para cima e para a direita. Elas ficam sob a sua mão direita, então você não precisa procurar as setas.",
         "Um número antes de um movimento o repete: `3l` anda três caracteres para a direita e `2j` desce duas linhas.",
         "`0` vai para a primeira coluna da linha, `^` para o primeiro caractere não branco e `$` para o último caractere.",
-        "`gg` salta para a primeira linha do arquivo e `G` para a última. Com um número, `G` vai para aquela linha: `5G` é a linha 5."
+        "`gg` pula para a primeira linha do arquivo e `G` para a última. Com um número, `G` vai para aquela linha: `5G` é a linha 5."
       ],
       "does": [
         "Esquerda, baixo, cima, direita",
@@ -1266,11 +1266,11 @@
       "source": "bf6b6fa4",
       "section": "Primeiros minutos",
       "title": "Editando um só caractere",
-      "summary": "Substitua, apague e troque maiúscula por minúscula de um caractere, e altere um número.",
+      "summary": "Substitua, apague e alterne maiúscula e minúscula de um caractere, e altere um número.",
       "body": [
         "Muitas correções mexem em um só caractere, e o Vim tem para cada uma um comando que deixa você no modo normal.",
         "`r` seguido de um caractere substitui o caractere sob o cursor: `ra` coloca um `a` ali. `x` apaga o caractere sob o cursor e `X` o anterior.",
-        "`~` troca maiúscula por minúscula no caractere sob o cursor e avança, então `~~~` troca três.",
+        "`~` alterna entre maiúscula e minúscula no caractere sob o cursor e avança, então `~~~` alterna três.",
         "`<C-a>` soma um ao número sob o cursor ou depois dele, e `<C-x>` subtrai um. Com um número antes, muda mais: `5<C-a>` soma cinco."
       ],
       "does": [
@@ -1307,7 +1307,7 @@
       "title": "Linhas",
       "summary": "Abra, apague, copie e mova linhas inteiras.",
       "body": [
-        "Um operador dobrado age na linha inteira: `dd` apaga a linha atual e `yy` a copia (em inglês, *yank*).",
+        "Um operador dobrado age na linha inteira: `dd` apaga a linha atual e `yy` a copia (em inglês, “yank”).",
         "`p` cola o que você apagou ou copiou depois do cursor; para linhas inteiras, isso é abaixo da linha atual. `P` cola acima.",
         "Então `ddp` troca uma linha com a de baixo, e `yyp` duplica uma linha.",
         "`o` e `O` abrem uma linha nova abaixo ou acima, pronta para digitar."
@@ -1327,7 +1327,7 @@
       "title": "Busca",
       "summary": "Encontre um caractere na linha, busque um padrão no arquivo e vá para a próxima ocorrência.",
       "body": [
-        "`f` seguido de um caractere vai até a próxima ocorrência dele na linha: `fx` salta para o próximo `x`. `t` para logo antes, e `F` e `T` procuram para trás.",
+        "`f` seguido de um caractere vai até a próxima ocorrência dele na linha: `fx` pula para o próximo `x`. `t` para logo antes, e `F` e `T` procuram para trás.",
         "`;` repete o último `f` ou `t`, e `,` o repete no sentido contrário.",
         "`/` busca no arquivo inteiro: digite um padrão e aperte `<CR>`. `?` busca para trás. `n` vai para a próxima ocorrência e `N` para a anterior.",
         "Aqui a busca diferencia maiúsculas de minúsculas, e os padrões usam a sintaxe do Vim: `/\\<cat\\>` encontra a palavra `cat`, mas não `cats`."
@@ -1408,10 +1408,10 @@
       "title": "Seleção visual",
       "summary": "Selecione caracteres ou linhas, veja a área e aplique um operador sobre ela.",
       "body": [
-        "`v` começa a selecionar caracteres a partir do cursor e `V` linhas inteiras. Os movimentos então ampliam a seleção, que fica destacada, então você vê exatamente o que um operador vai alterar.",
-        "As duas pontas entram: `vwe`, começado no `b` de `beta` em `alpha beta gamma`, seleciona até o último `a` de `gamma`.",
+        "`v` começa a selecionar caracteres a partir do cursor e `V` linhas inteiras. Os movimentos ampliam a seleção, que fica destacada, e assim você vê exatamente o que um operador vai alterar.",
+        "Os dois extremos são incluídos: `vwe`, começado no `b` de `beta` em `alpha beta gamma`, seleciona até o último `a` de `gamma`.",
         "Com uma seleção, um operador age sobre ela na hora: `d` a apaga, `y` a copia, `>` indenta as linhas e `~` troca maiúsculas e minúsculas.",
-        "`o` salta para a outra ponta da seleção e `<Esc>` a encerra. Algumas tarefas querem a seleção ainda ativa no fim: aperte Verificar ou Alt+Enter enquanto ela estiver ativa."
+        "`o` pula para a outra ponta da seleção e `<Esc>` a encerra. Algumas tarefas querem a seleção ainda ativa no fim: aperte Verificar ou Alt+Enter enquanto ela estiver ativa."
       ],
       "does": [
         "Selecionar caracteres",
@@ -1511,11 +1511,11 @@
       "source": "4e8f47b7",
       "section": "Precisão e automação",
       "title": "Marcas e saltos",
-      "summary": "Guarde um lugar e volte a ele, use marcas como intervalo e salte entre parênteses correspondentes.",
+      "summary": "Guarde um lugar e volte a ele, use marcas como intervalo e pule entre parênteses correspondentes.",
       "body": [
         "`ma` coloca a marca `a` no cursor. Depois, a tecla da crase (backtick) seguida de `a` volta exatamente para aquele caractere, e `'a` para o começo da linha dele. No teclado ABNT2, a crase é uma tecla morta: Shift+´, depois a barra de espaço, depois a.",
         "Marcas também nomeiam linhas em comandos Ex: `:'a,'bs/x/y/` substitui da linha da marca `a` até a linha da marca `b`.",
-        "`%` sobre um parêntese salta para o que corresponde a ele, pulando os pares aninhados dentro."
+        "`%` sobre um parêntese pula para o que corresponde a ele, pulando os pares aninhados dentro."
       ],
       "does": [
         "Colocar a marca `a` no cursor",
@@ -1547,11 +1547,11 @@
       "source": "19539fd2",
       "section": "Precisão e automação",
       "title": "Macros",
-      "summary": "Grave uma sequência de teclas uma vez e reproduza-a no próximo registro.",
+      "summary": "Grave uma sequência de teclas uma vez e reproduza-a na próxima entrada.",
       "body": [
         "`qa` começa a gravar suas teclas no registrador `a`, e `q` para. `@a` as reproduz, `2@a` duas vezes, e `@@` repete a última macro reproduzida.",
-        "Uma boa macro funciona em qualquer registro. Comece de um lugar conhecido (`0` para o começo da linha), ande com comandos que não dependem do tamanho do texto (`f:` em vez de `5l`) e termine onde a próxima execução deve começar, geralmente com `j`.",
-        "Comandos Ex também podem fazer parte de uma macro: um `:s` com grupos costuma ser o jeito mais simples de remodelar um registro."
+        "Uma boa macro funciona em qualquer entrada. Comece de um lugar conhecido (`0` para o começo da linha), ande com comandos que não dependem do tamanho do texto (`f:` em vez de `5l`) e termine onde a próxima execução deve começar, geralmente com `j`.",
+        "Comandos Ex também podem fazer parte de uma macro: um `:s` com grupos costuma ser o jeito mais simples de remodelar uma entrada."
       ],
       "does": [
         "Gravar no registrador `a`",

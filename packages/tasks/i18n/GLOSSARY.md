@@ -2,13 +2,21 @@
 
 The terms the translations use, so that a fix or a new text says the same thing as the rest. The
 interface (`apps/web/lib/i18n/messages/{lang}.ts`), the lessons and the tasks (`{lang}.json`) follow
-it. All six languages are first drafts and show as "beta" in the language menu (`BETA_LANGS` in
-`apps/web/lib/i18n/locales.ts`) until a native speaker who knows Vim has played through them.
+it. Polish has been checked by the project's owner, a native speaker; German, Spanish, French, Italian
+and Portuguese have had a full review by a model (Claude Sonnet) against the English, with its fixes
+applied (2026-12-21), and are out of "beta" too. Reports from native speakers are welcome
+(`.github/ISSUE_TEMPLATE/translation.yml`). A language still under
+review would be listed in `BETA_LANGS` (`apps/web/lib/i18n/locales.ts`), which marks it "beta" in the
+language menu.
 
 ## Style
 
 - Informal address everywhere: *du*, *tú*, *tu*, *tu*, *ty*, *você*. Imperative in prompts.
-- Spanish is neutral (no *vosotros*, *computadora*/*archivo*); Portuguese is Brazilian.
+- Spanish is neutral (no *vosotros*, and *computadora*/*archivo* rather than Spain's *ordenador*/*fichero*);
+  Portuguese is Brazilian.
+- The player is one person: singular imperative everywhere, also on the rooms page (*Juega*, *Joue*,
+  *Gioca*, *Jogue*). Where a language would show the player's gender, pick a neutral wording (*Ci sono*,
+  *Listo para jugar*, *Serve una mano?*).
 - Polish avoids the second-person past tense, which shows the player's gender
   (*Rozwiązane: 3 z 10*, not *Rozwiązałeś…*).
 - Vim notation stays in backticks exactly as in English (the tests check it), and so does the text
@@ -16,8 +24,9 @@ it. All six languages are first drafts and show as "beta" in the language menu (
   text.
 - Mode names on the status line stay as Vim shows them (`-- NORMAL --`, `INSERT`); in prose the
   mode is translated ("tryb wstawiania").
-- Button names quoted in a text match the button: *Sprawdź*, *Prüfen*, *Vérifier*, *Comprobar*,
-  *Verifica*, *Verificar*.
+- Button names quoted in a text match the button, and so does the verb for it: *Sprawdź*, *Prüfen*,
+  *Vérifier*, *Comprobar*, *Verifica*, *Verificar* (*prüfe*, *vérifie*, *comprueba*, not "submit").
+- Lessons render only backticks: no `*emphasis*`; quote a word with the language's own quotation marks.
 
 ## Terms
 
@@ -29,7 +38,7 @@ it. All six languages are first drafts and show as "beta" in the language menu (
 | register / unnamed / black hole | Register / unbenannt / Schwarzes Loch | registro / sin nombre / agujero negro | registre / sans nom / trou noir | registro / senza nome / buco nero | rejestr / nienazwany / czarna dziura | registrador / sem nome / buraco negro |
 | mark | Marke | marca | marque | segno | znacznik | marca |
 | text object | Textobjekt | objeto de texto | objet textuel | oggetto testuale | obiekt tekstowy | objeto de texto |
-| record (a line of data) | Datensatz | entrada | enregistrement | record | rekord | registro |
+| record (a line of data) | Datensatz | entrada | entrée | record | rekord | entrada |
 | match (search) | Treffer | coincidencia | occurrence | corrispondenza | dopasowanie | ocorrência |
 | pattern | Muster | patrón | motif | modello | wzorzec | padrão |
 | range | Bereich | rango | plage | intervallo | zakres | intervalo |
@@ -50,4 +59,6 @@ other task is a *prova*.
 
 The lesson *Marks and jumps* tells German, French, Spanish and Brazilian players how to type the
 backtick, which is a dead key on their layouts: the dead key, then Space, then the mark's letter.
-The Italian layout has no backtick key at all; its lesson says nothing about it yet.
+The Italian layout has no backtick key at all; its lesson gives AltGr+' on Linux, Option+\ on macOS
+and Alt+96 on the numeric keypad on Windows. The French note is for French AZERTY on Windows and
+Linux (AltGr+7); macOS and Belgian or Canadian layouts differ.

@@ -230,9 +230,10 @@ what is current, stale or missing; `npm run i18n -- todo <lang>` prints what nee
 the texts and keys the prompts talk about. The tests check that every file lines up with the bank
 and keeps Vim notation in backticks exactly.
 
-The site is in English, German, Spanish, French, Italian, Polish and Brazilian Portuguese. The six
-translations are first drafts, marked "beta" in the language menu until a native speaker who knows
-Vim has reviewed them (`BETA_LANGS` in `locales.ts`); the terms and style they share are in
+The site is in English, German, Spanish, French, Italian, Polish and Brazilian Portuguese. All six
+translations have been reviewed (Polish by a native speaker, the others by a model against the
+English), so none is marked "beta" in the language menu any more; a new language starts in
+`BETA_LANGS` (`locales.ts`) until its review. The terms and style they share are in
 `packages/tasks/i18n/GLOSSARY.md`. Every page in a language other than English has a "Report a
 translation error" link in the footer: it opens a new issue from
 `.github/ISSUE_TEMPLATE/translation.yml` with the language and the page's address filled in.

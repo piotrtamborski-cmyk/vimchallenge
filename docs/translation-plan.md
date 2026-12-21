@@ -356,7 +356,9 @@ spacja”.
 > **Stan 2026-12-21:** etapy 3 i 4 mają pierwszą wersję: interfejs, 18 lekcji i 80 zadań po polsku, niemiecku,
 > francusku, hiszpańsku, włosku i portugalsku (pt-BR), wszystkie w `LANGS` i oznaczone w przełączniku jako „beta”
 > (`BETA_LANGS`), dopóki ktoś znający język i Vima ich nie przejdzie. Glosariusz i zasady stylu, których się trzymają,
-> są w `packages/tasks/i18n/GLOSSARY.md`. Do zrobienia: recenzje (polski — Ty, na .250) i zdjęcie „beta” po recenzji.
+> są w `packages/tasks/i18n/GLOSSARY.md`. Tego samego dnia polski przejrzałeś Ty, a pozostałe pięć języków przeszło
+> pełną recenzję modelu (Claude Sonnet) względem angielskiego; jej poprawki są naniesione i żaden język nie ma już
+> „beta” (`BETA_LANGS` jest pusty). Recenzje rodzimych użytkowników nadal mile widziane, przez szablon zgłoszeń.
 > Szablon zgłaszania błędów jest w `.github/ISSUE_TEMPLATE/translation.yml`; każda strona w innym języku niż angielski
 > ma w stopce link, który otwiera go z wypełnionym językiem i adresem strony. `/sitemap.xml` (`apps/web/lib/sitemap.ts`)
 > wymienia każdą publiczną stronę w każdym języku z wersjami językowymi i `x-default`, a `/robots.txt` na nią wskazuje.

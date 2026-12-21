@@ -10,10 +10,10 @@ export const DEFAULT_LANG = 'en';
 export const LANGS: readonly string[] = ['en', 'de', 'es', 'fr', 'it', 'pl', 'pt'];
 
 /**
- * Languages whose translation no native speaker who knows Vim has reviewed yet: the language menu
- * marks them "beta". A language leaves this list after its review.
+ * Languages whose translation has not been reviewed yet: the language menu marks them "beta". A new
+ * language starts here and leaves after its review (all of today's have had theirs).
  */
-export const BETA_LANGS: ReadonlySet<string> = new Set(['de', 'es', 'fr', 'it', 'pl', 'pt']);
+export const BETA_LANGS: ReadonlySet<string> = new Set<string>();
 
 /**
  * A made-up language for development: every message stretched and accented, so text left out of

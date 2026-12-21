@@ -206,7 +206,7 @@ export const fr: Messages = {
     showNameNote: 'Sinon, tu vois quand même ta propre place. Tu peux changer cela sur la page de ton compte.',
     start: 'Lancer la série du jour',
     tasksOfSet: 'Tâches de la série',
-    progressItem: '{position}. niveau {level}',
+    progressItem: '{position} · niveau {level}',
     heading:
       'Tâche {position} sur {count} · niveau {level} : {base} points pour une réussite, jusqu’à {bonus} de plus pour la vitesse (bonus complet en moins de {seconds} s)',
     lastTask: 'Tâche {position} : {result}',
@@ -247,7 +247,7 @@ export const fr: Messages = {
     underWay: 'Une partie est en cours. Tu joueras à la suivante ; d’ici là, tu peux regarder ici.',
     title: 'Salon {code}',
     rounds: { one: '{n} manche', other: '{n} manches' },
-    settings: '{rounds}, {level} · {players} joueurs sur 8',
+    settings: '{rounds}, {level} · joueurs : {players} sur 8',
     invite: 'Invite d’autres joueurs avec ce lien :',
     copy: 'Copier',
     copied: 'Copié',
@@ -284,7 +284,7 @@ export const fr: Messages = {
   rooms: {
     title: 'Salons',
     intro:
-      'Jouez entre amis aux mêmes tâches au même moment. Tout le monde reçoit le même texte ; chaque réussite rapporte des points, et les plus rapides en rapportent plus. Pas besoin de compte.',
+      'Joue avec tes amis aux mêmes tâches, au même moment. Tout le monde reçoit le même texte ; chaque réussite rapporte des points, et les plus rapides en rapportent plus. Pas besoin de compte.',
     error: {
       settings: 'Choisis de 1 à 5 manches et un niveau.',
       rate: 'Trop de salons créés depuis ton réseau à l’instant. Attends quelques minutes.',
@@ -375,8 +375,8 @@ export const fr: Messages = {
     save: 'Enregistrer',
     leaderboards: 'Classements',
     played: {
-      one: '{n} jour de <link>défi du jour</link> joué : {points} points de ligue, {rank}e place de tous les temps.',
-      other: '{n} jours de <link>défi du jour</link> joués : {points} points de ligue, {rank}e place de tous les temps.',
+      one: '{n} jour de <link>défi du jour</link> joué : {points} points de ligue, place {rank} de tous les temps.',
+      other: '{n} jours de <link>défi du jour</link> joués : {points} points de ligue, place {rank} de tous les temps.',
     },
     notPlayed: 'Tu n’as pas encore joué au <link>défi du jour</link>.',
     show: 'Afficher mon nom et mes résultats dans les classements publics',
@@ -401,7 +401,7 @@ export const fr: Messages = {
   },
   auth: {
     nameRules:
-      'Un nom compte de 3 à 24 caractères : lettres latines sans accents (A–Z), chiffres, - ou _, et commence par une lettre ou un chiffre.',
+      'Le nom compte de 3 à 24 caractères : lettres latines sans accents (A–Z), chiffres, - ou _, et doit commencer par une lettre ou un chiffre.',
     methodName: { email: 'un lien par e-mail', github: 'GitHub', google: 'Google' },
     methodBefore: 'le moyen utilisé auparavant',
     error: {

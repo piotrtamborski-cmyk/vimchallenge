@@ -368,9 +368,9 @@
       "source": "91e74e89",
       "title": "Zeichen auswählen",
       "prompts": [
-        "Wähle die Zeichen `key` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
-        "Wähle die Zeichen `name` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
-        "Wähle die Zeichen `42` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen)."
+        "Wähle die Zeichen `key` aus und prüfe, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
+        "Wähle die Zeichen `name` aus und prüfe, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
+        "Wähle die Zeichen `42` aus und prüfe, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen)."
       ],
       "steps": [
         [],
@@ -523,9 +523,9 @@
       "source": "63c09ce1",
       "title": "Bis zum Wortende auswählen",
       "prompts": [
-        "Wähle die Zeichen vom `b` in `beta` bis einschließlich zum letzten `a` in `gamma` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
-        "Wähle die Zeichen vom `q` in `quick` bis einschließlich zum letzten Buchstaben von `brown` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
-        "Wähle die Zeichen vom `o` in `one` bis einschließlich zum letzten Buchstaben von `two` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen)."
+        "Wähle die Zeichen vom `b` in `beta` bis einschließlich zum letzten `a` in `gamma` aus und prüfe, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
+        "Wähle die Zeichen vom `q` in `quick` bis einschließlich zum letzten Buchstaben von `brown` aus und prüfe, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
+        "Wähle die Zeichen vom `o` in `one` bis einschließlich zum letzten Buchstaben von `two` aus und prüfe, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen)."
       ],
       "steps": [
         [],
@@ -1191,7 +1191,7 @@
     },
     "sort-numbers-and-mark-runs": {
       "source": "24e7a068",
-      "title": "Zahlen sortieren und Läufe markieren",
+      "title": "Zahlen sortieren und run großschreiben",
       "prompts": [
         "Sortiere die Job-Zeilen nach ihrer ersten Zahl, entferne identische Duplikate und schreib die Operation `run` in Großbuchstaben.",
         "Sortiere die Job-Zeilen nach ihrer ersten Zahl, entferne identische Duplikate und schreib die Operation `run` in Großbuchstaben.",
@@ -1244,7 +1244,7 @@
       "source": "d86d8068",
       "section": "Die ersten Minuten",
       "title": "Den Cursor bewegen",
-      "summary": "Bewege dich um Zeichen und Zeilen und springe an die Enden einer Zeile und der Datei.",
+      "summary": "Bewege dich zeichen- und zeilenweise und springe an die Enden einer Zeile und der Datei.",
       "body": [
         "Im Normalmodus bewegen `h`, `j`, `k` und `l` den Cursor nach links, unten, oben und rechts. Sie liegen unter deiner rechten Hand, du musst also nicht zu den Pfeiltasten greifen.",
         "Eine Zahl vor einer Bewegung wiederholt sie: `3l` geht drei Zeichen nach rechts und `2j` zwei Zeilen nach unten.",
@@ -1266,7 +1266,7 @@
       "source": "bf6b6fa4",
       "section": "Die ersten Minuten",
       "title": "Einzelne Zeichen bearbeiten",
-      "summary": "Ersetze, lösche ein Zeichen und ändere seine Groß- und Kleinschreibung, und ändere eine Zahl.",
+      "summary": "Ersetze und lösche einzelne Zeichen, wechsle ihre Groß- und Kleinschreibung und ändere eine Zahl.",
       "body": [
         "Viele Korrekturen betreffen ein einzelnes Zeichen, und Vim hat für jede einen Befehl, bei dem du im Normalmodus bleibst.",
         "`r` gefolgt von einem Zeichen ersetzt das Zeichen unter dem Cursor: `ra` setzt dort ein `a`. `x` löscht das Zeichen unter dem Cursor und `X` das davor.",
@@ -1307,7 +1307,7 @@
       "title": "Zeilen",
       "summary": "Öffne, lösche, kopiere und verschiebe ganze Zeilen.",
       "body": [
-        "Ein verdoppelter Operator wirkt auf die ganze Zeile: `dd` löscht die aktuelle Zeile und `yy` kopiert sie (engl. *yank*).",
+        "Ein verdoppelter Operator wirkt auf die ganze Zeile: `dd` löscht die aktuelle Zeile und `yy` kopiert sie (engl. „yank“).",
         "`p` fügt ein, was du gelöscht oder kopiert hast, und zwar hinter dem Cursor; bei ganzen Zeilen heißt das unter der aktuellen Zeile. `P` fügt darüber ein.",
         "`ddp` tauscht also eine Zeile mit der darunter, und `yyp` verdoppelt eine Zeile.",
         "`o` und `O` öffnen eine neue Zeile darunter oder darüber, bereit zum Tippen."
@@ -1411,7 +1411,7 @@
         "`v` beginnt, ab dem Cursor Zeichen auszuwählen, und `V` ganze Zeilen. Bewegungen erweitern dann die Auswahl, und sie ist hervorgehoben, sodass du genau siehst, was ein Operator berührt.",
         "Beide Enden gehören dazu: `vwe`, begonnen auf dem `b` von `beta` in `alpha beta gamma`, wählt bis zum letzten `a` von `gamma` aus.",
         "Mit einer Auswahl wirkt ein Operator sofort darauf: `d` löscht sie, `y` kopiert sie, `>` rückt die Zeilen ein und `~` wechselt die Groß- und Kleinschreibung.",
-        "`o` springt ans andere Ende der Auswahl und `<Esc>` beendet sie. Manche Aufgaben wollen, dass die Auswahl am Ende noch aktiv ist: Drück dann Prüfen oder Alt+Enter, solange sie aktiv ist."
+        "`o` springt ans andere Ende der Auswahl und `<Esc>` beendet sie. Manche Aufgaben wollen, dass die Auswahl am Ende noch aktiv ist: Drück dann auf Prüfen oder Alt+Enter, solange sie aktiv ist."
       ],
       "does": [
         "Zeichen auswählen",
@@ -1430,7 +1430,7 @@
         "`u` macht die letzte Änderung rückgängig und `<C-r>` stellt sie wieder her. Eine Änderung ist ein Befehl im Normalmodus zusammen mit allem, was im dadurch begonnenen Einfügemodus getippt wurde: `ifoo<Esc>` wird mit einem einzigen `u` rückgängig gemacht.",
         "Rückgängig geht deine Änderungen eine nach der anderen zurück, Wiederherstellen wieder vorwärts, bis du eine neue Änderung machst.",
         "`:undo` und `:redo` tun dasselbe von der Befehlszeile aus.",
-        "`.` wiederholt die letzte Änderung am Cursor: Nach `ciwblue<Esc>` auf einem Wort gehst du mit `n` zum nächsten Treffer, und `.` ändert auch diesen. Das ist der günstigste Weg, dieselbe Korrektur an mehreren Stellen zu machen.",
+        "`.` wiederholt die letzte Änderung am Cursor: Nach `ciwblue<Esc>` auf einem Wort gehst du mit `n` zum nächsten Treffer, und `.` ändert auch diesen. Das ist der schnellste Weg, dieselbe Korrektur an mehreren Stellen zu machen.",
         "In diesen Aufgaben prüft der Schiedsrichter den Weg, nicht nur das Ergebnis: Ein gelöschtes `!` neu zu tippen ergibt denselben Text, ist aber kein Rückgängigmachen."
       ],
       "does": [
@@ -1470,8 +1470,8 @@
         "`:s/old/new/` ersetzt das erste `old` in der aktuellen Zeile. Mit `g` am Ende, `:s/old/new/g`, ersetzt es jeden Treffer in der Zeile.",
         "Ein Bereich davor sagt, welche Zeilen: `:%s/old/new/` wirkt auf jede Zeile, `:2,4s/old/new/` auf die Zeilen 2 bis 4. In jeder Zeile ersetzt es trotzdem nur den ersten Treffer, außer du fügst `g` hinzu.",
         "`\\<` und `\\>` treffen Anfang und Ende eines Worts, also ändert `:%s/\\<id\\>/key/g` zwar `id`, lässt aber `id2` in Ruhe.",
-        "`\\(` und `\\)` fangen einen Teil des Treffers ein, und `\\1`, `\\2` setzen die Teile im Ersatz wieder ein: `:s/\\(\\w\\+\\),\\(\\w\\+\\)/\\2 \\1/` tauscht zwei Felder. Im Ersatz steht `&` für den ganzen Treffer, und `\\U` … `\\E` schreibt, was dazwischen steht, in Großbuchstaben.",
-        "Eine Ersetzung, die nichts findet, meldet einen Fehler; das Flag `e` am Ende macht sie still."
+        "`\\(` und `\\)` erfassen einen Teil des Treffers, und `\\1`, `\\2` setzen die Teile im Ersatztext wieder ein: `:s/\\(\\w\\+\\),\\(\\w\\+\\)/\\2 \\1/` tauscht zwei Felder. Im Ersatztext steht `&` für den ganzen Treffer, und `\\U` … `\\E` schreibt, was dazwischen steht, in Großbuchstaben.",
+        "Eine Ersetzung, die nichts findet, meldet einen Fehler; das Flag `e` am Ende unterdrückt die Fehlermeldung."
       ],
       "does": [
         "Das erste `a` in der Zeile durch `b` ersetzen",
@@ -1480,8 +1480,8 @@
         "Nur in den Zeilen 2 bis 4 ersetzen",
         "Ein ganzes Wort, in einem Muster",
         "Einen Teil einfangen und wieder einsetzen",
-        "Der ganze Treffer, im Ersatz",
-        "Großbuchstaben, im Ersatz"
+        "Der ganze Treffer, im Ersatztext",
+        "Großbuchstaben, im Ersatztext"
       ]
     },
     "line-ranges": {

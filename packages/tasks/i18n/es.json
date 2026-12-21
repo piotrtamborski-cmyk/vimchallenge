@@ -368,9 +368,9 @@
       "source": "91e74e89",
       "title": "Seleccionar caracteres",
       "prompts": [
-        "Selecciona los caracteres `key` y envía mientras la selección siga activa (Alt+Enter o Comprobar).",
-        "Selecciona los caracteres `name` y envía mientras la selección siga activa (Alt+Enter o Comprobar).",
-        "Selecciona los caracteres `42` y envía mientras la selección siga activa (Alt+Enter o Comprobar)."
+        "Selecciona los caracteres `key` y comprueba mientras la selección siga activa (Alt+Enter o Comprobar).",
+        "Selecciona los caracteres `name` y comprueba mientras la selección siga activa (Alt+Enter o Comprobar).",
+        "Selecciona los caracteres `42` y comprueba mientras la selección siga activa (Alt+Enter o Comprobar)."
       ],
       "steps": [
         [],
@@ -523,9 +523,9 @@
       "source": "63c09ce1",
       "title": "Seleccionar hasta el final de una palabra",
       "prompts": [
-        "Selecciona los caracteres desde la `b` de `beta` hasta la última `a` de `gamma`, ambas incluidas, y envía mientras la selección siga activa (Alt+Enter o Comprobar).",
-        "Selecciona los caracteres desde la `q` de `quick` hasta la última letra de `brown`, ambas incluidas, y envía mientras la selección siga activa (Alt+Enter o Comprobar).",
-        "Selecciona los caracteres desde la `o` de `one` hasta la última letra de `two`, ambas incluidas, y envía mientras la selección siga activa (Alt+Enter o Comprobar)."
+        "Selecciona los caracteres desde la `b` de `beta` hasta la última `a` de `gamma`, ambas incluidas, y comprueba mientras la selección siga activa (Alt+Enter o Comprobar).",
+        "Selecciona los caracteres desde la `q` de `quick` hasta la última letra de `brown`, ambas incluidas, y comprueba mientras la selección siga activa (Alt+Enter o Comprobar).",
+        "Selecciona los caracteres desde la `o` de `one` hasta la última letra de `two`, ambas incluidas, y comprueba mientras la selección siga activa (Alt+Enter o Comprobar)."
       ],
       "steps": [
         [],
@@ -1109,7 +1109,7 @@
     },
     "uppercase-flag-values": {
       "source": "405bb274",
-      "title": "Valores de flags en mayúsculas",
+      "title": "Valores de indicadores en mayúsculas",
       "prompts": [
         "En las líneas cuya clave empieza por `flag_`, escribe el valor en mayúsculas. Conserva los comentarios.",
         "En las líneas cuya clave empieza por `flag_`, escribe el valor en mayúsculas. Conserva los comentarios.",
@@ -1191,7 +1191,7 @@
     },
     "sort-numbers-and-mark-runs": {
       "source": "24e7a068",
-      "title": "Ordenar números y marcar ejecuciones",
+      "title": "Ordenar números y poner run en mayúsculas",
       "prompts": [
         "Ordena las líneas de trabajos por su primer número, quita los duplicados idénticos y escribe la operación `run` en mayúsculas.",
         "Ordena las líneas de trabajos por su primer número, quita los duplicados idénticos y escribe la operación `run` en mayúsculas.",
@@ -1307,7 +1307,7 @@
       "title": "Líneas",
       "summary": "Abre, borra, copia y mueve líneas enteras.",
       "body": [
-        "Un operador duplicado actúa sobre toda la línea: `dd` borra la línea actual y `yy` la copia (en inglés, *yank*).",
+        "Un operador duplicado actúa sobre toda la línea: `dd` borra la línea actual y `yy` la copia (en inglés, «yank»).",
         "`p` pega lo que borraste o copiaste después del cursor; con líneas enteras, eso es debajo de la línea actual. `P` pega encima.",
         "Así, `ddp` intercambia una línea con la de abajo, y `yyp` duplica una línea.",
         "`o` y `O` abren una línea nueva debajo o encima, lista para escribir."
@@ -1411,7 +1411,7 @@
         "`v` empieza a seleccionar caracteres desde el cursor y `V` líneas enteras. Los movimientos amplían después la selección, que aparece resaltada, así que ves exactamente qué va a tocar un operador.",
         "Los dos extremos se incluyen: `vwe`, empezado en la `b` de `beta` en `alpha beta gamma`, selecciona hasta la última `a` de `gamma`.",
         "Con una selección, un operador actúa sobre ella al instante: `d` la borra, `y` la copia, `>` sangra las líneas y `~` cambia mayúsculas y minúsculas.",
-        "`o` salta al otro extremo de la selección y `<Esc>` la termina. Algunas tareas quieren la selección todavía activa al final: pulsa Comprobar o Alt+Enter mientras siga activa."
+        "`o` salta al otro extremo de la selección y `<Esc>` la termina. Algunas tareas requieren que la selección siga activa al final: pulsa Comprobar o Alt+Enter mientras siga activa."
       ],
       "does": [
         "Seleccionar caracteres",
@@ -1430,7 +1430,7 @@
         "`u` deshace el último cambio y `<C-r>` lo rehace. Un cambio es una orden del modo normal junto con todo lo escrito en el modo de inserción que abrió: `ifoo<Esc>` se deshace con un solo `u`.",
         "Deshacer recorre tus cambios hacia atrás uno a uno, y rehacer otra vez hacia delante, hasta que haces un cambio nuevo.",
         "`:undo` y `:redo` hacen lo mismo desde la línea de órdenes.",
-        "`.` repite el último cambio en el cursor: después de `ciwblue<Esc>` en una palabra, `n` va a la siguiente coincidencia y `.` la cambia también. Es la forma más barata de hacer la misma corrección en varios sitios.",
+        "`.` repite el último cambio en el cursor: después de `ciwblue<Esc>` en una palabra, `n` va a la siguiente coincidencia y `.` la cambia también. Es la forma más rápida de hacer la misma corrección en varios sitios.",
         "En estas tareas el juez comprueba el camino, no solo el resultado: volver a escribir un `!` borrado da el mismo texto, pero no es deshacer."
       ],
       "does": [
@@ -1471,7 +1471,7 @@
         "Un rango delante dice en qué líneas: `:%s/old/new/` actúa en todas las líneas, `:2,4s/old/new/` en las líneas 2 a 4. En cada línea sigue sustituyendo solo la primera coincidencia, salvo que añadas `g`.",
         "`\\<` y `\\>` coinciden con el principio y el final de una palabra, así que `:%s/\\<id\\>/key/g` cambia `id` pero deja en paz `id2`.",
         "`\\(` y `\\)` capturan una parte de la coincidencia, y `\\1`, `\\2` vuelven a poner las partes en el reemplazo: `:s/\\(\\w\\+\\),\\(\\w\\+\\)/\\2 \\1/` intercambia dos campos. En el reemplazo, `&` representa la coincidencia entera, y `\\U` … `\\E` escribe en mayúsculas lo que hay entre ellos.",
-        "Una sustitución que no encuentra nada da un error; la opción `e` al final lo silencia."
+        "Una sustitución que no encuentra nada da un error; el indicador `e` al final lo silencia."
       ],
       "does": [
         "Sustituir la primera `a` de la línea por `b`",

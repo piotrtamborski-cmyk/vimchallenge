@@ -368,9 +368,9 @@
       "source": "91e74e89",
       "title": "Sélectionner des caractères",
       "prompts": [
-        "Sélectionne les caractères `key` et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
-        "Sélectionne les caractères `name` et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
-        "Sélectionne les caractères `42` et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier)."
+        "Sélectionne les caractères `key` et vérifie pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
+        "Sélectionne les caractères `name` et vérifie pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
+        "Sélectionne les caractères `42` et vérifie pendant que la sélection est encore active (Alt+Entrée ou Vérifier)."
       ],
       "steps": [
         [],
@@ -523,9 +523,9 @@
       "source": "63c09ce1",
       "title": "Sélectionner jusqu’à la fin d’un mot",
       "prompts": [
-        "Sélectionne les caractères du `b` de `beta` jusqu’au dernier `a` de `gamma` inclus, et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
-        "Sélectionne les caractères du `q` de `quick` jusqu’à la dernière lettre de `brown` incluse, et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
-        "Sélectionne les caractères du `o` de `one` jusqu’à la dernière lettre de `two` incluse, et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier)."
+        "Sélectionne les caractères du `b` de `beta` jusqu’au dernier `a` de `gamma` inclus, et vérifie pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
+        "Sélectionne les caractères du `q` de `quick` jusqu’à la dernière lettre de `brown` incluse, et vérifie pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
+        "Sélectionne les caractères du `o` de `one` jusqu’à la dernière lettre de `two` incluse, et vérifie pendant que la sélection est encore active (Alt+Entrée ou Vérifier)."
       ],
       "steps": [
         [],
@@ -637,7 +637,7 @@
     },
     "delete-around-brackets": {
       "source": "52fe2d76",
-      "title": "Supprimer avec les crochets",
+      "title": "Supprimer les crochets et leur contenu",
       "prompts": [
         "Supprime les crochets avec tout ce qu’ils contiennent, pour que les lettres de part et d’autre se rejoignent.",
         "Supprime la première paire de crochets avec leur contenu.",
@@ -737,9 +737,9 @@
       "source": "a77ce404",
       "title": "Échanger deux champs",
       "prompts": [
-        "Transforme chaque enregistrement `surname,name` en `name surname`.",
-        "Transforme chaque enregistrement `colour,fruit` en `fruit colour`.",
-        "Transforme chaque enregistrement `letter,digit` en `digit letter`."
+        "Transforme chaque entrée `surname,name` en `name surname`.",
+        "Transforme chaque entrée `colour,fruit` en `fruit colour`.",
+        "Transforme chaque entrée `letter,digit` en `digit letter`."
       ],
       "steps": [
         [],
@@ -985,11 +985,11 @@
     },
     "macro-on-records": {
       "source": "812f86bf",
-      "title": "Une macro sur des enregistrements",
+      "title": "Une macro sur des entrées",
       "prompts": [
-        "Enregistre dans `a` une macro qui transforme un enregistrement `name:role` en `role (name)` et passe à la ligne suivante. Joue-la sur les deux enregistrements suivants.",
-        "Enregistre dans `a` une macro qui transforme un enregistrement `key:value` en `value (key)` et passe à la ligne suivante. Joue-la sur les deux enregistrements suivants.",
-        "Enregistre dans `a` une macro qui transforme un enregistrement `letter:digit` en `digit (letter)` et passe à la ligne suivante. Joue-la sur les trois enregistrements suivants."
+        "Enregistre dans `a` une macro qui transforme une entrée `name:role` en `role (name)` et passe à la ligne suivante. Joue-la sur les deux entrées suivantes.",
+        "Enregistre dans `a` une macro qui transforme une entrée `key:value` en `value (key)` et passe à la ligne suivante. Joue-la sur les deux entrées suivantes.",
+        "Enregistre dans `a` une macro qui transforme une entrée `letter:digit` en `digit (letter)` et passe à la ligne suivante. Joue-la sur les trois entrées suivantes."
       ],
       "steps": [
         [
@@ -1125,9 +1125,9 @@
       "source": "116137ac",
       "title": "Copier les lignes qui correspondent à la fin",
       "prompts": [
-        "Copie les lignes qui ont le préfixe `@ ` à la fin, et retire le préfixe des copies seulement.",
-        "Copie les lignes qui ont le préfixe `@ ` à la fin, et retire le préfixe des copies seulement.",
-        "Copie les lignes qui ont le préfixe `@ ` à la fin, et retire le préfixe des copies seulement."
+        "Copie à la fin les lignes qui ont le préfixe `@ `, puis retire le préfixe des copies seulement.",
+        "Copie à la fin les lignes qui ont le préfixe `@ `, puis retire le préfixe des copies seulement.",
+        "Copie à la fin les lignes qui ont le préfixe `@ `, puis retire le préfixe des copies seulement."
       ],
       "steps": [
         [],
@@ -1139,9 +1139,9 @@
       "source": "b7502de2",
       "title": "Changer un bloc",
       "prompts": [
-        "Dans les trois lignes de données, remplace les chiffres par `--` avec une seule sélection rectangulaire.",
-        "Dans les trois lignes, remplace les chiffres par `--` avec une seule sélection rectangulaire.",
-        "Dans les deux lignes de données, remplace les chiffres par `--` avec une seule sélection rectangulaire."
+        "Dans les trois lignes de données, remplace les chiffres par `--` avec une seule sélection en bloc.",
+        "Dans les trois lignes, remplace les chiffres par `--` avec une seule sélection en bloc.",
+        "Dans les deux lignes de données, remplace les chiffres par `--` avec une seule sélection en bloc."
       ],
       "steps": [
         [
@@ -1173,9 +1173,9 @@
       "source": "4b0b6887",
       "title": "Une macro pour des paires clé-valeur",
       "prompts": [
-        "Enregistre dans `a` une macro qui transforme `key: value` en `key=value` et va au début de la ligne suivante. Applique-la aux trois enregistrements.",
-        "Enregistre dans `a` une macro qui transforme `key: value` en `key=value` et va au début de la ligne suivante. Applique-la aux deux enregistrements.",
-        "Enregistre dans `a` une macro qui transforme `key: value` en `key=value` et va au début de la ligne suivante. Applique-la aux quatre enregistrements."
+        "Enregistre dans `a` une macro qui transforme `key: value` en `key=value` et va au début de la ligne suivante. Applique-la aux trois entrées.",
+        "Enregistre dans `a` une macro qui transforme `key: value` en `key=value` et va au début de la ligne suivante. Applique-la aux deux entrées.",
+        "Enregistre dans `a` une macro qui transforme `key: value` en `key=value` et va au début de la ligne suivante. Applique-la aux quatre entrées."
       ],
       "steps": [
         [
@@ -1191,7 +1191,7 @@
     },
     "sort-numbers-and-mark-runs": {
       "source": "24e7a068",
-      "title": "Trier des nombres et marquer les exécutions",
+      "title": "Trier des nombres et mettre run en majuscules",
       "prompts": [
         "Trie les lignes de tâches selon leur premier nombre, supprime les doublons identiques et écris l’opération `run` en majuscules.",
         "Trie les lignes de tâches selon leur premier nombre, supprime les doublons identiques et écris l’opération `run` en majuscules.",
@@ -1307,7 +1307,7 @@
       "title": "Les lignes",
       "summary": "Ouvre, supprime, copie et déplace des lignes entières.",
       "body": [
-        "Un opérateur doublé agit sur toute la ligne : `dd` supprime la ligne courante et `yy` la copie (en anglais, *yank*).",
+        "Un opérateur doublé agit sur toute la ligne : `dd` supprime la ligne courante et `yy` la copie (en anglais, « yank »).",
         "`p` colle ce que tu as supprimé ou copié après le curseur ; pour des lignes entières, c’est sous la ligne courante. `P` colle au-dessus.",
         "Ainsi, `ddp` échange une ligne avec celle du dessous, et `yyp` duplique une ligne.",
         "`o` et `O` ouvrent une nouvelle ligne en dessous ou au-dessus, prête pour la saisie."
@@ -1352,7 +1352,7 @@
         "Les commandes comme `d` (supprimer), `c` (changer) et `y` (copier) sont des opérateurs : elles attendent un mouvement et agissent sur le texte qu’il parcourt.",
         "`dw` supprime jusqu’au début du mot suivant, `d$` jusqu’à la fin de la ligne, et `dj` supprime la ligne courante et la suivante.",
         "`c` fonctionne de la même façon mais te laisse en mode insertion pour taper le remplacement. Certaines paires ont un raccourci : `D` vaut `d$` et `C` vaut `c$`.",
-        "Un nombre peut se placer avant l’opérateur ou avant le mouvement : `2dd` et `d2d` suppriment tous deux deux lignes, et `d3w` supprime trois mots."
+        "Un nombre peut se placer avant l’opérateur ou avant le mouvement : `2dd` et `d2d` suppriment chacun deux lignes, et `d3w` supprime trois mots."
       ],
       "does": [
         "Supprimer jusqu’au mot suivant",
@@ -1391,7 +1391,7 @@
         "Après un opérateur, `i` et `a` sélectionnent un objet textuel autour du curseur. `iw` est le mot sous le curseur, quelle que soit sa position dans le mot ; `aw` prend aussi l’espace qui le suit.",
         "`ciw` change le mot entier, le curseur n’a donc pas besoin d’être à son début. `diw` le supprime.",
         "Ça marche aussi pour les paires : `i\"` est l’intérieur des guillemets, `i(` l’intérieur des parenthèses et `it` l’intérieur d’une balise HTML. `a\"`, `a(` et `at` prennent aussi les guillemets, les parenthèses ou les balises.",
-        "`ci\"cat<Esc>` remplace le texte entre guillemets et garde les guillemets. `di(` vide la paire de parenthèses la plus proche autour du curseur."
+        "`ci\"cat<Esc>` remplace le texte entre guillemets et garde les guillemets. `di(` vide la paire de parenthèses la plus intérieure autour du curseur."
       ],
       "does": [
         "Changer le mot sous le curseur",
@@ -1431,7 +1431,7 @@
         "Annuler remonte tes modifications une à une, et rétablir les reparcourt en avant, jusqu’à ce que tu fasses une nouvelle modification.",
         "`:undo` et `:redo` font la même chose depuis la ligne de commande.",
         "`.` répète la dernière modification au curseur : après `ciwblue<Esc>` sur un mot, `n` va à l’occurrence suivante et `.` la change aussi. C’est le moyen le plus économique de faire la même correction à plusieurs endroits.",
-        "Dans ces tâches, l’arbitre vérifie le chemin, pas seulement le résultat : retaper un `!` supprimé donne le même texte, mais ce n’est pas une annulation."
+        "Dans ces tâches, l’arbitre vérifie la façon de faire, pas seulement le résultat : retaper un `!` supprimé donne le même texte, mais ce n’est pas une annulation."
       ],
       "does": [
         "Annuler la dernière modification",
@@ -1490,7 +1490,7 @@
       "title": "Les plages de lignes",
       "summary": "Travaille sur plusieurs lignes à la fois : supprime, copie, déplace, trie et filtre-les par numéro ou par motif.",
       "body": [
-        "Les commandes Ex commencent par `:` et prennent devant elles une plage de lignes : `:2,4d` supprime les lignes 2 à 4. Dans une plage, `.` est la ligne courante, `$` la dernière, et `%` désigne tout le fichier.",
+        "Les commandes Ex commencent par `:` et peuvent être précédées d’une plage de lignes : `:2,4d` supprime les lignes 2 à 4. Dans une plage, `.` est la ligne courante, `$` la dernière, et `%` désigne tout le fichier.",
         "`:t` copie des lignes et `:m` les déplace, dans les deux cas juste sous la ligne indiquée : `:3t0` copie la ligne 3 au-dessus de la première ligne, `:2,3m5` déplace les lignes 2 et 3 sous la ligne 5.",
         "Chaque extrémité d’une plage peut être un motif : `:/^BEGIN$/,/^END$/` va de la prochaine ligne `BEGIN` jusqu’au `END` qui suit, et `+1` ou `-1` décalent une extrémité d’une ligne.",
         "`:sort` trie les lignes de sa plage. Avec `u`, il supprime aussi les doublons, et avec `n`, il compare le premier nombre de chaque ligne.",
@@ -1511,11 +1511,11 @@
       "source": "4e8f47b7",
       "section": "Précision et automatisation",
       "title": "Marques et sauts",
-      "summary": "Retiens un endroit et reviens-y, utilise des marques comme plage, et saute entre parenthèses correspondantes.",
+      "summary": "Retiens un endroit et reviens-y, utilise des marques comme plage, et saute d’une parenthèse à celle qui lui correspond.",
       "body": [
-        "`ma` pose la marque `a` au curseur. Plus tard, la touche accent grave (backtick) suivie de `a` ramène exactement à ce caractère, et `'a` au début de sa ligne. Sur un clavier AZERTY, l’accent grave est une touche morte : AltGr+7, puis la barre d’espace, puis a.",
+        "`ma` pose la marque `a` au curseur. Plus tard, la touche accent grave (backtick) suivie de `a` ramène exactement à ce caractère, et `'a` au début de sa ligne. Sur un clavier AZERTY français (Windows, Linux), l’accent grave est une touche morte : AltGr+7, puis la barre d’espace, puis la lettre de la marque.",
         "Les marques désignent aussi des lignes dans les commandes Ex : `:'a,'bs/x/y/` substitue de la ligne de la marque `a` à la ligne de la marque `b`.",
-        "`%` sur une parenthèse saute à celle qui lui correspond, en passant les paires imbriquées à l’intérieur."
+        "`%` sur une parenthèse saute à celle qui lui correspond, en ignorant les paires imbriquées."
       ],
       "does": [
         "Poser la marque `a` au curseur",
@@ -1547,11 +1547,11 @@
       "source": "19539fd2",
       "section": "Précision et automatisation",
       "title": "Les macros",
-      "summary": "Enregistre une suite de touches une fois et rejoue-la sur l’enregistrement suivant.",
+      "summary": "Enregistre une suite de touches une fois et rejoue-la sur l’entrée suivante.",
       "body": [
         "`qa` commence à enregistrer tes touches dans le registre `a`, et `q` arrête. `@a` les rejoue, `2@a` deux fois, et `@@` répète la dernière macro jouée.",
-        "Une bonne macro fonctionne sur n’importe quel enregistrement. Lance-la depuis un endroit connu (`0` pour le début de la ligne), déplace-toi avec des commandes qui ne dépendent pas de la longueur du texte (`f:` plutôt que `5l`), et termine là où la prochaine exécution doit commencer, en général avec `j`.",
-        "Les commandes Ex peuvent aussi faire partie d’une macro : un `:s` avec des groupes est souvent le moyen le plus simple de remodeler un enregistrement."
+        "Une bonne macro fonctionne sur n’importe quelle entrée. Lance-la depuis un endroit connu (`0` pour le début de la ligne), déplace-toi avec des commandes qui ne dépendent pas de la longueur du texte (`f:` plutôt que `5l`), et termine là où la prochaine exécution doit commencer, en général avec `j`.",
+        "Les commandes Ex peuvent aussi faire partie d’une macro : un `:s` avec des groupes est souvent le moyen le plus simple de remodeler une entrée."
       ],
       "does": [
         "Enregistrer dans le registre `a`",
@@ -1565,7 +1565,7 @@
       "source": "82c1e6ee",
       "section": "Tout ensemble",
       "title": "Les modifications en plusieurs étapes",
-      "summary": "Planifie une modification qui demande plusieurs commandes : découpe l’objectif, restreins la plage et ordonne les étapes pour que le reste reste intact.",
+      "summary": "Planifie une modification qui demande plusieurs commandes : découpe l’objectif, restreins la plage et ordonne les étapes pour que le reste demeure intact.",
       "body": [
         "Les modifications plus grandes combinent ce que tu sais déjà. Lis d’abord l’objectif et découpe-le : ce qui doit changer, ce qui doit rester, et dans quel ordre les étapes ne se gênent pas.",
         "Restreins la plage avant de la modifier : un bloc entre `BEGIN` et `END`, ou les lignes que `:g` trouve, pour que le texte en dehors reste tel quel.",

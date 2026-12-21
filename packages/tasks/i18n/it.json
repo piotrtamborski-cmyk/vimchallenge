@@ -158,9 +158,9 @@
       "source": "d593492b",
       "title": "Cancella una riga",
       "prompts": [
-        "Cancella la riga di mezzo, compreso il suo a capo.",
-        "Cancella la riga `oops`, compreso il suo a capo.",
-        "Cancella la prima riga, compreso il suo a capo."
+        "Cancella la riga di mezzo, compreso il ritorno a capo.",
+        "Cancella la riga `oops`, compreso il ritorno a capo.",
+        "Cancella la prima riga, compreso il ritorno a capo."
       ],
       "steps": [
         [],
@@ -1307,7 +1307,7 @@
       "title": "Righe",
       "summary": "Apri, cancella, copia e sposta righe intere.",
       "body": [
-        "Un operatore raddoppiato agisce sull’intera riga: `dd` cancella la riga corrente e `yy` la copia (in inglese, *yank*).",
+        "Un operatore raddoppiato agisce sull’intera riga: `dd` cancella la riga corrente e `yy` la copia (in inglese, «yank»).",
         "`p` incolla ciò che hai cancellato o copiato dopo il cursore; per righe intere, vuol dire sotto la riga corrente. `P` incolla sopra.",
         "Quindi `ddp` scambia una riga con quella sotto, e `yyp` duplica una riga.",
         "`o` e `O` aprono una nuova riga sotto o sopra, pronta per scrivere."
@@ -1371,7 +1371,7 @@
       "body": [
         "Ogni cancellazione e ogni copia finisce in un registro. Senza nome, è il registro senza nome `\"`, che `p` reincolla.",
         "Scrivi `\"` e una lettera prima di un comando per usare un registro con nome: `\"ayiw` copia una parola nel registro `a`, e `\"ap` la incolla.",
-        "Un registro ricorda se contiene caratteri o righe intere; le righe vengono sempre incollate su righe proprie, ovunque sia il cursore nella riga.",
+        "Un registro ricorda se contiene caratteri o righe intere; le righe vengono sempre incollate come righe a sé, ovunque sia il cursore nella riga.",
         "Cancellare sovrascrive il registro senza nome. Per cancellare senza perdere ciò che hai copiato, cancella nel registro buco nero: `\"_dd`."
       ],
       "does": [
@@ -1425,7 +1425,7 @@
       "source": "09b08537",
       "section": "Cambiare il testo",
       "title": "Annulla, ripristina e ripeti",
-      "summary": "Ritira una modifica con annulla, riportala con ripristina e rifalla altrove con `.`.",
+      "summary": "Annulla una modifica, ripristinala e ripetila altrove con `.`.",
       "body": [
         "`u` annulla l’ultima modifica e `<C-r>` la ripristina. Una modifica è un comando della modalità normale insieme a tutto ciò che è stato scritto nella modalità inserimento che ha aperto: `ifoo<Esc>` si annulla con un solo `u`.",
         "Annulla ripercorre le tue modifiche all’indietro una per una, e ripristina di nuovo in avanti, finché non fai una nuova modifica.",
@@ -1449,7 +1449,7 @@
       "body": [
         "`J` unisce la riga successiva a quella corrente con un solo spazio tra loro; `gJ` le unisce senza aggiungere spazi. Con un numero, `3J` unisce tre righe.",
         "`>>` indenta la riga di un livello e `<<` toglie l’indentazione; qui un livello sono due spazi. Con una selezione, `>` e `<` indentano ogni riga selezionata.",
-        "`gU`, `gu` e `g~` sono operatori che rendono il testo maiuscolo, minuscolo o ne scambiano le maiuscole: `gUiw` mette una parola in maiuscolo. Raddoppiati, agiscono sulla riga: `g~~` scambia maiuscole e minuscole di tutta la riga."
+        "`gU`, `gu` e `g~` sono operatori che rendono il testo maiuscolo, minuscolo o ne scambiano maiuscole e minuscole: `gUiw` mette una parola in maiuscolo. Raddoppiati, agiscono sulla riga: `g~~` scambia maiuscole e minuscole di tutta la riga."
       ],
       "does": [
         "Unisci con la riga successiva, con uno spazio",
@@ -1513,9 +1513,9 @@
       "title": "Segni e salti",
       "summary": "Ricorda un punto e tornaci, usa i segni come intervallo e salta tra parentesi corrispondenti.",
       "body": [
-        "`ma` mette il segno `a` al cursore. Più tardi, il tasto dell’accento grave (backtick) seguito da `a` torna esattamente a quel carattere, e `'a` all’inizio della sua riga.",
+        "`ma` mette il segno `a` al cursore. Più tardi, il tasto dell’accento grave (backtick) seguito da `a` torna esattamente a quel carattere, e `'a` all’inizio della sua riga. La tastiera italiana non ha un tasto per l’accento grave: su Linux si scrive con AltGr+', su macOS con Option+\\, su Windows con Alt+96 sul tastierino numerico.",
         "I segni indicano anche righe nei comandi Ex: `:'a,'bs/x/y/` sostituisce dalla riga del segno `a` alla riga del segno `b`.",
-        "`%` su una parentesi salta a quella corrispondente, saltando le coppie annidate al suo interno."
+        "`%` su una parentesi salta alla parentesi corrispondente, ignorando le coppie annidate."
       ],
       "does": [
         "Metti il segno `a` al cursore",
@@ -1532,7 +1532,7 @@
       "summary": "Lavora su un rettangolo di testo: inserisci, cancella, cambia e numera le stesse colonne su molte righe.",
       "body": [
         "`<C-v>` inizia una selezione a blocco: un rettangolo dal cursore, allargato con i soliti movimenti, per esempio `<C-v>2j` per una colonna alta tre righe.",
-        "`I` inserisce poi sul bordo sinistro di ogni riga del blocco; ciò che scrivi compare in tutte quando premi `<Esc>`. `x` cancella il blocco, e `c` lo sostituisce con ciò che scrivi.",
+        "Poi `I` inserisce sul bordo sinistro di ogni riga del blocco; ciò che scrivi compare in tutte quando premi `<Esc>`. `x` cancella il blocco, e `c` lo sostituisce con ciò che scrivi.",
         "`g<C-a>` aggiunge 1 al primo numero nella prima riga del blocco, 2 nella seconda, e così via: un modo rapido per numerare le righe."
       ],
       "does": [

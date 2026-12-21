@@ -93,7 +93,7 @@ export const es: Messages = {
     hideHint: 'Ocultar pista',
     oneSolution: 'Una solución posible:',
     startOver: 'Empezar de nuevo',
-    leaveEditor: '<kbd>Esc</kbd> y luego <kbd>Tab</kbd> sale del editor',
+    leaveEditor: 'Pulsa <kbd>Esc</kbd> y luego <kbd>Tab</kbd> para salir del editor',
     solvedIn: { one: 'Resuelta con {n} tecla.', other: 'Resuelta con {n} teclas.' },
     practiseAnother: 'Practicar con otro texto →',
     tryAnother: 'O prueba otro texto →',
@@ -257,8 +257,8 @@ export const es: Messages = {
     ready: 'listo',
     notReady: 'no listo',
     away: '(ausente)',
-    imReady: 'Estoy listo',
-    notReadyButton: 'No estoy listo',
+    imReady: 'Listo para jugar',
+    notReadyButton: 'Aún no',
     startMatch: 'Empezar partida',
     leave: 'Salir de la sala',
     roundTitle:
@@ -284,7 +284,7 @@ export const es: Messages = {
   rooms: {
     title: 'Salas',
     intro:
-      'Jueguen con amigos las mismas tareas en el mismo momento. Todos reciben el mismo texto; cada solución correcta suma puntos, y las más rápidas suman más. No hace falta cuenta.',
+      'Juega con tus amigos las mismas tareas en el mismo momento. Todos reciben el mismo texto; cada solución correcta suma puntos, y las más rápidas suman más. No hace falta cuenta.',
     error: {
       settings: 'Elige de 1 a 5 rondas y un nivel.',
       rate: 'Se crearon demasiadas salas desde tu red hace un momento. Espera unos minutos.',
@@ -391,8 +391,8 @@ export const es: Messages = {
     sendLink: 'Enviar un enlace',
     devices: 'Dispositivos',
     signedInOn: {
-      one: 'Sesión iniciada en {n} dispositivo. Un dispositivo cierra la sesión automáticamente tras 30 días sin visitas.',
-      other: 'Sesión iniciada en {n} dispositivos. Un dispositivo cierra la sesión automáticamente tras 30 días sin visitas.',
+      one: 'Sesión iniciada en {n} dispositivo. La sesión de un dispositivo se cierra automáticamente tras 30 días sin usarse.',
+      other: 'Sesión iniciada en {n} dispositivos. La sesión de un dispositivo se cierra automáticamente tras 30 días sin usarse.',
     },
     signOut: 'Cerrar sesión',
     signOutOthers: 'Cerrar sesión en todos los demás dispositivos',
