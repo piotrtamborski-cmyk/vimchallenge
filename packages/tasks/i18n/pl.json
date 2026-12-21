@@ -158,9 +158,9 @@
       "source": "d593492b",
       "title": "Usuń wiersz",
       "prompts": [
-        "Usuń środkowy wiersz razem z jego końcem wiersza.",
-        "Usuń wiersz `oops` razem z jego końcem wiersza.",
-        "Usuń pierwszy wiersz razem z jego końcem wiersza."
+        "Usuń środkowy wiersz razem ze znakiem końca wiersza.",
+        "Usuń wiersz `oops` razem ze znakiem końca wiersza.",
+        "Usuń pierwszy wiersz razem ze znakiem końca wiersza."
       ],
       "steps": [
         [],
@@ -186,7 +186,7 @@
       "source": "81687998",
       "title": "Wielka litera",
       "prompts": [
-        "Zacznij imię wielką literą.",
+        "Zacznij nazwę wielką literą.",
         "Zacznij nazwę wielką literą.",
         "Zacznij zdanie wielką literą."
       ],
@@ -368,9 +368,9 @@
       "source": "91e74e89",
       "title": "Zaznacz znaki",
       "prompts": [
-        "Zaznacz znaki `key` i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
-        "Zaznacz znaki `name` i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
-        "Zaznacz znaki `42` i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź)."
+        "Zaznacz znaki `key` i sprawdź, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
+        "Zaznacz znaki `name` i sprawdź, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
+        "Zaznacz znaki `42` i sprawdź, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź)."
       ],
       "steps": [
         [],
@@ -380,11 +380,11 @@
     },
     "indent-lines": {
       "source": "634455ab",
-      "title": "Wetnij zaznaczenie",
+      "title": "Zwiększ wcięcie zaznaczenia",
       "prompts": [
-        "Wetnij dwa pierwsze wiersze o jeden poziom.",
-        "Wetnij dwa ostatnie wiersze o jeden poziom.",
-        "Wetnij wszystkie trzy wiersze o jeden poziom."
+        "Zwiększ wcięcie dwóch pierwszych wierszy o jeden poziom.",
+        "Zwiększ wcięcie dwóch ostatnich wierszy o jeden poziom.",
+        "Zwiększ wcięcie wszystkich trzech wierszy o jeden poziom."
       ],
       "steps": [
         [],
@@ -523,9 +523,9 @@
       "source": "63c09ce1",
       "title": "Zaznacz do końca słowa",
       "prompts": [
-        "Zaznacz znaki od `b` w `beta` do ostatniego `a` w `gamma` włącznie i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
-        "Zaznacz znaki od `q` w `quick` do ostatniej litery `brown` włącznie i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
-        "Zaznacz znaki od `o` w `one` do ostatniej litery `two` włącznie i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź)."
+        "Zaznacz znaki od `b` w `beta` do ostatniego `a` w `gamma` włącznie i sprawdź, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
+        "Zaznacz znaki od `q` w `quick` do ostatniej litery `brown` włącznie i sprawdź, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
+        "Zaznacz znaki od `o` w `one` do ostatniej litery `two` włącznie i sprawdź, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź)."
       ],
       "steps": [
         [],
@@ -693,7 +693,7 @@
     },
     "copy-a-line-to-a-place": {
       "source": "20e3d37f",
-      "title": "Skopiuj wiersz w miejsce",
+      "title": "Skopiuj wiersz we wskazane miejsce",
       "prompts": [
         "Skopiuj wiersz 3 nad pierwszy wiersz. Zostaw oryginał.",
         "Skopiuj wiersz 1 pod ostatni wiersz. Zostaw oryginał.",
@@ -831,7 +831,7 @@
     },
     "move-lines-to-a-place": {
       "source": "bbc2bf32",
-      "title": "Przenieś wiersze w miejsce",
+      "title": "Przenieś wiersze we wskazane miejsce",
       "prompts": [
         "Przenieś wiersze `b` i `c` pod `e`, zachowując ich kolejność.",
         "Przenieś wiersze 1 i 2 pod ostatni wiersz, zachowując ich kolejność.",
@@ -941,16 +941,16 @@
       ],
       "steps": [
         [
-          "Szukaj wstecz przez `?` od końca: pierwsze trafienie to `ERR` w wierszu 3.",
+          "Szukaj wstecz przez `?` od końca: pierwsze dopasowanie to `ERR` w wierszu 3.",
           "Potem powtórz wyszukiwanie przez `n` do `ERR` w wierszu 1."
         ],
         [
-          "Szukaj wstecz przez `?` od końca: pierwsze trafienie to `WARN` w wierszu 5.",
+          "Szukaj wstecz przez `?` od końca: pierwsze dopasowanie to `WARN` w wierszu 5.",
           "Potem powtórz wyszukiwanie przez `n` do `WARN` w wierszu 3.",
           "Potem powtórz wyszukiwanie przez `n` do `WARN` w wierszu 1."
         ],
         [
-          "Szukaj wstecz przez `?` od końca: pierwsze trafienie to `TODO` w wierszu 3.",
+          "Szukaj wstecz przez `?` od końca: pierwsze dopasowanie to `TODO` w wierszu 3.",
           "Potem powtórz wyszukiwanie przez `n` do `TODO` w wierszu 1."
         ]
       ]
@@ -1139,9 +1139,9 @@
       "source": "b7502de2",
       "title": "Zmień blok",
       "prompts": [
-        "W trzech wierszach danych zastąp cyfry przez `--` jednym zaznaczeniem prostokątnym.",
-        "We wszystkich trzech wierszach zastąp cyfry przez `--` jednym zaznaczeniem prostokątnym.",
-        "W dwóch wierszach danych zastąp cyfry przez `--` jednym zaznaczeniem prostokątnym."
+        "W trzech wierszach danych zastąp cyfry przez `--` jednym zaznaczeniem blokowym.",
+        "We wszystkich trzech wierszach zastąp cyfry przez `--` jednym zaznaczeniem blokowym.",
+        "W dwóch wierszach danych zastąp cyfry przez `--` jednym zaznaczeniem blokowym."
       ],
       "steps": [
         [
@@ -1191,7 +1191,7 @@
     },
     "sort-numbers-and-mark-runs": {
       "source": "24e7a068",
-      "title": "Posortuj liczby i oznacz uruchomienia",
+      "title": "Posortuj liczby i zapisz run wielkimi literami",
       "prompts": [
         "Posortuj wiersze zadań po ich pierwszej liczbie, usuń identyczne duplikaty i zapisz operację `run` wielkimi literami.",
         "Posortuj wiersze zadań po ich pierwszej liczbie, usuń identyczne duplikaty i zapisz operację `run` wielkimi literami.",
@@ -1417,7 +1417,7 @@
         "Zaznacz znaki",
         "Zaznacz wiersze",
         "Przejdź na drugi koniec zaznaczenia",
-        "Usuń, skopiuj, wetnij, zmień wielkość liter zaznaczenia",
+        "Usuń, skopiuj, zmień wcięcie albo wielkość liter zaznaczenia",
         "Zakończ zaznaczanie"
       ]
     },
@@ -1430,7 +1430,7 @@
         "`u` cofa ostatnią zmianę, a `<C-r>` ją ponawia. Zmiana to jedno polecenie trybu normalnego razem ze wszystkim, co wpisano w rozpoczętym przez nie trybie wstawiania: `ifoo<Esc>` cofa jedno `u`.",
         "Cofanie przechodzi wstecz przez twoje zmiany jedna po drugiej, a ponawianie z powrotem do przodu, dopóki nie zrobisz nowej zmiany.",
         "`:undo` i `:redo` robią to samo z wiersza poleceń.",
-        "`.` powtarza ostatnią zmianę w miejscu kursora: po `ciwblue<Esc>` na jednym słowie `n` przechodzi do następnego dopasowania, a `.` zmienia także je. To najtańszy sposób na tę samą poprawkę w kilku miejscach.",
+        "`.` powtarza ostatnią zmianę w miejscu kursora: po `ciwblue<Esc>` na jednym słowie `n` przechodzi do następnego dopasowania, a `.` zmienia także je. To najszybszy sposób na tę samą poprawkę w kilku miejscach.",
         "W tych zadaniach sędzia sprawdza drogę, a nie tylko wynik: ponowne wpisanie usuniętego `!` daje ten sam tekst, ale nie jest cofnięciem."
       ],
       "does": [
@@ -1455,7 +1455,7 @@
         "Połącz z następnym wierszem, z jedną spacją",
         "Połącz bez spacji",
         "Połącz trzy wiersze bez spacji",
-        "Wetnij wiersz albo cofnij wcięcie",
+        "Zwiększ albo zmniejsz wcięcie wiersza",
         "Słowo wielkimi literami",
         "Słowo małymi literami",
         "Odwróć wielkość liter w wierszu"

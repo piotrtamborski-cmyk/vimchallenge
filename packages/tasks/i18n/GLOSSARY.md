@@ -42,7 +42,7 @@ language menu.
 | match (search) | Treffer | coincidencia | occurrence | corrispondenza | dopasowanie | ocorrência |
 | pattern | Muster | patrón | motif | modello | wzorzec | padrão |
 | range | Bereich | rango | plage | intervallo | zakres | intervalo |
-| indent | einrücken | sangrar | indenter | indentare | wcinać | indentar |
+| indent | einrücken | sangrar | indenter | indentare | zwiększyć / zmniejszyć wcięcie | indentar |
 | undo / redo | rückgängig / wiederherstellen | deshacer / rehacer | annuler / rétablir | annulla / ripristina | cofnąć / ponowić | desfazer / refazer |
 | judge (server) | Schiedsrichter | juez | arbitre | giudice | sędzia | juiz |
 | task / lesson / exercise | Aufgabe / Lektion / Übung | tarea / lección / ejercicio | tâche / leçon / exercice | prova / lezione / esercizio | zadanie / lekcja / ćwiczenie | tarefa / lição / exercício |
