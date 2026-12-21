@@ -1,0 +1,1583 @@
+{
+  "tasks": {
+    "replace-a-letter": {
+      "source": "f989b4fd",
+      "title": "Remplacer une lettre",
+      "prompts": [
+        "Remplace le `x` sous le curseur par `a`.",
+        "Remplace le `q` sous le curseur par `o`.",
+        "Remplace le `i` sous le curseur par `u`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "insert-before": {
+      "source": "39d91f8d",
+      "title": "Insérer avant le curseur",
+      "prompts": [
+        "Insère le `c` manquant avant la première lettre, puis reviens au mode normal.",
+        "Insère le `b` manquant avant la première lettre, puis reviens au mode normal.",
+        "Insère le `s` manquant avant la première lettre, puis reviens au mode normal."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "append-to-a-line": {
+      "source": "f27034ce",
+      "title": "Ajouter en fin de ligne",
+      "prompts": [
+        "Termine la ligne par un point d’exclamation.",
+        "Termine la ligne par un point d’interrogation.",
+        "Termine la ligne par un point."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-character": {
+      "source": "41e39ea0",
+      "title": "Supprimer un caractère",
+      "prompts": [
+        "Supprime le `s` en trop.",
+        "Supprime le `l` en trop.",
+        "Supprime le `e` en trop."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "move-with-a-count": {
+      "source": "5b641f2d",
+      "title": "Se déplacer avec un nombre",
+      "prompts": [
+        "Place le curseur sur la lettre `d`.",
+        "Place le curseur sur le chiffre `5`.",
+        "Place le curseur sur la lettre `k`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "one-line-down": {
+      "source": "622714bc",
+      "title": "Une ligne plus bas",
+      "prompts": [
+        "Descends d’une ligne en gardant la colonne.",
+        "Descends d’une ligne en gardant la colonne.",
+        "Descends d’une ligne en gardant la colonne."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "end-of-line": {
+      "source": "d74e8c27",
+      "title": "Fin de ligne",
+      "prompts": [
+        "Va au dernier caractère de la ligne.",
+        "Va au dernier caractère de la ligne.",
+        "Va au dernier caractère de la ligne."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "first-non-blank": {
+      "source": "8a1eabe3",
+      "title": "Premier caractère non blanc",
+      "prompts": [
+        "Va à la première lettre après l’indentation.",
+        "Va à la première lettre après l’indentation.",
+        "Va au premier caractère après l’indentation."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "next-word": {
+      "source": "3841985b",
+      "title": "Mot suivant",
+      "prompts": [
+        "Va au début du mot `is`.",
+        "Va au début du mot `rouge`.",
+        "Va au début du mot `is`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "end-of-a-word": {
+      "source": "bf78b001",
+      "title": "Fin d’un mot",
+      "prompts": [
+        "Arrête-toi sur la dernière lettre du mot `naïve`.",
+        "Arrête-toi sur la dernière lettre du mot `über`.",
+        "Arrête-toi sur la dernière lettre du mot `quick`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "open-a-line-below": {
+      "source": "50eae83c",
+      "title": "Ouvrir une ligne en dessous",
+      "prompts": [
+        "Entre le titre et le pied de page, ajoute la ligne `notes`.",
+        "Entre `start` et `end`, ajoute la ligne `middle`.",
+        "Ajoute la ligne `two` sous `one`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-line": {
+      "source": "d593492b",
+      "title": "Supprimer une ligne",
+      "prompts": [
+        "Supprime la ligne du milieu, avec son saut de ligne.",
+        "Supprime la ligne `oops`, avec son saut de ligne.",
+        "Supprime la première ligne, avec son saut de ligne."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "duplicate-a-line": {
+      "source": "e14e9efe",
+      "title": "Dupliquer une ligne",
+      "prompts": [
+        "Duplique la ligne `one` juste en dessous.",
+        "Duplique la ligne `row` juste en dessous.",
+        "Duplique la ligne `- [ ] todo` juste en dessous."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "capitalize": {
+      "source": "81687998",
+      "title": "Majuscule initiale",
+      "prompts": [
+        "Fais commencer le nom par une majuscule.",
+        "Fais commencer le nom par une majuscule.",
+        "Fais commencer la phrase par une majuscule."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "find-a-character": {
+      "source": "e804d503",
+      "title": "Trouver un caractère",
+      "prompts": [
+        "Saute aux deux-points de cette ligne.",
+        "Saute au signe égal de cette ligne.",
+        "Saute à la virgule de cette ligne."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "back-to-the-top": {
+      "source": "274bcc8f",
+      "title": "Retour en haut",
+      "prompts": [
+        "Depuis la fin du document, reviens au premier caractère de la première ligne.",
+        "Depuis la dernière ligne, reviens au premier caractère de la première ligne.",
+        "Reviens au premier caractère de la première ligne."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "change-a-word": {
+      "source": "afc66ff2",
+      "title": "Changer un mot",
+      "prompts": [
+        "Change le mot entier sous le curseur en `fast`.",
+        "Change le mot entier sous le curseur en `warm`.",
+        "Change le mot entier sous le curseur en `left`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-word": {
+      "source": "5a4ddb22",
+      "title": "Supprimer un mot",
+      "prompts": [
+        "Supprime le premier mot avec l’espace qui le suit.",
+        "Supprime le premier mot avec l’espace qui le suit.",
+        "Supprime le mot `really` avec l’espace qui le suit."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-to-end-of-line": {
+      "source": "2d672a23",
+      "title": "Supprimer jusqu’à la fin de la ligne",
+      "prompts": [
+        "Supprime tout depuis le `#` jusqu’à la fin de la ligne.",
+        "Supprime tout depuis le `;` jusqu’à la fin de la ligne.",
+        "Supprime tout depuis la `(` jusqu’à la fin de la ligne."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-two-lines": {
+      "source": "e8d2a97e",
+      "title": "Supprimer deux lignes",
+      "prompts": [
+        "Supprime les deux lignes du milieu.",
+        "Supprime les deux lignes du milieu.",
+        "Supprime les deux premières lignes."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "jump-two-words": {
+      "source": "b42097a0",
+      "title": "Sauter des mots avec un nombre",
+      "prompts": [
+        "Saute du premier mot au début du troisième.",
+        "Saute du premier mot au début du troisième.",
+        "Saute du premier mot au début du quatrième."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "join-lines": {
+      "source": "bba50659",
+      "title": "Joindre deux lignes",
+      "prompts": [
+        "Joins les deux lignes en une seule, avec une seule espace entre les mots.",
+        "Joins les deux lignes en une seule, avec une seule espace entre les mots.",
+        "Joins les deux lignes en une seule, avec une seule espace entre elles."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "search": {
+      "source": "a7600531",
+      "title": "Rechercher",
+      "prompts": [
+        "Trouve `port` et arrête-toi sur sa première lettre.",
+        "Trouve `user` et arrête-toi sur sa première lettre.",
+        "Trouve `mode` et arrête-toi sur sa première lettre."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "next-match": {
+      "source": "66b26919",
+      "title": "Occurrence suivante",
+      "prompts": [
+        "Va au début du deuxième `cat`.",
+        "Va au début du deuxième `ab`.",
+        "Va au début du deuxième `log`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "yank-into-a-register": {
+      "source": "4745f796",
+      "title": "Copier dans un registre",
+      "prompts": [
+        "Copie seulement le mot `color` dans le registre `a`.",
+        "Copie seulement le mot `token` dans le registre `a`.",
+        "Copie seulement le mot `blue` dans le registre `c`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "copy-a-line": {
+      "source": "12321fec",
+      "title": "Copier une ligne",
+      "prompts": [
+        "Copie la première ligne à la fin. Garde l’original.",
+        "Copie la première ligne à la fin. Garde l’original.",
+        "Copie la première ligne sous la dernière. Garde l’original."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "select-characters": {
+      "source": "91e74e89",
+      "title": "Sélectionner des caractères",
+      "prompts": [
+        "Sélectionne les caractères `key` et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
+        "Sélectionne les caractères `name` et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
+        "Sélectionne les caractères `42` et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier)."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "indent-lines": {
+      "source": "634455ab",
+      "title": "Indenter une sélection",
+      "prompts": [
+        "Indente les deux premières lignes d’un niveau.",
+        "Indente les deux dernières lignes d’un niveau.",
+        "Indente les trois lignes d’un niveau."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "undo-a-change": {
+      "source": "63dd5027",
+      "title": "Annuler une modification",
+      "prompts": [
+        "Supprime le `!`, puis récupère-le en annulant cette modification.",
+        "Supprime le `?`, puis récupère-le en annulant cette modification.",
+        "Supprime le mot `not`, puis récupère-le en annulant cette modification."
+      ],
+      "steps": [
+        [
+          "Supprime le `!`.",
+          "Annule la suppression pour récupérer le `!`."
+        ],
+        [
+          "Supprime le `?`.",
+          "Annule la suppression pour récupérer le `?`."
+        ],
+        [
+          "Supprime le mot `not`.",
+          "Annule la suppression pour récupérer `not`."
+        ]
+      ]
+    },
+    "increment-a-number": {
+      "source": "a37e2a29",
+      "title": "Ajouter un à un nombre",
+      "prompts": [
+        "Augmente de un le nombre de fichiers.",
+        "Augmente de un le numéro de version.",
+        "Porte le compteur à 10."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "insert-at-the-indent": {
+      "source": "67aadb5e",
+      "title": "Insérer à l’indentation",
+      "prompts": [
+        "Ajoute `# ` juste avant `host`, en gardant l’indentation.",
+        "Ajoute `# ` juste avant `port`, en gardant l’indentation.",
+        "Ajoute `# ` juste avant `mode`, en gardant l’indentation."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "uppercase-a-word": {
+      "source": "723f346c",
+      "title": "Un mot en majuscules",
+      "prompts": [
+        "Mets le deuxième mot en majuscules.",
+        "Mets le premier mot en majuscules.",
+        "Mets le mot sous le curseur en majuscules."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "visit-the-end-first": {
+      "source": "86cdfe50",
+      "title": "D’abord la fin",
+      "prompts": [
+        "Va d’abord au dernier caractère du document. Puis change l’avant-dernier mot de la dernière phrase de `old` en `new`.",
+        "Va d’abord au dernier caractère du document. Puis change l’avant-dernier mot de la dernière phrase de `red` en `green`.",
+        "Va d’abord au dernier caractère du document. Puis change l’avant-dernier mot de la dernière phrase de `five` en `six`."
+      ],
+      "steps": [
+        [
+          "Va au dernier caractère du document avant ta première modification."
+        ],
+        [
+          "Va au dernier caractère du document avant ta première modification."
+        ],
+        [
+          "Va au dernier caractère du document avant ta première modification."
+        ]
+      ]
+    },
+    "change-inside-quotes": {
+      "source": "eefcb2be",
+      "title": "Entre guillemets",
+      "prompts": [
+        "Remplace le texte entre les guillemets par `cat`. Garde les deux guillemets.",
+        "Remplace le texte entre les guillemets par `en`. Garde les deux guillemets.",
+        "Remplace le texte entre les guillemets par `ok`. Garde les deux guillemets."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "empty-inner-parentheses": {
+      "source": "c1379843",
+      "title": "Entre parenthèses",
+      "prompts": [
+        "Vide seulement la paire de parenthèses intérieure.",
+        "Vide seulement la paire de parenthèses intérieure.",
+        "Vide les parenthèses."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "change-tag-content": {
+      "source": "64127f62",
+      "title": "Dans une balise",
+      "prompts": [
+        "Remplace le contenu de l’élément HTML par `fox`. Garde les deux balises.",
+        "Remplace le contenu de l’élément HTML par `Hi`. Garde les deux balises.",
+        "Remplace le texte du lien par `docs`. Garde les deux balises."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "select-words": {
+      "source": "63c09ce1",
+      "title": "Sélectionner jusqu’à la fin d’un mot",
+      "prompts": [
+        "Sélectionne les caractères du `b` de `beta` jusqu’au dernier `a` de `gamma` inclus, et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
+        "Sélectionne les caractères du `q` de `quick` jusqu’à la dernière lettre de `brown` incluse, et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier).",
+        "Sélectionne les caractères du `o` de `one` jusqu’à la dernière lettre de `two` incluse, et valide pendant que la sélection est encore active (Alt+Entrée ou Vérifier)."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "find-and-delete-a-line": {
+      "source": "15ef5386",
+      "title": "Trouver et supprimer une ligne",
+      "prompts": [
+        "Trouve la ligne `DROP` et supprime toute la ligne.",
+        "Trouve la ligne qui vaut exactement `DROP` et supprime-la.",
+        "Trouve la ligne `DROP` et supprime toute la ligne."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "return-to-a-mark": {
+      "source": "8a14d7de",
+      "title": "Revenir à une marque",
+      "prompts": [
+        "Retiens la position du `e` avec la marque `a`, va sur la dernière ligne, puis reviens exactement à cette lettre.",
+        "Retiens la position du `e` de `red` avec la marque `a`, va sur la dernière ligne, puis reviens exactement à cette lettre.",
+        "Retiens la position du `s` de `first` avec la marque `a`, va sur la dernière ligne, puis reviens exactement à cette lettre."
+      ],
+      "steps": [
+        [
+          "Pose la marque `a` sur le `e`.",
+          "Puis va sur la dernière ligne.",
+          "Puis reviens exactement à cette lettre avec la marque : un accent grave, puis `a`."
+        ],
+        [
+          "Pose la marque `a` sur le `e`.",
+          "Puis va sur la dernière ligne.",
+          "Puis reviens exactement à cette lettre avec la marque : un accent grave, puis `a`."
+        ],
+        [
+          "Pose la marque `a` sur le `s`.",
+          "Puis va sur la dernière ligne.",
+          "Puis reviens exactement à cette lettre avec la marque : un accent grave, puis `a`."
+        ]
+      ]
+    },
+    "move-a-line": {
+      "source": "9818fbe4",
+      "title": "Déplacer une ligne",
+      "prompts": [
+        "Déplace la ligne `B` sous `C`.",
+        "Déplace la ligne `2` sous `3`.",
+        "Déplace la ligne `beta` sous `alpha`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "repeat-a-change": {
+      "source": "4d834ca2",
+      "title": "Répéter une modification",
+      "prompts": [
+        "Change `red` en `blue` dans les deux lignes. Pour la seconde, répète la première modification avec `.`.",
+        "Change `cat` en `dog` dans les trois lignes. Après la première, répète la modification avec `.`.",
+        "Change les deux occurrences de `small` en `large`. Pour la seconde, répète la première modification avec `.`."
+      ],
+      "steps": [
+        [
+          "Fais la dernière modification en répétant la première avec `.`."
+        ],
+        [
+          "Fais la dernière modification en répétant la première avec `.`."
+        ],
+        [
+          "Fais la dernière modification en répétant la première avec `.`."
+        ]
+      ]
+    },
+    "substitute-the-first-match": {
+      "source": "974cfe7e",
+      "title": "Remplacer la première occurrence",
+      "prompts": [
+        "Dans chaque ligne, remplace seulement le premier `old` par `new`.",
+        "Dans chaque ligne, remplace seulement le premier `-` par `+`.",
+        "Dans chaque ligne, remplace seulement le premier `cat` par `cow`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-range-of-lines": {
+      "source": "6eb4007b",
+      "title": "Supprimer une plage de lignes",
+      "prompts": [
+        "Supprime les lignes 2 à 4.",
+        "Supprime les lignes 2 à 5.",
+        "Supprime les lignes 3 à 4."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-around-brackets": {
+      "source": "52fe2d76",
+      "title": "Supprimer avec les crochets",
+      "prompts": [
+        "Supprime les crochets avec tout ce qu’ils contiennent, pour que les lettres de part et d’autre se rejoignent.",
+        "Supprime la première paire de crochets avec leur contenu.",
+        "Supprime les crochets avec tout ce qu’ils contiennent."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "yank-lines-into-a-register": {
+      "source": "62019526",
+      "title": "Des lignes dans un registre",
+      "prompts": [
+        "Mets les deux premières lignes entières dans le registre `b`, prêtes à être collées comme lignes.",
+        "Mets les deux dernières lignes entières dans le registre `b`, prêtes à être collées comme lignes.",
+        "Mets les trois premières lignes entières dans le registre `x`, prêtes à être collées comme lignes."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "toggle-case-of-a-line": {
+      "source": "51d0730a",
+      "title": "Inverser la casse d’une ligne",
+      "prompts": [
+        "Inverse la casse de chaque lettre de la première ligne seulement.",
+        "Inverse la casse de chaque lettre de la deuxième ligne seulement.",
+        "Inverse la casse de chaque lettre de la ligne."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "jump-to-the-matching-bracket": {
+      "source": "af5c27d4",
+      "title": "Sauter à la parenthèse correspondante",
+      "prompts": [
+        "Depuis la parenthèse ouvrante de `call`, saute à la parenthèse qui la ferme.",
+        "Depuis la première `(`, saute à la parenthèse qui la ferme.",
+        "Depuis le premier `[`, saute au crochet qui le ferme."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "copy-a-line-to-a-place": {
+      "source": "20e3d37f",
+      "title": "Copier une ligne à un endroit",
+      "prompts": [
+        "Copie la ligne 3 au-dessus de la première ligne. Garde l’original.",
+        "Copie la ligne 1 sous la dernière ligne. Garde l’original.",
+        "Copie la ligne 2 sous la ligne 4. Garde l’original."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "substitute-whole-words": {
+      "source": "b4a0ae48",
+      "title": "Remplacer des mots entiers",
+      "prompts": [
+        "Remplace chaque mot entier `id` par `key` ; laisse `id2` tranquille.",
+        "Remplace chaque mot entier `cat` par `dog` ; laisse `catalog` tranquille.",
+        "Remplace chaque mot entier `x` par `y` ; laisse `x1` tranquille."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "substitute-in-a-range": {
+      "source": "ab81a3af",
+      "title": "Remplacer dans une plage",
+      "prompts": [
+        "Seulement dans les lignes 2–3, change chaque `a` en `x`.",
+        "Seulement dans les lignes 3–4, change le `-` en `*`.",
+        "Seulement dans les lignes 1–2, change chaque `.` en `-`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "swap-two-fields": {
+      "source": "a77ce404",
+      "title": "Échanger deux champs",
+      "prompts": [
+        "Transforme chaque enregistrement `surname,name` en `name surname`.",
+        "Transforme chaque enregistrement `colour,fruit` en `fruit colour`.",
+        "Transforme chaque enregistrement `letter,digit` en `digit letter`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-matching-lines": {
+      "source": "d6f44bcd",
+      "title": "Supprimer les lignes qui correspondent",
+      "prompts": [
+        "Supprime chaque entrée qui commence par `DBG `.",
+        "Supprime chaque ligne qui commence par `#`.",
+        "Supprime chaque ligne qui commence par `tmp`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "keep-only-matching-lines": {
+      "source": "578e6d1a",
+      "title": "Ne garder que les lignes qui correspondent",
+      "prompts": [
+        "Ne garde que les lignes qui commencent par `OK `, dans leur ordre.",
+        "Ne garde que les lignes qui commencent par `want`.",
+        "Ne garde que les lignes qui se terminent par `log`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "insert-in-a-column": {
+      "source": "aa8c13ff",
+      "title": "Insérer dans une colonne",
+      "prompts": [
+        "Ajoute `# ` devant les trois lignes avec une seule insertion en bloc.",
+        "Ajoute `- ` devant les quatre lignes avec une seule insertion en bloc.",
+        "Ajoute `* ` devant les trois lignes avec une seule insertion en bloc."
+      ],
+      "steps": [
+        [
+          "Insère dans toutes les lignes à la fois : sélectionne la colonne avec `<C-v>`, puis `I`."
+        ],
+        [
+          "Insère dans toutes les lignes à la fois : sélectionne la colonne avec `<C-v>`, puis `I`."
+        ],
+        [
+          "Insère dans toutes les lignes à la fois : sélectionne la colonne avec `<C-v>`, puis `I`."
+        ]
+      ]
+    },
+    "delete-a-column": {
+      "source": "27fc85cc",
+      "title": "Supprimer une colonne",
+      "prompts": [
+        "Supprime la colonne du milieu des trois lignes en un seul bloc.",
+        "Supprime la colonne de `|` en un seul bloc.",
+        "Supprime la colonne de tirets en un seul bloc."
+      ],
+      "steps": [
+        [
+          "Supprime toute la colonne d’une seule touche sur une sélection en bloc (`<C-v>`)."
+        ],
+        [
+          "Supprime toute la colonne d’une seule touche sur une sélection en bloc (`<C-v>`)."
+        ],
+        [
+          "Supprime toute la colonne d’une seule touche sur une sélection en bloc (`<C-v>`)."
+        ]
+      ]
+    },
+    "sort-and-dedupe-a-range": {
+      "source": "8c14d085",
+      "title": "Trier une plage sans doublons",
+      "prompts": [
+        "Trie les quatre lignes de données et supprime les doublons. Laisse l’en-tête et le pied de page à leur place.",
+        "Trie les quatre lignes de fruits et supprime les doublons. Laisse l’en-tête et le pied de page à leur place.",
+        "Trie les quatre mots entre les commentaires et supprime les doublons."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "move-lines-to-a-place": {
+      "source": "bbc2bf32",
+      "title": "Déplacer des lignes à un endroit",
+      "prompts": [
+        "Déplace les lignes `b` et `c` sous `e`, en gardant leur ordre.",
+        "Déplace les lignes 1 et 2 sous la dernière ligne, en gardant leur ordre.",
+        "Déplace la ligne `z` au-dessus de `x`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "append-to-a-register": {
+      "source": "1612467a",
+      "title": "Ajouter à un registre",
+      "prompts": [
+        "Rassemble les mots des deux lignes dans le registre `a`, dans l’ordre de lecture, sans rien entre eux.",
+        "Rassemble les mots des deux lignes dans le registre `a`, dans l’ordre de lecture, sans rien entre eux.",
+        "Rassemble les mots des deux lignes dans le registre `a`, dans l’ordre de lecture, sans rien entre eux."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-without-losing-a-yank": {
+      "source": "a59dc70e",
+      "title": "Supprimer dans le trou noir",
+      "prompts": [
+        "Copie `keep` dans le registre sans nom. Puis supprime la ligne `trash` en gardant `keep` dans ce registre.",
+        "Copie `save` dans le registre sans nom. Puis supprime la ligne `junk` en gardant `save` dans ce registre.",
+        "Copie `id` dans le registre sans nom. Puis supprime la ligne `temp` en gardant `id` dans ce registre."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "record-a-macro": {
+      "source": "cbc755fb",
+      "title": "Enregistrer une macro",
+      "prompts": [
+        "Enregistre dans le registre `q` une macro qui ajoute `- ` au début d’une ligne et descend, puis joue-la sur les autres lignes.",
+        "Enregistre dans le registre `q` une macro qui ajoute `- ` au début d’une ligne et descend, puis joue-la sur les autres lignes.",
+        "Enregistre dans le registre `q` une macro qui ajoute `* ` au début d’une ligne et descend, puis joue-la sur les autres lignes."
+      ],
+      "steps": [
+        [
+          "Fais la dernière modification en jouant la macro avec `@q`."
+        ],
+        [
+          "Fais la dernière modification en jouant la macro avec `@q`."
+        ],
+        [
+          "Fais la dernière modification en jouant la macro avec `@q`."
+        ]
+      ]
+    },
+    "undo-and-redo": {
+      "source": "0261e57b",
+      "title": "Annuler et rétablir",
+      "prompts": [
+        "Ajoute la ligne `B`, annule cet ajout, puis rétablis-le.",
+        "Ajoute la ligne `end`, annule cet ajout, puis rétablis-le.",
+        "Supprime la ligne `x`, annule la suppression, puis supprime-la de nouveau en rétablissant."
+      ],
+      "steps": [
+        [
+          "Ajoute la ligne `B`.",
+          "Annule l’ajout.",
+          "Rétablis-le."
+        ],
+        [
+          "Ajoute la ligne `end`.",
+          "Annule l’ajout.",
+          "Rétablis-le."
+        ],
+        [
+          "Supprime la ligne `x`.",
+          "Annule la suppression.",
+          "Supprime-la de nouveau en rétablissant."
+        ]
+      ]
+    },
+    "substitute-between-marks": {
+      "source": "0fca4701",
+      "title": "Remplacer entre des marques",
+      "prompts": [
+        "Pose les marques `a` et `b` au début des lignes 1 et 3. Puis change `x` en `y` dans les lignes de `a` à `b`.",
+        "Pose les marques `a` et `b` au début des lignes 2 et 4. Puis change `x` en `y` dans les lignes de `a` à `b`.",
+        "Pose les marques `a` et `b` au début des lignes 1 et 2. Puis change chaque `x` en `y` dans les lignes de `a` à `b`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "search-backwards": {
+      "source": "06a2e88a",
+      "title": "Rechercher en arrière",
+      "prompts": [
+        "Depuis la fin du document, cherche en arrière les deux titres `ERR` l’un après l’autre, en terminant sur le premier.",
+        "Depuis la fin du document, cherche en arrière chaque `WARN` l’un après l’autre, en terminant sur le premier.",
+        "Depuis la fin du document, cherche en arrière les deux lignes `TODO` l’une après l’autre, en terminant sur la première."
+      ],
+      "steps": [
+        [
+          "Cherche en arrière avec `?` depuis la fin : la première occurrence est le `ERR` de la ligne 3.",
+          "Puis répète la recherche avec `n` jusqu’au `ERR` de la ligne 1."
+        ],
+        [
+          "Cherche en arrière avec `?` depuis la fin : la première occurrence est le `WARN` de la ligne 5.",
+          "Puis répète la recherche avec `n` jusqu’au `WARN` de la ligne 3.",
+          "Puis répète la recherche avec `n` jusqu’au `WARN` de la ligne 1."
+        ],
+        [
+          "Cherche en arrière avec `?` depuis la fin : la première occurrence est le `TODO` de la ligne 3.",
+          "Puis répète la recherche avec `n` jusqu’au `TODO` de la ligne 1."
+        ]
+      ]
+    },
+    "join-without-spaces": {
+      "source": "ee9a5117",
+      "title": "Joindre sans espaces",
+      "prompts": [
+        "Joins les trois lignes du nom de paquet sans aucune espace. Laisse la ligne `x` seule.",
+        "Joins les deux lignes du nombre sans aucune espace.",
+        "Joins les trois parties de l’adresse sans aucune espace. Laisse la ligne `end` seule."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "rename-a-key": {
+      "source": "b3c291f9",
+      "title": "Renommer une clé",
+      "prompts": [
+        "Dans les lignes 2–4, renomme la clé `old` en `new`. Garde l’indentation et laisse la valeur de `note` tranquille.",
+        "Dans les lignes 2–3, renomme la clé `port` en `listen`. Garde l’indentation.",
+        "Dans les lignes 2–4, renomme la clé `name` en `title`. Garde l’indentation et laisse la valeur de `label` tranquille."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "macro-on-records": {
+      "source": "812f86bf",
+      "title": "Une macro sur des enregistrements",
+      "prompts": [
+        "Enregistre dans `a` une macro qui transforme un enregistrement `name:role` en `role (name)` et passe à la ligne suivante. Joue-la sur les deux enregistrements suivants.",
+        "Enregistre dans `a` une macro qui transforme un enregistrement `key:value` en `value (key)` et passe à la ligne suivante. Joue-la sur les deux enregistrements suivants.",
+        "Enregistre dans `a` une macro qui transforme un enregistrement `letter:digit` en `digit (letter)` et passe à la ligne suivante. Joue-la sur les trois enregistrements suivants."
+      ],
+      "steps": [
+        [
+          "Fais la dernière modification en jouant la macro avec `@a`."
+        ],
+        [
+          "Fais la dernière modification en jouant la macro avec `@a`."
+        ],
+        [
+          "Fais la dernière modification en jouant la macro avec `@a`."
+        ]
+      ]
+    },
+    "substitute-on-matching-lines": {
+      "source": "3739e1a6",
+      "title": "Remplacer sur les lignes qui correspondent",
+      "prompts": [
+        "Mets entre crochets le dernier mot de chaque ligne qui commence par `X`.",
+        "Mets entre crochets le dernier mot de chaque ligne qui commence par `A`.",
+        "Mets entre crochets le dernier mot de chaque ligne qui commence par `T:`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "trim-a-block": {
+      "source": "489137e1",
+      "title": "Nettoyer les fins de ligne d’un bloc",
+      "prompts": [
+        "Supprime les espaces en fin de ligne seulement entre `BEGIN` et `END`. Garde les lignes vides et l’indentation.",
+        "Supprime les espaces en fin de ligne seulement entre `BEGIN` et `END`.",
+        "Supprime les espaces en fin de ligne seulement entre `BEGIN` et `END`. Garde l’indentation."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "swap-two-values": {
+      "source": "01aa9729",
+      "title": "Échanger deux valeurs",
+      "prompts": [
+        "Échange les valeurs de `staging` et `prod`. Garde leurs valeurs d’origine dans les registres `a` et `b`.",
+        "Échange les valeurs de `left` et `right`. Garde leurs valeurs d’origine dans les registres `a` et `b`.",
+        "Échange les valeurs de `from` et `to`. Garde leurs valeurs d’origine dans les registres `a` et `b`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "clean-a-block": {
+      "source": "8631b4a4",
+      "title": "Nettoyer un bloc",
+      "prompts": [
+        "Entre les en-têtes, supprime les commentaires qui commencent par `#`, supprime les doublons et trie les lignes restantes.",
+        "Entre les en-têtes, supprime les commentaires qui commencent par `#`, supprime les doublons et trie les lignes restantes.",
+        "Entre les en-têtes, supprime les commentaires qui commencent par `#`, supprime les doublons et trie les lignes restantes."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "number-a-column": {
+      "source": "9d402474",
+      "title": "Numéroter une colonne",
+      "prompts": [
+        "Sélectionne la colonne de zéros et numérote les lignes à partir de 1.",
+        "Sélectionne la colonne de zéros et numérote les lignes à partir de 1.",
+        "Sélectionne la colonne de zéros et numérote les lignes à partir de 1."
+      ],
+      "steps": [
+        [
+          "Numérote toutes les lignes à la fois avec `g<C-a>` sur une sélection en bloc (`<C-v>`) des zéros."
+        ],
+        [
+          "Numérote toutes les lignes à la fois avec `g<C-a>` sur une sélection en bloc (`<C-v>`) des zéros."
+        ],
+        [
+          "Numérote toutes les lignes à la fois avec `g<C-a>` sur une sélection en bloc (`<C-v>`) des zéros."
+        ]
+      ]
+    },
+    "collapse-doubled-words": {
+      "source": "a57a1d40",
+      "title": "Fusionner les mots doublés",
+      "prompts": [
+        "Réduis chaque paire de mots voisins identiques à un seul.",
+        "Réduis chaque paire de mots voisins identiques à un seul.",
+        "Réduis chaque paire de mots voisins identiques à un seul."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "strip-comments-and-sort": {
+      "source": "c7677851",
+      "title": "Retirer les commentaires et trier",
+      "prompts": [
+        "Supprime les commentaires qui commencent par deux espaces et `#`, garde les `#` à l’intérieur des valeurs, et trie les entrées.",
+        "Supprime les commentaires qui commencent par deux espaces et `#`, garde les `#` à l’intérieur des valeurs, et trie les entrées.",
+        "Supprime les commentaires qui commencent par deux espaces et `#`, garde les `#` à l’intérieur des valeurs, et trie les entrées."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "uppercase-flag-values": {
+      "source": "405bb274",
+      "title": "Valeurs des drapeaux en majuscules",
+      "prompts": [
+        "Dans les lignes dont la clé commence par `flag_`, écris la valeur en majuscules. Garde les commentaires.",
+        "Dans les lignes dont la clé commence par `flag_`, écris la valeur en majuscules. Garde les commentaires.",
+        "Dans les lignes dont la clé commence par `flag_`, écris la valeur en majuscules. Garde les commentaires."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "copy-matching-lines-to-the-end": {
+      "source": "116137ac",
+      "title": "Copier les lignes qui correspondent à la fin",
+      "prompts": [
+        "Copie les lignes qui ont le préfixe `@ ` à la fin, et retire le préfixe des copies seulement.",
+        "Copie les lignes qui ont le préfixe `@ ` à la fin, et retire le préfixe des copies seulement.",
+        "Copie les lignes qui ont le préfixe `@ ` à la fin, et retire le préfixe des copies seulement."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "change-a-block": {
+      "source": "b7502de2",
+      "title": "Changer un bloc",
+      "prompts": [
+        "Dans les trois lignes de données, remplace les chiffres par `--` avec une seule sélection rectangulaire.",
+        "Dans les trois lignes, remplace les chiffres par `--` avec une seule sélection rectangulaire.",
+        "Dans les deux lignes de données, remplace les chiffres par `--` avec une seule sélection rectangulaire."
+      ],
+      "steps": [
+        [
+          "Change les chiffres de toutes les lignes à la fois avec `c` sur une seule sélection en bloc (`<C-v>`)."
+        ],
+        [
+          "Change les chiffres de toutes les lignes à la fois avec `c` sur une seule sélection en bloc (`<C-v>`)."
+        ],
+        [
+          "Change les chiffres de toutes les lignes à la fois avec `c` sur une seule sélection en bloc (`<C-v>`)."
+        ]
+      ]
+    },
+    "mark-fix-and-return": {
+      "source": "5fe714dc",
+      "title": "Marquer, corriger et revenir",
+      "prompts": [
+        "Pose la marque `a` sur la lettre sous le curseur. Change `(bad)` en `(ok)` dans les deux affectations et reviens exactement à la lettre marquée.",
+        "Pose la marque `a` sur la lettre sous le curseur. Change `(no)` en `(yes)` dans les deux affectations et reviens exactement à la lettre marquée.",
+        "Pose la marque `a` sur la lettre sous le curseur. Change `(old)` en `(new)` dans les deux affectations et reviens exactement à la lettre marquée."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "macro-for-key-values": {
+      "source": "4b0b6887",
+      "title": "Une macro pour des paires clé-valeur",
+      "prompts": [
+        "Enregistre dans `a` une macro qui transforme `key: value` en `key=value` et va au début de la ligne suivante. Applique-la aux trois enregistrements.",
+        "Enregistre dans `a` une macro qui transforme `key: value` en `key=value` et va au début de la ligne suivante. Applique-la aux deux enregistrements.",
+        "Enregistre dans `a` une macro qui transforme `key: value` en `key=value` et va au début de la ligne suivante. Applique-la aux quatre enregistrements."
+      ],
+      "steps": [
+        [
+          "Fais la dernière modification en jouant la macro avec `@a`, qui se termine au début de la ligne suivante."
+        ],
+        [
+          "Fais la dernière modification en jouant la macro avec `@a`, qui se termine au début de la ligne suivante."
+        ],
+        [
+          "Fais la dernière modification en jouant la macro avec `@a`, qui se termine au début de la ligne suivante."
+        ]
+      ]
+    },
+    "sort-numbers-and-mark-runs": {
+      "source": "24e7a068",
+      "title": "Trier des nombres et marquer les exécutions",
+      "prompts": [
+        "Trie les lignes de tâches selon leur premier nombre, supprime les doublons identiques et écris l’opération `run` en majuscules.",
+        "Trie les lignes de tâches selon leur premier nombre, supprime les doublons identiques et écris l’opération `run` en majuscules.",
+        "Trie les lignes de tâches selon leur premier nombre, supprime les doublons identiques et écris l’opération `run` en majuscules."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "refactor-a-block": {
+      "source": "d2188e42",
+      "title": "Remanier un bloc",
+      "prompts": [
+        "Remanie seulement le bloc `BEGIN`–`END` : supprime la ligne `DEBUG`, change chaque mot entier `old` en `new` et retire un niveau d’indentation.",
+        "Remanie seulement le bloc `BEGIN`–`END` : supprime la ligne `DEBUG`, change chaque mot entier `old` en `new` et retire un niveau d’indentation.",
+        "Remanie seulement le bloc `BEGIN`–`END` : supprime la ligne `DEBUG`, change chaque mot entier `old` en `new` et retire un niveau d’indentation."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    }
+  },
+  "lessons": {
+    "modes-and-typing": {
+      "source": "a5d8bf2e",
+      "section": "Premières minutes",
+      "title": "Les modes et la saisie",
+      "summary": "Passe du mode normal au mode insertion, tape avant ou après le curseur et ouvre une nouvelle ligne.",
+      "body": [
+        "Vim démarre en mode normal. Là, les touches sont des commandes, pas du texte : `x` supprime un caractère et `j` descend. La ligne sous l’éditeur indique le mode, par exemple `-- NORMAL --`.",
+        "Pour taper du texte, passe en mode insertion. `i` insère avant le curseur et `a` ajoute après. `I` et `A` font de même au début et à la fin de la ligne.",
+        "`o` ouvre une nouvelle ligne sous le curseur et `O` au-dessus, toutes deux prêtes pour la saisie.",
+        "`<Esc>` te ramène toujours en mode normal. La plupart des tâches attendent que tu termines dans ce mode."
+      ],
+      "does": [
+        "Insérer avant le curseur",
+        "Ajouter après le curseur",
+        "Insérer avant le premier caractère non blanc de la ligne",
+        "Ajouter à la fin de la ligne",
+        "Ouvrir une nouvelle ligne en dessous",
+        "Ouvrir une nouvelle ligne au-dessus",
+        "Revenir au mode normal"
+      ]
+    },
+    "moving-the-cursor": {
+      "source": "d86d8068",
+      "section": "Premières minutes",
+      "title": "Déplacer le curseur",
+      "summary": "Déplace-toi par caractères et par lignes, et saute aux extrémités d’une ligne et du fichier.",
+      "body": [
+        "En mode normal, `h`, `j`, `k` et `l` déplacent le curseur à gauche, en bas, en haut et à droite. Elles sont sous ta main droite, tu n’as donc pas à chercher les flèches.",
+        "Un nombre avant un mouvement le répète : `3l` avance de trois caractères vers la droite et `2j` descend de deux lignes.",
+        "`0` va à la première colonne de la ligne, `^` à son premier caractère non blanc et `$` à son dernier caractère.",
+        "`gg` saute à la première ligne du fichier et `G` à la dernière. Avec un nombre, `G` va à cette ligne : `5G` mène à la ligne 5."
+      ],
+      "does": [
+        "Gauche, bas, haut, droite",
+        "Trois caractères vers la droite",
+        "Première colonne de la ligne",
+        "Premier caractère non blanc de la ligne",
+        "Dernier caractère de la ligne",
+        "Première ligne du fichier",
+        "Dernière ligne du fichier",
+        "Ligne 5"
+      ]
+    },
+    "editing-characters": {
+      "source": "bf6b6fa4",
+      "section": "Premières minutes",
+      "title": "Modifier un seul caractère",
+      "summary": "Remplace, supprime un caractère ou change sa casse, et modifie un nombre.",
+      "body": [
+        "Beaucoup de corrections touchent un seul caractère, et Vim a pour chacune une commande qui te laisse en mode normal.",
+        "`r` suivi d’un caractère remplace le caractère sous le curseur : `ra` y met un `a`. `x` supprime le caractère sous le curseur et `X` celui qui le précède.",
+        "`~` inverse la casse du caractère sous le curseur et avance, donc `~~~` en inverse trois.",
+        "`<C-a>` ajoute un au nombre sous le curseur ou après lui, et `<C-x>` retire un. Avec un nombre devant, il change davantage : `5<C-a>` ajoute cinq."
+      ],
+      "does": [
+        "Remplacer le caractère sous le curseur par a",
+        "Supprimer le caractère sous le curseur",
+        "Supprimer le caractère avant le curseur",
+        "Inverser la casse du caractère et avancer",
+        "Ajouter un au nombre",
+        "Retirer un au nombre"
+      ]
+    },
+    "words": {
+      "source": "3414064a",
+      "section": "Se déplacer",
+      "title": "Les mots",
+      "summary": "Déplace-toi par mots : au début du mot suivant, à la fin d’un mot, et en arrière.",
+      "body": [
+        "Avancer caractère par caractère est lent. Les mouvements par mots sautent des mots entiers.",
+        "`w` va au début du mot suivant, `e` à la fin du mot courant ou suivant, et `b` revient au début du mot précédent.",
+        "La ponctuation forme un mot à part : après `end` dans `end.`, `w` s’arrête sur le `.`. `W`, `E` et `B` considèrent tout ce qui est entre deux espaces comme un seul mot.",
+        "Les nombres marchent ici aussi : `2w` saute deux mots. Les lettres accentuées, comme le `é` de `café`, font partie du mot."
+      ],
+      "does": [
+        "Début du mot suivant",
+        "Fin du mot",
+        "Début du mot précédent",
+        "Pareil, avec des mots séparés seulement par des espaces",
+        "Deux mots en avant"
+      ]
+    },
+    "lines": {
+      "source": "dc31bf77",
+      "section": "Se déplacer",
+      "title": "Les lignes",
+      "summary": "Ouvre, supprime, copie et déplace des lignes entières.",
+      "body": [
+        "Un opérateur doublé agit sur toute la ligne : `dd` supprime la ligne courante et `yy` la copie (en anglais, *yank*).",
+        "`p` colle ce que tu as supprimé ou copié après le curseur ; pour des lignes entières, c’est sous la ligne courante. `P` colle au-dessus.",
+        "Ainsi, `ddp` échange une ligne avec celle du dessous, et `yyp` duplique une ligne.",
+        "`o` et `O` ouvrent une nouvelle ligne en dessous ou au-dessus, prête pour la saisie."
+      ],
+      "does": [
+        "Supprimer la ligne",
+        "Copier la ligne",
+        "Coller sous la ligne (après le curseur pour des caractères)",
+        "Coller au-dessus de la ligne",
+        "Échanger la ligne avec la suivante",
+        "Dupliquer la ligne"
+      ]
+    },
+    "search": {
+      "source": "c423333d",
+      "section": "Se déplacer",
+      "title": "La recherche",
+      "summary": "Trouve un caractère dans la ligne, cherche un motif dans le fichier et passe à l’occurrence suivante.",
+      "body": [
+        "`f` suivi d’un caractère va à sa prochaine occurrence dans la ligne : `fx` saute au prochain `x`. `t` s’arrête juste avant, et `F` et `T` cherchent en arrière.",
+        "`;` répète le dernier `f` ou `t`, et `,` le répète dans l’autre sens.",
+        "`/` cherche dans tout le fichier : tape un motif et appuie sur `<CR>`. `?` cherche en arrière. `n` va à l’occurrence suivante et `N` à la précédente.",
+        "Ici, la recherche respecte la casse, et les motifs suivent la syntaxe de Vim : `/\\<cat\\>` trouve le mot `cat` mais pas `cats`."
+      ],
+      "does": [
+        "Prochain x dans la ligne",
+        "Juste avant le prochain x",
+        "Pareil, en arrière",
+        "Répéter le dernier f ou t",
+        "Le répéter en arrière",
+        "Chercher cat vers l’avant",
+        "Chercher en arrière",
+        "Occurrence suivante et précédente"
+      ]
+    },
+    "operators-and-counts": {
+      "source": "5a8ab924",
+      "section": "Composer des commandes",
+      "title": "Opérateurs et nombres",
+      "summary": "Combine un opérateur avec un mouvement, et utilise des nombres pour aller plus loin.",
+      "body": [
+        "Les commandes comme `d` (supprimer), `c` (changer) et `y` (copier) sont des opérateurs : elles attendent un mouvement et agissent sur le texte qu’il parcourt.",
+        "`dw` supprime jusqu’au début du mot suivant, `d$` jusqu’à la fin de la ligne, et `dj` supprime la ligne courante et la suivante.",
+        "`c` fonctionne de la même façon mais te laisse en mode insertion pour taper le remplacement. Certaines paires ont un raccourci : `D` vaut `d$` et `C` vaut `c$`.",
+        "Un nombre peut se placer avant l’opérateur ou avant le mouvement : `2dd` et `d2d` suppriment tous deux deux lignes, et `d3w` supprime trois mots."
+      ],
+      "does": [
+        "Supprimer jusqu’au mot suivant",
+        "Supprimer jusqu’à la fin de la ligne",
+        "Changer jusqu’à la fin de la ligne",
+        "Supprimer cette ligne et la suivante",
+        "Supprimer deux lignes",
+        "Supprimer trois mots"
+      ]
+    },
+    "registers": {
+      "source": "428c5a9f",
+      "section": "Composer des commandes",
+      "title": "Les registres",
+      "summary": "Copie dans des registres nommés, garde une copie en supprimant, et colle des lignes entières.",
+      "body": [
+        "Chaque suppression et chaque copie va dans un registre. Sans nom, c’est le registre sans nom `\"`, que `p` recolle.",
+        "Tape `\"` et une lettre avant une commande pour utiliser un registre nommé : `\"ayiw` copie un mot dans le registre `a`, et `\"ap` le colle.",
+        "Un registre retient s’il contient des caractères ou des lignes entières ; les lignes sont toujours collées sur des lignes à part, où que soit le curseur dans la ligne.",
+        "Supprimer écrase le registre sans nom. Pour supprimer sans perdre ce que tu as copié, supprime dans le registre trou noir : `\"_dd`."
+      ],
+      "does": [
+        "Copier le mot dans le registre a",
+        "Coller le registre a",
+        "Copier deux lignes dans le registre b",
+        "Copier une ligne et la coller sous la suivante",
+        "Supprimer la ligne sans toucher aux registres"
+      ]
+    },
+    "text-objects": {
+      "source": "5804daa4",
+      "section": "Composer des commandes",
+      "title": "Les objets textuels",
+      "summary": "Agis sur un mot entier, ou sur l’intérieur de guillemets, de parenthèses et de balises, où que soit le curseur dedans.",
+      "body": [
+        "Après un opérateur, `i` et `a` sélectionnent un objet textuel autour du curseur. `iw` est le mot sous le curseur, quelle que soit sa position dans le mot ; `aw` prend aussi l’espace qui le suit.",
+        "`ciw` change le mot entier, le curseur n’a donc pas besoin d’être à son début. `diw` le supprime.",
+        "Ça marche aussi pour les paires : `i\"` est l’intérieur des guillemets, `i(` l’intérieur des parenthèses et `it` l’intérieur d’une balise HTML. `a\"`, `a(` et `at` prennent aussi les guillemets, les parenthèses ou les balises.",
+        "`ci\"cat<Esc>` remplace le texte entre guillemets et garde les guillemets. `di(` vide la paire de parenthèses la plus proche autour du curseur."
+      ],
+      "does": [
+        "Changer le mot sous le curseur",
+        "Supprimer le mot, ou le mot et son espace",
+        "Changer l’intérieur des guillemets",
+        "Supprimer l’intérieur des parenthèses",
+        "Changer l’intérieur de la balise HTML",
+        "Supprimer les guillemets et leur contenu"
+      ]
+    },
+    "visual-selection": {
+      "source": "ff370142",
+      "section": "Composer des commandes",
+      "title": "La sélection visuelle",
+      "summary": "Sélectionne des caractères ou des lignes, vois la zone et applique-lui un opérateur.",
+      "body": [
+        "`v` commence à sélectionner des caractères depuis le curseur, et `V` des lignes entières. Les mouvements étendent ensuite la sélection, qui est surlignée : tu vois exactement ce qu’un opérateur va toucher.",
+        "Les deux extrémités sont incluses : `vwe`, lancé sur le `b` de `beta` dans `alpha beta gamma`, sélectionne jusqu’au dernier `a` de `gamma`.",
+        "Avec une sélection, un opérateur agit dessus immédiatement : `d` la supprime, `y` la copie, `>` indente les lignes et `~` inverse la casse.",
+        "`o` saute à l’autre extrémité de la sélection et `<Esc>` la termine. Certaines tâches veulent que la sélection soit encore active à la fin : appuie sur Vérifier ou Alt+Entrée tant qu’elle l’est."
+      ],
+      "does": [
+        "Sélectionner des caractères",
+        "Sélectionner des lignes",
+        "Aller à l’autre extrémité de la sélection",
+        "Supprimer, copier, indenter, inverser la casse de la sélection",
+        "Terminer la sélection"
+      ]
+    },
+    "undo-and-redo": {
+      "source": "09b08537",
+      "section": "Modifier le texte",
+      "title": "Annuler, rétablir et répéter",
+      "summary": "Reviens sur une modification avec annuler, refais-la avec rétablir, et reproduis-la ailleurs avec `.`.",
+      "body": [
+        "`u` annule la dernière modification et `<C-r>` la rétablit. Une modification, c’est une commande du mode normal avec tout ce qui a été tapé dans le mode insertion qu’elle a ouvert : `ifoo<Esc>` s’annule d’un seul `u`.",
+        "Annuler remonte tes modifications une à une, et rétablir les reparcourt en avant, jusqu’à ce que tu fasses une nouvelle modification.",
+        "`:undo` et `:redo` font la même chose depuis la ligne de commande.",
+        "`.` répète la dernière modification au curseur : après `ciwblue<Esc>` sur un mot, `n` va à l’occurrence suivante et `.` la change aussi. C’est le moyen le plus économique de faire la même correction à plusieurs endroits.",
+        "Dans ces tâches, l’arbitre vérifie le chemin, pas seulement le résultat : retaper un `!` supprimé donne le même texte, mais ce n’est pas une annulation."
+      ],
+      "does": [
+        "Annuler la dernière modification",
+        "Rétablir",
+        "Annuler trois modifications",
+        "Annuler et rétablir depuis la ligne de commande",
+        "Répéter la dernière modification"
+      ]
+    },
+    "formatting": {
+      "source": "a6b1aec9",
+      "section": "Modifier le texte",
+      "title": "La mise en forme",
+      "summary": "Joins des lignes, indente-les et change la casse de mots et de lignes.",
+      "body": [
+        "`J` joint la ligne suivante à la ligne courante avec une seule espace entre elles ; `gJ` les joint sans ajouter d’espace. Avec un nombre, `3J` joint trois lignes.",
+        "`>>` indente la ligne d’un niveau et `<<` retire l’indentation ; ici, un niveau vaut deux espaces. Avec une sélection, `>` et `<` indentent chaque ligne sélectionnée.",
+        "`gU`, `gu` et `g~` sont des opérateurs qui mettent le texte en majuscules, en minuscules ou inversent sa casse : `gUiw` met un mot en majuscules. Doublés, ils agissent sur la ligne : `g~~` inverse la casse de toute la ligne."
+      ],
+      "does": [
+        "Joindre à la ligne suivante, avec une espace",
+        "Joindre sans espace",
+        "Joindre trois lignes sans espaces",
+        "Indenter la ligne, ou retirer l’indentation",
+        "Mettre le mot en majuscules",
+        "Mettre le mot en minuscules",
+        "Inverser la casse de la ligne"
+      ]
+    },
+    "substitutions": {
+      "source": "7ab5b825",
+      "section": "Commandes Ex",
+      "title": "Les substitutions",
+      "summary": "Remplace du texte avec `:s` : la première occurrence ou toutes, des mots entiers, et des parties de l’occurrence remises dans un nouvel ordre.",
+      "body": [
+        "`:s/old/new/` remplace le premier `old` de la ligne courante. Avec `g` à la fin, `:s/old/new/g`, il remplace chaque occurrence de la ligne.",
+        "Une plage placée devant indique quelles lignes : `:%s/old/new/` agit sur toutes les lignes, `:2,4s/old/new/` sur les lignes 2 à 4. Dans chaque ligne, il ne remplace toujours que la première occurrence, sauf si tu ajoutes `g`.",
+        "`\\<` et `\\>` correspondent au début et à la fin d’un mot, donc `:%s/\\<id\\>/key/g` change `id` mais laisse `id2` tranquille.",
+        "`\\(` et `\\)` capturent une partie de l’occurrence, et `\\1`, `\\2` remettent les parties dans le remplacement : `:s/\\(\\w\\+\\),\\(\\w\\+\\)/\\2 \\1/` échange deux champs. Dans le remplacement, `&` représente toute l’occurrence, et `\\U` … `\\E` écrit en majuscules ce qui est entre les deux.",
+        "Une substitution qui ne trouve rien signale une erreur ; le drapeau `e` à la fin la rend silencieuse."
+      ],
+      "does": [
+        "Remplacer le premier `a` de la ligne par `b`",
+        "Remplacer chaque `a` de la ligne",
+        "Remplacer chaque `a` de chaque ligne",
+        "Remplacer seulement dans les lignes 2 à 4",
+        "Un mot entier, dans un motif",
+        "Capturer une partie, et la remettre",
+        "L’occurrence entière, dans le remplacement",
+        "Des majuscules, dans le remplacement"
+      ]
+    },
+    "line-ranges": {
+      "source": "096673b0",
+      "section": "Commandes Ex",
+      "title": "Les plages de lignes",
+      "summary": "Travaille sur plusieurs lignes à la fois : supprime, copie, déplace, trie et filtre-les par numéro ou par motif.",
+      "body": [
+        "Les commandes Ex commencent par `:` et prennent devant elles une plage de lignes : `:2,4d` supprime les lignes 2 à 4. Dans une plage, `.` est la ligne courante, `$` la dernière, et `%` désigne tout le fichier.",
+        "`:t` copie des lignes et `:m` les déplace, dans les deux cas juste sous la ligne indiquée : `:3t0` copie la ligne 3 au-dessus de la première ligne, `:2,3m5` déplace les lignes 2 et 3 sous la ligne 5.",
+        "Chaque extrémité d’une plage peut être un motif : `:/^BEGIN$/,/^END$/` va de la prochaine ligne `BEGIN` jusqu’au `END` qui suit, et `+1` ou `-1` décalent une extrémité d’une ligne.",
+        "`:sort` trie les lignes de sa plage. Avec `u`, il supprime aussi les doublons, et avec `n`, il compare le premier nombre de chaque ligne.",
+        "`:g/pattern/` exécute une commande sur chaque ligne qui correspond, et `:v/pattern/` sur chaque ligne qui ne correspond pas : `:g/^DBG /d` supprime les lignes de débogage, `:v/^OK /d` ne garde que les lignes OK."
+      ],
+      "does": [
+        "Supprimer les lignes 2 à 4",
+        "Copier la ligne 3 au-dessus de la ligne 1",
+        "Déplacer les lignes 2–3 sous la ligne 5",
+        "De la prochaine ligne avec `a` à la prochaine avec `b`",
+        "Trier et supprimer les doublons",
+        "Trier selon le premier nombre",
+        "Supprimer les lignes qui correspondent",
+        "Supprimer les lignes qui ne correspondent pas"
+      ]
+    },
+    "marks-and-jumps": {
+      "source": "4e8f47b7",
+      "section": "Précision et automatisation",
+      "title": "Marques et sauts",
+      "summary": "Retiens un endroit et reviens-y, utilise des marques comme plage, et saute entre parenthèses correspondantes.",
+      "body": [
+        "`ma` pose la marque `a` au curseur. Plus tard, la touche accent grave (backtick) suivie de `a` ramène exactement à ce caractère, et `'a` au début de sa ligne. Sur un clavier AZERTY, l’accent grave est une touche morte : AltGr+7, puis la barre d’espace, puis a.",
+        "Les marques désignent aussi des lignes dans les commandes Ex : `:'a,'bs/x/y/` substitue de la ligne de la marque `a` à la ligne de la marque `b`.",
+        "`%` sur une parenthèse saute à celle qui lui correspond, en passant les paires imbriquées à l’intérieur."
+      ],
+      "does": [
+        "Poser la marque `a` au curseur",
+        "Revenir au caractère marqué",
+        "Revenir au début de la ligne marquée",
+        "Les lignes de la marque `a` à la marque `b`, dans une commande Ex",
+        "Vers la parenthèse correspondante"
+      ]
+    },
+    "columns-and-blocks": {
+      "source": "d613364d",
+      "section": "Précision et automatisation",
+      "title": "Colonnes et blocs",
+      "summary": "Travaille sur un rectangle de texte : insère, supprime, change et numérote les mêmes colonnes sur plusieurs lignes.",
+      "body": [
+        "`<C-v>` commence une sélection en bloc : un rectangle depuis le curseur, agrandi avec les mouvements habituels, par exemple `<C-v>2j` pour une colonne haute de trois lignes.",
+        "`I` insère alors au bord gauche de chaque ligne du bloc ; ce que tu tapes apparaît dans toutes quand tu appuies sur `<Esc>`. `x` supprime le bloc, et `c` le remplace par ce que tu tapes.",
+        "`g<C-a>` ajoute 1 au premier nombre de la première ligne du bloc, 2 dans la deuxième, et ainsi de suite : un moyen rapide de numéroter des lignes."
+      ],
+      "does": [
+        "Commencer une sélection en bloc",
+        "Insérer dans chaque ligne du bloc",
+        "Supprimer le bloc",
+        "Remplacer le bloc dans chaque ligne",
+        "Numéroter les lignes sélectionnées 1, 2, 3…"
+      ]
+    },
+    "macros": {
+      "source": "19539fd2",
+      "section": "Précision et automatisation",
+      "title": "Les macros",
+      "summary": "Enregistre une suite de touches une fois et rejoue-la sur l’enregistrement suivant.",
+      "body": [
+        "`qa` commence à enregistrer tes touches dans le registre `a`, et `q` arrête. `@a` les rejoue, `2@a` deux fois, et `@@` répète la dernière macro jouée.",
+        "Une bonne macro fonctionne sur n’importe quel enregistrement. Lance-la depuis un endroit connu (`0` pour le début de la ligne), déplace-toi avec des commandes qui ne dépendent pas de la longueur du texte (`f:` plutôt que `5l`), et termine là où la prochaine exécution doit commencer, en général avec `j`.",
+        "Les commandes Ex peuvent aussi faire partie d’une macro : un `:s` avec des groupes est souvent le moyen le plus simple de remodeler un enregistrement."
+      ],
+      "does": [
+        "Enregistrer dans le registre `a`",
+        "Arrêter l’enregistrement",
+        "Jouer le registre `a`",
+        "Le jouer deux fois",
+        "Rejouer la dernière macro"
+      ]
+    },
+    "multi-step-edits": {
+      "source": "82c1e6ee",
+      "section": "Tout ensemble",
+      "title": "Les modifications en plusieurs étapes",
+      "summary": "Planifie une modification qui demande plusieurs commandes : découpe l’objectif, restreins la plage et ordonne les étapes pour que le reste reste intact.",
+      "body": [
+        "Les modifications plus grandes combinent ce que tu sais déjà. Lis d’abord l’objectif et découpe-le : ce qui doit changer, ce qui doit rester, et dans quel ordre les étapes ne se gênent pas.",
+        "Restreins la plage avant de la modifier : un bloc entre `BEGIN` et `END`, ou les lignes que `:g` trouve, pour que le texte en dehors reste tel quel.",
+        "Supprime ce qui doit partir avant de changer ce qui reste : les numéros de ligne et les occurrences sont ensuite plus simples à compter.",
+        "Quand une tâche impose un ordre, comme visiter un endroit avant la première modification, l’arbitre suit tes étapes, pas seulement le texte final."
+      ],
+      "does": [
+        "Au dernier caractère du document",
+        "D’abord, supprimer les lignes qui partent",
+        "Puis changer les mots entiers dans ce qui reste",
+        "Puis retirer un niveau d’indentation"
+      ]
+    }
+  }
+}

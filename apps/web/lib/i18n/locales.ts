@@ -7,7 +7,13 @@
 export const DEFAULT_LANG = 'en';
 
 /** Languages players can choose. A language joins this list once its messages are translated. */
-export const LANGS: readonly string[] = ['en'];
+export const LANGS: readonly string[] = ['en', 'de', 'es', 'fr', 'it', 'pl', 'pt'];
+
+/**
+ * Languages whose translation no native speaker who knows Vim has reviewed yet: the language menu
+ * marks them "beta". A language leaves this list after its review.
+ */
+export const BETA_LANGS: ReadonlySet<string> = new Set(['de', 'es', 'fr', 'it', 'pl', 'pt']);
 
 /**
  * A made-up language for development: every message stretched and accented, so text left out of

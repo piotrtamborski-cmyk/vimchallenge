@@ -6,6 +6,12 @@
 import { PSEUDO_LANG } from '../locales.ts';
 import { pseudo, type Plural } from '../format.ts';
 import { en } from './en.ts';
+import { de } from './de.ts';
+import { es } from './es.ts';
+import { fr } from './fr.ts';
+import { it } from './it.ts';
+import { pl } from './pl.ts';
+import { pt } from './pt.ts';
 
 /** The shape of `en` with every text widened to `string`, and every plural to any plural. */
 type Widen<T> = T extends string ? string : T extends { other: string } ? Plural : { [K in keyof T]: Widen<T[K]> };
@@ -16,7 +22,7 @@ export const CLIENT_NAMESPACES = ['common', 'lang', 'task', 'goals', 'editor', '
 export type ClientNamespace = (typeof CLIENT_NAMESPACES)[number];
 export type ClientMessages = Pick<Messages, ClientNamespace>;
 
-const dictionaries: Record<string, Messages> = { en };
+const dictionaries: Record<string, Messages> = { en, pl, de, fr, es, it, pt };
 
 /** The translated dictionaries, by language (for the tests that compare them with English). */
 export const DICTIONARIES: Readonly<Record<string, Messages>> = dictionaries;

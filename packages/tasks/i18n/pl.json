@@ -1,0 +1,1583 @@
+{
+  "tasks": {
+    "replace-a-letter": {
+      "source": "f989b4fd",
+      "title": "Zamień literę",
+      "prompts": [
+        "Zamień `x` pod kursorem na `a`.",
+        "Zamień `q` pod kursorem na `o`.",
+        "Zamień `i` pod kursorem na `u`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "insert-before": {
+      "source": "39d91f8d",
+      "title": "Wstaw przed kursorem",
+      "prompts": [
+        "Wstaw brakujące `c` przed pierwszą literą, a potem wróć do trybu normalnego.",
+        "Wstaw brakujące `b` przed pierwszą literą, a potem wróć do trybu normalnego.",
+        "Wstaw brakujące `s` przed pierwszą literą, a potem wróć do trybu normalnego."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "append-to-a-line": {
+      "source": "f27034ce",
+      "title": "Dopisz na końcu wiersza",
+      "prompts": [
+        "Zakończ wiersz wykrzyknikiem.",
+        "Zakończ wiersz znakiem zapytania.",
+        "Zakończ wiersz kropką."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-character": {
+      "source": "41e39ea0",
+      "title": "Usuń znak",
+      "prompts": [
+        "Usuń zbędne `s`.",
+        "Usuń zbędne `l`.",
+        "Usuń zbędne `e`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "move-with-a-count": {
+      "source": "5b641f2d",
+      "title": "Ruch z liczbą",
+      "prompts": [
+        "Ustaw kursor na literze `d`.",
+        "Ustaw kursor na cyfrze `5`.",
+        "Ustaw kursor na literze `k`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "one-line-down": {
+      "source": "622714bc",
+      "title": "Wiersz w dół",
+      "prompts": [
+        "Przejdź o jeden wiersz w dół, w tej samej kolumnie.",
+        "Przejdź o jeden wiersz w dół, w tej samej kolumnie.",
+        "Przejdź o jeden wiersz w dół, w tej samej kolumnie."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "end-of-line": {
+      "source": "d74e8c27",
+      "title": "Koniec wiersza",
+      "prompts": [
+        "Przejdź do ostatniego znaku wiersza.",
+        "Przejdź do ostatniego znaku wiersza.",
+        "Przejdź do ostatniego znaku wiersza."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "first-non-blank": {
+      "source": "8a1eabe3",
+      "title": "Pierwszy niebiały znak",
+      "prompts": [
+        "Przejdź do pierwszej litery po wcięciu.",
+        "Przejdź do pierwszej litery po wcięciu.",
+        "Przejdź do pierwszego znaku po wcięciu."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "next-word": {
+      "source": "3841985b",
+      "title": "Następne słowo",
+      "prompts": [
+        "Przejdź na początek słowa `is`.",
+        "Przejdź na początek słowa `rouge`.",
+        "Przejdź na początek słowa `is`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "end-of-a-word": {
+      "source": "bf78b001",
+      "title": "Koniec słowa",
+      "prompts": [
+        "Zatrzymaj się na ostatniej literze słowa `naïve`.",
+        "Zatrzymaj się na ostatniej literze słowa `über`.",
+        "Zatrzymaj się na ostatniej literze słowa `quick`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "open-a-line-below": {
+      "source": "50eae83c",
+      "title": "Nowy wiersz poniżej",
+      "prompts": [
+        "Między tytułem a stopką dodaj wiersz `notes`.",
+        "Między `start` a `end` dodaj wiersz `middle`.",
+        "Dodaj wiersz `two` pod `one`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-line": {
+      "source": "d593492b",
+      "title": "Usuń wiersz",
+      "prompts": [
+        "Usuń środkowy wiersz razem z jego końcem wiersza.",
+        "Usuń wiersz `oops` razem z jego końcem wiersza.",
+        "Usuń pierwszy wiersz razem z jego końcem wiersza."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "duplicate-a-line": {
+      "source": "e14e9efe",
+      "title": "Powiel wiersz",
+      "prompts": [
+        "Powiel wiersz `one` tuż pod nim.",
+        "Powiel wiersz `row` tuż pod nim.",
+        "Powiel wiersz `- [ ] todo` tuż pod nim."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "capitalize": {
+      "source": "81687998",
+      "title": "Wielka litera",
+      "prompts": [
+        "Zacznij imię wielką literą.",
+        "Zacznij nazwę wielką literą.",
+        "Zacznij zdanie wielką literą."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "find-a-character": {
+      "source": "e804d503",
+      "title": "Znajdź znak",
+      "prompts": [
+        "Skocz do dwukropka w tym wierszu.",
+        "Skocz do znaku równości w tym wierszu.",
+        "Skocz do przecinka w tym wierszu."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "back-to-the-top": {
+      "source": "274bcc8f",
+      "title": "Z powrotem na górę",
+      "prompts": [
+        "Z końca dokumentu wróć do pierwszego znaku pierwszego wiersza.",
+        "Z ostatniego wiersza wróć do pierwszego znaku pierwszego wiersza.",
+        "Wróć do pierwszego znaku pierwszego wiersza."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "change-a-word": {
+      "source": "afc66ff2",
+      "title": "Zmień słowo",
+      "prompts": [
+        "Zmień całe słowo pod kursorem na `fast`.",
+        "Zmień całe słowo pod kursorem na `warm`.",
+        "Zmień całe słowo pod kursorem na `left`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-word": {
+      "source": "5a4ddb22",
+      "title": "Usuń słowo",
+      "prompts": [
+        "Usuń pierwsze słowo razem ze spacją za nim.",
+        "Usuń pierwsze słowo razem ze spacją za nim.",
+        "Usuń słowo `really` razem ze spacją za nim."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-to-end-of-line": {
+      "source": "2d672a23",
+      "title": "Usuń do końca wiersza",
+      "prompts": [
+        "Usuń wszystko od `#` do końca wiersza.",
+        "Usuń wszystko od `;` do końca wiersza.",
+        "Usuń wszystko od `(` do końca wiersza."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-two-lines": {
+      "source": "e8d2a97e",
+      "title": "Usuń dwa wiersze",
+      "prompts": [
+        "Usuń dwa środkowe wiersze.",
+        "Usuń dwa środkowe wiersze.",
+        "Usuń dwa pierwsze wiersze."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "jump-two-words": {
+      "source": "b42097a0",
+      "title": "Przeskocz słowa z liczbą",
+      "prompts": [
+        "Przeskocz z pierwszego słowa na początek trzeciego.",
+        "Przeskocz z pierwszego słowa na początek trzeciego.",
+        "Przeskocz z pierwszego słowa na początek czwartego."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "join-lines": {
+      "source": "bba50659",
+      "title": "Połącz dwa wiersze",
+      "prompts": [
+        "Połącz oba wiersze w jeden, z jedną spacją między słowami.",
+        "Połącz oba wiersze w jeden, z jedną spacją między słowami.",
+        "Połącz oba wiersze w jeden, z jedną spacją między nimi."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "search": {
+      "source": "a7600531",
+      "title": "Wyszukiwanie",
+      "prompts": [
+        "Znajdź `port` i zatrzymaj się na jego pierwszej literze.",
+        "Znajdź `user` i zatrzymaj się na jego pierwszej literze.",
+        "Znajdź `mode` i zatrzymaj się na jego pierwszej literze."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "next-match": {
+      "source": "66b26919",
+      "title": "Następne dopasowanie",
+      "prompts": [
+        "Przejdź na początek drugiego `cat`.",
+        "Przejdź na początek drugiego `ab`.",
+        "Przejdź na początek drugiego `log`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "yank-into-a-register": {
+      "source": "4745f796",
+      "title": "Skopiuj do rejestru",
+      "prompts": [
+        "Skopiuj samo słowo `color` do rejestru `a`.",
+        "Skopiuj samo słowo `token` do rejestru `a`.",
+        "Skopiuj samo słowo `blue` do rejestru `c`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "copy-a-line": {
+      "source": "12321fec",
+      "title": "Skopiuj wiersz",
+      "prompts": [
+        "Skopiuj pierwszy wiersz na koniec. Zostaw oryginał.",
+        "Skopiuj pierwszy wiersz na koniec. Zostaw oryginał.",
+        "Skopiuj pierwszy wiersz pod ostatni. Zostaw oryginał."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "select-characters": {
+      "source": "91e74e89",
+      "title": "Zaznacz znaki",
+      "prompts": [
+        "Zaznacz znaki `key` i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
+        "Zaznacz znaki `name` i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
+        "Zaznacz znaki `42` i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź)."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "indent-lines": {
+      "source": "634455ab",
+      "title": "Wetnij zaznaczenie",
+      "prompts": [
+        "Wetnij dwa pierwsze wiersze o jeden poziom.",
+        "Wetnij dwa ostatnie wiersze o jeden poziom.",
+        "Wetnij wszystkie trzy wiersze o jeden poziom."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "undo-a-change": {
+      "source": "63dd5027",
+      "title": "Cofnij zmianę",
+      "prompts": [
+        "Usuń `!`, a potem odzyskaj go, cofając tę zmianę.",
+        "Usuń `?`, a potem odzyskaj go, cofając tę zmianę.",
+        "Usuń słowo `not`, a potem odzyskaj je, cofając tę zmianę."
+      ],
+      "steps": [
+        [
+          "Usuń `!`.",
+          "Cofnij usunięcie, żeby odzyskać `!`."
+        ],
+        [
+          "Usuń `?`.",
+          "Cofnij usunięcie, żeby odzyskać `?`."
+        ],
+        [
+          "Usuń słowo `not`.",
+          "Cofnij usunięcie, żeby odzyskać `not`."
+        ]
+      ]
+    },
+    "increment-a-number": {
+      "source": "a37e2a29",
+      "title": "Dodaj jeden do liczby",
+      "prompts": [
+        "Zwiększ liczbę plików o jeden.",
+        "Zwiększ numer wersji o jeden.",
+        "Zwiększ licznik do 10."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "insert-at-the-indent": {
+      "source": "67aadb5e",
+      "title": "Wstaw przy wcięciu",
+      "prompts": [
+        "Dodaj `# ` tuż przed `host`, zachowując wcięcie.",
+        "Dodaj `# ` tuż przed `port`, zachowując wcięcie.",
+        "Dodaj `# ` tuż przed `mode`, zachowując wcięcie."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "uppercase-a-word": {
+      "source": "723f346c",
+      "title": "Słowo wielkimi literami",
+      "prompts": [
+        "Zapisz drugie słowo wielkimi literami.",
+        "Zapisz pierwsze słowo wielkimi literami.",
+        "Zapisz słowo pod kursorem wielkimi literami."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "visit-the-end-first": {
+      "source": "86cdfe50",
+      "title": "Najpierw koniec",
+      "prompts": [
+        "Najpierw przejdź do ostatniego znaku dokumentu. Potem zmień przedostatnie słowo ostatniego zdania z `old` na `new`.",
+        "Najpierw przejdź do ostatniego znaku dokumentu. Potem zmień przedostatnie słowo ostatniego zdania z `red` na `green`.",
+        "Najpierw przejdź do ostatniego znaku dokumentu. Potem zmień przedostatnie słowo ostatniego zdania z `five` na `six`."
+      ],
+      "steps": [
+        [
+          "Przed pierwszą zmianą przejdź do ostatniego znaku dokumentu."
+        ],
+        [
+          "Przed pierwszą zmianą przejdź do ostatniego znaku dokumentu."
+        ],
+        [
+          "Przed pierwszą zmianą przejdź do ostatniego znaku dokumentu."
+        ]
+      ]
+    },
+    "change-inside-quotes": {
+      "source": "eefcb2be",
+      "title": "Wewnątrz cudzysłowu",
+      "prompts": [
+        "Zastąp tekst w cudzysłowie przez `cat`. Zostaw oba cudzysłowy.",
+        "Zastąp tekst w cudzysłowie przez `en`. Zostaw oba cudzysłowy.",
+        "Zastąp tekst w cudzysłowie przez `ok`. Zostaw oba cudzysłowy."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "empty-inner-parentheses": {
+      "source": "c1379843",
+      "title": "Wewnątrz nawiasów",
+      "prompts": [
+        "Opróżnij tylko wewnętrzną parę nawiasów.",
+        "Opróżnij tylko wewnętrzną parę nawiasów.",
+        "Opróżnij nawiasy."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "change-tag-content": {
+      "source": "64127f62",
+      "title": "Wewnątrz znacznika",
+      "prompts": [
+        "Zastąp zawartość elementu HTML przez `fox`. Zostaw oba znaczniki.",
+        "Zastąp zawartość elementu HTML przez `Hi`. Zostaw oba znaczniki.",
+        "Zastąp tekst linku przez `docs`. Zostaw oba znaczniki."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "select-words": {
+      "source": "63c09ce1",
+      "title": "Zaznacz do końca słowa",
+      "prompts": [
+        "Zaznacz znaki od `b` w `beta` do ostatniego `a` w `gamma` włącznie i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
+        "Zaznacz znaki od `q` w `quick` do ostatniej litery `brown` włącznie i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź).",
+        "Zaznacz znaki od `o` w `one` do ostatniej litery `two` włącznie i wyślij, póki zaznaczenie jest aktywne (Alt+Enter albo Sprawdź)."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "find-and-delete-a-line": {
+      "source": "15ef5386",
+      "title": "Znajdź i usuń wiersz",
+      "prompts": [
+        "Znajdź wiersz `DROP` i usuń cały wiersz.",
+        "Znajdź wiersz, który zawiera dokładnie `DROP`, i usuń go.",
+        "Znajdź wiersz `DROP` i usuń cały wiersz."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "return-to-a-mark": {
+      "source": "8a14d7de",
+      "title": "Powrót do znacznika",
+      "prompts": [
+        "Zapamiętaj pozycję `e` znacznikiem `a`, odwiedź ostatni wiersz, a potem wróć dokładnie do tej litery.",
+        "Zapamiętaj pozycję `e` w `red` znacznikiem `a`, odwiedź ostatni wiersz, a potem wróć dokładnie do tej litery.",
+        "Zapamiętaj pozycję `s` w `first` znacznikiem `a`, odwiedź ostatni wiersz, a potem wróć dokładnie do tej litery."
+      ],
+      "steps": [
+        [
+          "Ustaw znacznik `a` na `e`.",
+          "Potem odwiedź ostatni wiersz.",
+          "Potem wróć dokładnie do tej litery znacznikiem: grawis, a potem `a`."
+        ],
+        [
+          "Ustaw znacznik `a` na `e`.",
+          "Potem odwiedź ostatni wiersz.",
+          "Potem wróć dokładnie do tej litery znacznikiem: grawis, a potem `a`."
+        ],
+        [
+          "Ustaw znacznik `a` na `s`.",
+          "Potem odwiedź ostatni wiersz.",
+          "Potem wróć dokładnie do tej litery znacznikiem: grawis, a potem `a`."
+        ]
+      ]
+    },
+    "move-a-line": {
+      "source": "9818fbe4",
+      "title": "Przenieś wiersz",
+      "prompts": [
+        "Przenieś wiersz `B` pod `C`.",
+        "Przenieś wiersz `2` pod `3`.",
+        "Przenieś wiersz `beta` pod `alpha`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "repeat-a-change": {
+      "source": "4d834ca2",
+      "title": "Powtórz zmianę",
+      "prompts": [
+        "Zmień `red` na `blue` w obu wierszach. W drugim powtórz pierwszą zmianę przez `.`.",
+        "Zmień `cat` na `dog` we wszystkich trzech wierszach. Po pierwszej zmianie powtarzaj ją przez `.`.",
+        "Zmień oba wystąpienia `small` na `large`. Przy drugim powtórz pierwszą zmianę przez `.`."
+      ],
+      "steps": [
+        [
+          "Ostatnią zmianę zrób, powtarzając pierwszą przez `.`."
+        ],
+        [
+          "Ostatnią zmianę zrób, powtarzając pierwszą przez `.`."
+        ],
+        [
+          "Ostatnią zmianę zrób, powtarzając pierwszą przez `.`."
+        ]
+      ]
+    },
+    "substitute-the-first-match": {
+      "source": "974cfe7e",
+      "title": "Zastąp pierwsze dopasowanie",
+      "prompts": [
+        "W każdym wierszu zastąp tylko pierwsze `old` przez `new`.",
+        "W każdym wierszu zastąp tylko pierwszy `-` przez `+`.",
+        "W każdym wierszu zastąp tylko pierwsze `cat` przez `cow`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-range-of-lines": {
+      "source": "6eb4007b",
+      "title": "Usuń zakres wierszy",
+      "prompts": [
+        "Usuń wiersze od 2 do 4.",
+        "Usuń wiersze od 2 do 5.",
+        "Usuń wiersze od 3 do 4."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-around-brackets": {
+      "source": "52fe2d76",
+      "title": "Usuń razem z nawiasami",
+      "prompts": [
+        "Usuń nawiasy kwadratowe ze wszystkim, co w nich jest, tak żeby litery z obu stron się zetknęły.",
+        "Usuń pierwszą parę nawiasów kwadratowych razem z zawartością.",
+        "Usuń nawiasy kwadratowe ze wszystkim, co w nich jest."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "yank-lines-into-a-register": {
+      "source": "62019526",
+      "title": "Wiersze w rejestrze",
+      "prompts": [
+        "Umieść dwa pierwsze całe wiersze w rejestrze `b`, gotowe do wklejenia jako wiersze.",
+        "Umieść dwa ostatnie całe wiersze w rejestrze `b`, gotowe do wklejenia jako wiersze.",
+        "Umieść trzy pierwsze całe wiersze w rejestrze `x`, gotowe do wklejenia jako wiersze."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "toggle-case-of-a-line": {
+      "source": "51d0730a",
+      "title": "Odwróć wielkość liter w wierszu",
+      "prompts": [
+        "Odwróć wielkość każdej litery tylko w pierwszym wierszu.",
+        "Odwróć wielkość każdej litery tylko w drugim wierszu.",
+        "Odwróć wielkość każdej litery w wierszu."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "jump-to-the-matching-bracket": {
+      "source": "af5c27d4",
+      "title": "Skok do pasującego nawiasu",
+      "prompts": [
+        "Z nawiasu otwierającego `call` skocz do nawiasu, który go zamyka.",
+        "Z pierwszego `(` skocz do nawiasu, który go zamyka.",
+        "Z pierwszego `[` skocz do nawiasu, który go zamyka."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "copy-a-line-to-a-place": {
+      "source": "20e3d37f",
+      "title": "Skopiuj wiersz w miejsce",
+      "prompts": [
+        "Skopiuj wiersz 3 nad pierwszy wiersz. Zostaw oryginał.",
+        "Skopiuj wiersz 1 pod ostatni wiersz. Zostaw oryginał.",
+        "Skopiuj wiersz 2 pod wiersz 4. Zostaw oryginał."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "substitute-whole-words": {
+      "source": "b4a0ae48",
+      "title": "Zastąp całe słowa",
+      "prompts": [
+        "Zastąp każde całe słowo `id` przez `key`; nie ruszaj `id2`.",
+        "Zastąp każde całe słowo `cat` przez `dog`; nie ruszaj `catalog`.",
+        "Zastąp każde całe słowo `x` przez `y`; nie ruszaj `x1`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "substitute-in-a-range": {
+      "source": "ab81a3af",
+      "title": "Zastąp w zakresie",
+      "prompts": [
+        "Tylko w wierszach 2–3 zmień każde `a` na `x`.",
+        "Tylko w wierszach 3–4 zmień `-` na `*`.",
+        "Tylko w wierszach 1–2 zmień każdą `.` na `-`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "swap-two-fields": {
+      "source": "a77ce404",
+      "title": "Zamień dwa pola",
+      "prompts": [
+        "Zamień każdy rekord `surname,name` na `name surname`.",
+        "Zamień każdy rekord `colour,fruit` na `fruit colour`.",
+        "Zamień każdy rekord `letter,digit` na `digit letter`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-matching-lines": {
+      "source": "d6f44bcd",
+      "title": "Usuń pasujące wiersze",
+      "prompts": [
+        "Usuń każdy wpis, który zaczyna się od `DBG `.",
+        "Usuń każdy wiersz, który zaczyna się od `#`.",
+        "Usuń każdy wiersz, który zaczyna się od `tmp`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "keep-only-matching-lines": {
+      "source": "578e6d1a",
+      "title": "Zostaw tylko pasujące wiersze",
+      "prompts": [
+        "Zostaw tylko wiersze zaczynające się od `OK `, w ich kolejności.",
+        "Zostaw tylko wiersze zaczynające się od `want`.",
+        "Zostaw tylko wiersze kończące się na `log`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "insert-in-a-column": {
+      "source": "aa8c13ff",
+      "title": "Wstaw w kolumnie",
+      "prompts": [
+        "Dodaj `# ` na początku wszystkich trzech wierszy jednym wstawieniem blokowym.",
+        "Dodaj `- ` na początku wszystkich czterech wierszy jednym wstawieniem blokowym.",
+        "Dodaj `* ` na początku wszystkich trzech wierszy jednym wstawieniem blokowym."
+      ],
+      "steps": [
+        [
+          "Wstaw we wszystkich wierszach naraz: zaznacz kolumnę przez `<C-v>`, a potem `I`."
+        ],
+        [
+          "Wstaw we wszystkich wierszach naraz: zaznacz kolumnę przez `<C-v>`, a potem `I`."
+        ],
+        [
+          "Wstaw we wszystkich wierszach naraz: zaznacz kolumnę przez `<C-v>`, a potem `I`."
+        ]
+      ]
+    },
+    "delete-a-column": {
+      "source": "27fc85cc",
+      "title": "Usuń kolumnę",
+      "prompts": [
+        "Usuń środkową kolumnę trzech wierszy jako jeden blok.",
+        "Usuń kolumnę znaków `|` jako jeden blok.",
+        "Usuń kolumnę myślników jako jeden blok."
+      ],
+      "steps": [
+        [
+          "Usuń całą kolumnę jednym klawiszem na zaznaczeniu blokowym (`<C-v>`)."
+        ],
+        [
+          "Usuń całą kolumnę jednym klawiszem na zaznaczeniu blokowym (`<C-v>`)."
+        ],
+        [
+          "Usuń całą kolumnę jednym klawiszem na zaznaczeniu blokowym (`<C-v>`)."
+        ]
+      ]
+    },
+    "sort-and-dedupe-a-range": {
+      "source": "8c14d085",
+      "title": "Posortuj zakres bez duplikatów",
+      "prompts": [
+        "Posortuj cztery wiersze danych i usuń duplikaty. Nagłówek i stopka mają zostać na swoich miejscach.",
+        "Posortuj cztery wiersze z owocami i usuń duplikaty. Nagłówek i stopka mają zostać na swoich miejscach.",
+        "Posortuj cztery słowa między komentarzami i usuń duplikaty."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "move-lines-to-a-place": {
+      "source": "bbc2bf32",
+      "title": "Przenieś wiersze w miejsce",
+      "prompts": [
+        "Przenieś wiersze `b` i `c` pod `e`, zachowując ich kolejność.",
+        "Przenieś wiersze 1 i 2 pod ostatni wiersz, zachowując ich kolejność.",
+        "Przenieś wiersz `z` nad `x`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "append-to-a-register": {
+      "source": "1612467a",
+      "title": "Dopisz do rejestru",
+      "prompts": [
+        "Zbierz słowa z obu wierszy w rejestrze `a`, w kolejności czytania, bez niczego między nimi.",
+        "Zbierz słowa z obu wierszy w rejestrze `a`, w kolejności czytania, bez niczego między nimi.",
+        "Zbierz słowa z obu wierszy w rejestrze `a`, w kolejności czytania, bez niczego między nimi."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-without-losing-a-yank": {
+      "source": "a59dc70e",
+      "title": "Usuń do czarnej dziury",
+      "prompts": [
+        "Skopiuj `keep` do rejestru nienazwanego. Potem usuń wiersz `trash` tak, żeby w tym rejestrze nadal było `keep`.",
+        "Skopiuj `save` do rejestru nienazwanego. Potem usuń wiersz `junk` tak, żeby w tym rejestrze nadal było `save`.",
+        "Skopiuj `id` do rejestru nienazwanego. Potem usuń wiersz `temp` tak, żeby w tym rejestrze nadal było `id`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "record-a-macro": {
+      "source": "cbc755fb",
+      "title": "Nagraj makro",
+      "prompts": [
+        "Nagraj w rejestrze `q` makro, które dodaje `- ` na początku wiersza i przechodzi w dół, a potem odtwórz je na pozostałych wierszach.",
+        "Nagraj w rejestrze `q` makro, które dodaje `- ` na początku wiersza i przechodzi w dół, a potem odtwórz je na pozostałych wierszach.",
+        "Nagraj w rejestrze `q` makro, które dodaje `* ` na początku wiersza i przechodzi w dół, a potem odtwórz je na pozostałych wierszach."
+      ],
+      "steps": [
+        [
+          "Ostatnią zmianę zrób, odtwarzając makro przez `@q`."
+        ],
+        [
+          "Ostatnią zmianę zrób, odtwarzając makro przez `@q`."
+        ],
+        [
+          "Ostatnią zmianę zrób, odtwarzając makro przez `@q`."
+        ]
+      ]
+    },
+    "undo-and-redo": {
+      "source": "0261e57b",
+      "title": "Cofnij i ponów",
+      "prompts": [
+        "Dodaj wiersz `B`, cofnij to, a potem przywróć go ponowieniem.",
+        "Dodaj wiersz `end`, cofnij to, a potem przywróć go ponowieniem.",
+        "Usuń wiersz `x`, cofnij to, a potem usuń go znowu ponowieniem."
+      ],
+      "steps": [
+        [
+          "Dodaj wiersz `B`.",
+          "Cofnij jego dodanie.",
+          "Przywróć go ponowieniem."
+        ],
+        [
+          "Dodaj wiersz `end`.",
+          "Cofnij jego dodanie.",
+          "Przywróć go ponowieniem."
+        ],
+        [
+          "Usuń wiersz `x`.",
+          "Cofnij usunięcie.",
+          "Usuń go znowu ponowieniem."
+        ]
+      ]
+    },
+    "substitute-between-marks": {
+      "source": "0fca4701",
+      "title": "Zastąp między znacznikami",
+      "prompts": [
+        "Ustaw znaczniki `a` i `b` na początkach wierszy 1 i 3. Potem zmień `x` na `y` w wierszach od `a` do `b`.",
+        "Ustaw znaczniki `a` i `b` na początkach wierszy 2 i 4. Potem zmień `x` na `y` w wierszach od `a` do `b`.",
+        "Ustaw znaczniki `a` i `b` na początkach wierszy 1 i 2. Potem zmień każde `x` na `y` w wierszach od `a` do `b`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "search-backwards": {
+      "source": "06a2e88a",
+      "title": "Szukaj wstecz",
+      "prompts": [
+        "Z końca dokumentu wyszukaj wstecz po kolei oba nagłówki `ERR`, kończąc na pierwszym.",
+        "Z końca dokumentu wyszukaj wstecz po kolei każde `WARN`, kończąc na pierwszym.",
+        "Z końca dokumentu wyszukaj wstecz po kolei oba wiersze `TODO`, kończąc na pierwszym."
+      ],
+      "steps": [
+        [
+          "Szukaj wstecz przez `?` od końca: pierwsze trafienie to `ERR` w wierszu 3.",
+          "Potem powtórz wyszukiwanie przez `n` do `ERR` w wierszu 1."
+        ],
+        [
+          "Szukaj wstecz przez `?` od końca: pierwsze trafienie to `WARN` w wierszu 5.",
+          "Potem powtórz wyszukiwanie przez `n` do `WARN` w wierszu 3.",
+          "Potem powtórz wyszukiwanie przez `n` do `WARN` w wierszu 1."
+        ],
+        [
+          "Szukaj wstecz przez `?` od końca: pierwsze trafienie to `TODO` w wierszu 3.",
+          "Potem powtórz wyszukiwanie przez `n` do `TODO` w wierszu 1."
+        ]
+      ]
+    },
+    "join-without-spaces": {
+      "source": "ee9a5117",
+      "title": "Połącz bez spacji",
+      "prompts": [
+        "Połącz trzy wiersze nazwy pakietu bez żadnych spacji. Wiersz `x` ma zostać osobno.",
+        "Połącz dwa wiersze liczby bez żadnych spacji.",
+        "Połącz trzy części adresu bez żadnych spacji. Wiersz `end` ma zostać osobno."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "rename-a-key": {
+      "source": "b3c291f9",
+      "title": "Zmień nazwę klucza",
+      "prompts": [
+        "W wierszach 2–4 zmień nazwę klucza `old` na `new`. Zachowaj wcięcie i nie ruszaj wartości `note`.",
+        "W wierszach 2–3 zmień nazwę klucza `port` na `listen`. Zachowaj wcięcie.",
+        "W wierszach 2–4 zmień nazwę klucza `name` na `title`. Zachowaj wcięcie i nie ruszaj wartości `label`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "macro-on-records": {
+      "source": "812f86bf",
+      "title": "Makro na rekordach",
+      "prompts": [
+        "Nagraj w `a` makro, które zamienia rekord `name:role` na `role (name)` i przechodzi do następnego wiersza. Odtwórz je na dwóch kolejnych rekordach.",
+        "Nagraj w `a` makro, które zamienia rekord `key:value` na `value (key)` i przechodzi do następnego wiersza. Odtwórz je na dwóch kolejnych rekordach.",
+        "Nagraj w `a` makro, które zamienia rekord `letter:digit` na `digit (letter)` i przechodzi do następnego wiersza. Odtwórz je na trzech kolejnych rekordach."
+      ],
+      "steps": [
+        [
+          "Ostatnią zmianę zrób, odtwarzając makro przez `@a`."
+        ],
+        [
+          "Ostatnią zmianę zrób, odtwarzając makro przez `@a`."
+        ],
+        [
+          "Ostatnią zmianę zrób, odtwarzając makro przez `@a`."
+        ]
+      ]
+    },
+    "substitute-on-matching-lines": {
+      "source": "3739e1a6",
+      "title": "Zastąp w pasujących wierszach",
+      "prompts": [
+        "Weź w nawiasy kwadratowe ostatnie słowo każdego wiersza, który zaczyna się od `X`.",
+        "Weź w nawiasy kwadratowe ostatnie słowo każdego wiersza, który zaczyna się od `A`.",
+        "Weź w nawiasy kwadratowe ostatnie słowo każdego wiersza, który zaczyna się od `T:`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "trim-a-block": {
+      "source": "489137e1",
+      "title": "Przytnij blok",
+      "prompts": [
+        "Usuń spacje na końcach wierszy tylko między `BEGIN` a `END`. Zachowaj puste wiersze i wcięcia.",
+        "Usuń spacje na końcach wierszy tylko między `BEGIN` a `END`.",
+        "Usuń spacje na końcach wierszy tylko między `BEGIN` a `END`. Zachowaj wcięcia."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "swap-two-values": {
+      "source": "01aa9729",
+      "title": "Zamień dwie wartości",
+      "prompts": [
+        "Zamień miejscami wartości `staging` i `prod`. Ich pierwotne wartości zachowaj w rejestrach `a` i `b`.",
+        "Zamień miejscami wartości `left` i `right`. Ich pierwotne wartości zachowaj w rejestrach `a` i `b`.",
+        "Zamień miejscami wartości `from` i `to`. Ich pierwotne wartości zachowaj w rejestrach `a` i `b`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "clean-a-block": {
+      "source": "8631b4a4",
+      "title": "Wyczyść blok",
+      "prompts": [
+        "Między nagłówkami usuń komentarze zaczynające się od `#`, usuń duplikaty i posortuj pozostałe wiersze.",
+        "Między nagłówkami usuń komentarze zaczynające się od `#`, usuń duplikaty i posortuj pozostałe wiersze.",
+        "Między nagłówkami usuń komentarze zaczynające się od `#`, usuń duplikaty i posortuj pozostałe wiersze."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "number-a-column": {
+      "source": "9d402474",
+      "title": "Ponumeruj kolumnę",
+      "prompts": [
+        "Zaznacz kolumnę zer i ponumeruj wiersze od 1.",
+        "Zaznacz kolumnę zer i ponumeruj wiersze od 1.",
+        "Zaznacz kolumnę zer i ponumeruj wiersze od 1."
+      ],
+      "steps": [
+        [
+          "Ponumeruj wszystkie wiersze naraz przez `g<C-a>` na zaznaczeniu blokowym (`<C-v>`) zer."
+        ],
+        [
+          "Ponumeruj wszystkie wiersze naraz przez `g<C-a>` na zaznaczeniu blokowym (`<C-v>`) zer."
+        ],
+        [
+          "Ponumeruj wszystkie wiersze naraz przez `g<C-a>` na zaznaczeniu blokowym (`<C-v>`) zer."
+        ]
+      ]
+    },
+    "collapse-doubled-words": {
+      "source": "a57a1d40",
+      "title": "Usuń podwojone słowa",
+      "prompts": [
+        "Każdą parę identycznych sąsiednich słów zamień na jedno.",
+        "Każdą parę identycznych sąsiednich słów zamień na jedno.",
+        "Każdą parę identycznych sąsiednich słów zamień na jedno."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "strip-comments-and-sort": {
+      "source": "c7677851",
+      "title": "Usuń komentarze i posortuj",
+      "prompts": [
+        "Usuń komentarze, które zaczynają się od dwóch spacji i `#`, zostaw `#` wewnątrz wartości i posortuj wpisy.",
+        "Usuń komentarze, które zaczynają się od dwóch spacji i `#`, zostaw `#` wewnątrz wartości i posortuj wpisy.",
+        "Usuń komentarze, które zaczynają się od dwóch spacji i `#`, zostaw `#` wewnątrz wartości i posortuj wpisy."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "uppercase-flag-values": {
+      "source": "405bb274",
+      "title": "Wartości flag wielkimi literami",
+      "prompts": [
+        "W wierszach, których klucz zaczyna się od `flag_`, zapisz wartość wielkimi literami. Zachowaj komentarze.",
+        "W wierszach, których klucz zaczyna się od `flag_`, zapisz wartość wielkimi literami. Zachowaj komentarze.",
+        "W wierszach, których klucz zaczyna się od `flag_`, zapisz wartość wielkimi literami. Zachowaj komentarze."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "copy-matching-lines-to-the-end": {
+      "source": "116137ac",
+      "title": "Skopiuj pasujące wiersze na koniec",
+      "prompts": [
+        "Skopiuj wiersze z przedrostkiem `@ ` na koniec i usuń przedrostek tylko z kopii.",
+        "Skopiuj wiersze z przedrostkiem `@ ` na koniec i usuń przedrostek tylko z kopii.",
+        "Skopiuj wiersze z przedrostkiem `@ ` na koniec i usuń przedrostek tylko z kopii."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "change-a-block": {
+      "source": "b7502de2",
+      "title": "Zmień blok",
+      "prompts": [
+        "W trzech wierszach danych zastąp cyfry przez `--` jednym zaznaczeniem prostokątnym.",
+        "We wszystkich trzech wierszach zastąp cyfry przez `--` jednym zaznaczeniem prostokątnym.",
+        "W dwóch wierszach danych zastąp cyfry przez `--` jednym zaznaczeniem prostokątnym."
+      ],
+      "steps": [
+        [
+          "Zmień cyfry we wszystkich wierszach naraz przez `c` na jednym zaznaczeniu blokowym (`<C-v>`)."
+        ],
+        [
+          "Zmień cyfry we wszystkich wierszach naraz przez `c` na jednym zaznaczeniu blokowym (`<C-v>`)."
+        ],
+        [
+          "Zmień cyfry we wszystkich wierszach naraz przez `c` na jednym zaznaczeniu blokowym (`<C-v>`)."
+        ]
+      ]
+    },
+    "mark-fix-and-return": {
+      "source": "5fe714dc",
+      "title": "Oznacz, popraw i wróć",
+      "prompts": [
+        "Ustaw znacznik `a` na literze pod kursorem. Zmień `(bad)` na `(ok)` w obu przypisaniach i wróć dokładnie do oznaczonej litery.",
+        "Ustaw znacznik `a` na literze pod kursorem. Zmień `(no)` na `(yes)` w obu przypisaniach i wróć dokładnie do oznaczonej litery.",
+        "Ustaw znacznik `a` na literze pod kursorem. Zmień `(old)` na `(new)` w obu przypisaniach i wróć dokładnie do oznaczonej litery."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "macro-for-key-values": {
+      "source": "4b0b6887",
+      "title": "Makro dla par klucz-wartość",
+      "prompts": [
+        "Nagraj w `a` makro, które zamienia `key: value` na `key=value` i przechodzi na początek następnego wiersza. Zastosuj je do wszystkich trzech rekordów.",
+        "Nagraj w `a` makro, które zamienia `key: value` na `key=value` i przechodzi na początek następnego wiersza. Zastosuj je do obu rekordów.",
+        "Nagraj w `a` makro, które zamienia `key: value` na `key=value` i przechodzi na początek następnego wiersza. Zastosuj je do wszystkich czterech rekordów."
+      ],
+      "steps": [
+        [
+          "Ostatnią zmianę zrób, odtwarzając makro przez `@a`, które kończy na początku następnego wiersza."
+        ],
+        [
+          "Ostatnią zmianę zrób, odtwarzając makro przez `@a`, które kończy na początku następnego wiersza."
+        ],
+        [
+          "Ostatnią zmianę zrób, odtwarzając makro przez `@a`, które kończy na początku następnego wiersza."
+        ]
+      ]
+    },
+    "sort-numbers-and-mark-runs": {
+      "source": "24e7a068",
+      "title": "Posortuj liczby i oznacz uruchomienia",
+      "prompts": [
+        "Posortuj wiersze zadań po ich pierwszej liczbie, usuń identyczne duplikaty i zapisz operację `run` wielkimi literami.",
+        "Posortuj wiersze zadań po ich pierwszej liczbie, usuń identyczne duplikaty i zapisz operację `run` wielkimi literami.",
+        "Posortuj wiersze zadań po ich pierwszej liczbie, usuń identyczne duplikaty i zapisz operację `run` wielkimi literami."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "refactor-a-block": {
+      "source": "d2188e42",
+      "title": "Przebuduj blok",
+      "prompts": [
+        "Przebuduj tylko blok `BEGIN`–`END`: usuń wiersz `DEBUG`, zmień każde całe słowo `old` na `new` i usuń jeden poziom wcięcia.",
+        "Przebuduj tylko blok `BEGIN`–`END`: usuń wiersz `DEBUG`, zmień każde całe słowo `old` na `new` i usuń jeden poziom wcięcia.",
+        "Przebuduj tylko blok `BEGIN`–`END`: usuń wiersz `DEBUG`, zmień każde całe słowo `old` na `new` i usuń jeden poziom wcięcia."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    }
+  },
+  "lessons": {
+    "modes-and-typing": {
+      "source": "a5d8bf2e",
+      "section": "Pierwsze minuty",
+      "title": "Tryby i pisanie",
+      "summary": "Przełączaj się między trybem normalnym a trybem wstawiania, pisz przed kursorem lub za nim i otwieraj nowy wiersz.",
+      "body": [
+        "Vim startuje w trybie normalnym. W nim klawisze są poleceniami, a nie tekstem: `x` usuwa znak, a `j` przesuwa w dół. Wiersz pod edytorem pokazuje tryb, na przykład `-- NORMAL --`.",
+        "Żeby pisać tekst, przejdź do trybu wstawiania. `i` wstawia przed kursorem, a `a` dopisuje za nim. `I` i `A` robią to samo na początku i na końcu wiersza.",
+        "`o` otwiera nowy wiersz pod kursorem, a `O` nad nim; w obu od razu można pisać.",
+        "`<Esc>` zawsze wraca do trybu normalnego. Większość zadań oczekuje, że skończysz właśnie w nim."
+      ],
+      "does": [
+        "Wstaw przed kursorem",
+        "Dopisz za kursorem",
+        "Wstaw przed pierwszym niebiałym znakiem wiersza",
+        "Dopisz na końcu wiersza",
+        "Otwórz nowy wiersz poniżej",
+        "Otwórz nowy wiersz powyżej",
+        "Powrót do trybu normalnego"
+      ]
+    },
+    "moving-the-cursor": {
+      "source": "d86d8068",
+      "section": "Pierwsze minuty",
+      "title": "Ruchy kursora",
+      "summary": "Przesuwaj się o znaki i wiersze, skacz na końce wiersza i pliku.",
+      "body": [
+        "W trybie normalnym `h`, `j`, `k` i `l` przesuwają kursor w lewo, w dół, w górę i w prawo. Leżą pod prawą ręką, więc nie trzeba sięgać po strzałki.",
+        "Liczba przed ruchem go powtarza: `3l` przesuwa o trzy znaki w prawo, a `2j` o dwa wiersze w dół.",
+        "`0` przechodzi do pierwszej kolumny wiersza, `^` do jego pierwszego niebiałego znaku, a `$` do ostatniego znaku.",
+        "`gg` skacze do pierwszego wiersza pliku, a `G` do ostatniego. Z liczbą `G` idzie do wiersza o tym numerze: `5G` to wiersz 5."
+      ],
+      "does": [
+        "W lewo, w dół, w górę, w prawo",
+        "Trzy znaki w prawo",
+        "Pierwsza kolumna wiersza",
+        "Pierwszy niebiały znak wiersza",
+        "Ostatni znak wiersza",
+        "Pierwszy wiersz pliku",
+        "Ostatni wiersz pliku",
+        "Wiersz 5"
+      ]
+    },
+    "editing-characters": {
+      "source": "bf6b6fa4",
+      "section": "Pierwsze minuty",
+      "title": "Edycja pojedynczych znaków",
+      "summary": "Zamieniaj, usuwaj i zmieniaj wielkość pojedynczej litery, zmieniaj liczbę.",
+      "body": [
+        "Wiele poprawek dotyczy jednego znaku, a Vim ma na każdą z nich polecenie, po którym zostajesz w trybie normalnym.",
+        "`r` i po nim znak zastępuje znak pod kursorem: `ra` wstawia tam `a`. `x` usuwa znak pod kursorem, a `X` znak przed nim.",
+        "`~` zmienia wielkość litery pod kursorem i przesuwa dalej, więc `~~~` zmienia trzy.",
+        "`<C-a>` dodaje jeden do liczby pod kursorem lub za nim, a `<C-x>` odejmuje jeden. Z liczbą przed poleceniem zmiana jest większa: `5<C-a>` dodaje pięć."
+      ],
+      "does": [
+        "Zastąp znak pod kursorem literą a",
+        "Usuń znak pod kursorem",
+        "Usuń znak przed kursorem",
+        "Zmień wielkość litery i przejdź dalej",
+        "Dodaj jeden do liczby",
+        "Odejmij jeden od liczby"
+      ]
+    },
+    "words": {
+      "source": "3414064a",
+      "section": "Poruszanie się",
+      "title": "Słowa",
+      "summary": "Przesuwaj się o słowa: na początek następnego, na koniec słowa i z powrotem.",
+      "body": [
+        "Przesuwanie się po jednym znaku jest wolne. Ruchy o słowa przeskakują całe słowa.",
+        "`w` przechodzi na początek następnego słowa, `e` na koniec bieżącego lub następnego, a `b` wstecz, na początek poprzedniego.",
+        "Znaki interpunkcyjne są osobnym słowem: po `end` w `end.` ruch `w` zatrzymuje się na `.`. `W`, `E` i `B` traktują wszystko między spacjami jako jedno słowo.",
+        "Liczby też tu działają: `2w` przeskakuje dwa słowa. Litery ze znakami diakrytycznymi, jak `é` w `café`, należą do słowa."
+      ],
+      "does": [
+        "Początek następnego słowa",
+        "Koniec słowa",
+        "Początek poprzedniego słowa",
+        "To samo, ze słowami rozdzielonymi tylko spacjami",
+        "Dwa słowa do przodu"
+      ]
+    },
+    "lines": {
+      "source": "dc31bf77",
+      "section": "Poruszanie się",
+      "title": "Wiersze",
+      "summary": "Otwieraj, usuwaj, kopiuj i przenoś całe wiersze.",
+      "body": [
+        "Podwojony operator działa na cały wiersz: `dd` usuwa bieżący wiersz, a `yy` go kopiuje (ang. *yank*).",
+        "`p` wkleja to, co usunięto lub skopiowano, za kursorem; całe wiersze trafiają pod bieżący wiersz. `P` wkleja nad nim.",
+        "Dlatego `ddp` zamienia wiersz z następnym, a `yyp` powiela wiersz.",
+        "`o` i `O` otwierają nowy wiersz poniżej lub powyżej, gotowy do pisania."
+      ],
+      "does": [
+        "Usuń wiersz",
+        "Skopiuj wiersz",
+        "Wklej pod wierszem (za kursorem, gdy to znaki)",
+        "Wklej nad wierszem",
+        "Zamień wiersz z następnym",
+        "Powiel wiersz"
+      ]
+    },
+    "search": {
+      "source": "c423333d",
+      "section": "Poruszanie się",
+      "title": "Wyszukiwanie",
+      "summary": "Znajdź znak w wierszu, wyszukaj wzorzec w pliku i przejdź do następnego dopasowania.",
+      "body": [
+        "`f` i po nim znak przesuwa do jego następnego wystąpienia w wierszu: `fx` skacze do następnego `x`. `t` zatrzymuje się tuż przed nim, a `F` i `T` szukają wstecz.",
+        "`;` powtarza ostatnie `f` lub `t`, a `,` powtarza je w przeciwnym kierunku.",
+        "`/` przeszukuje cały plik: wpisz wzorzec i naciśnij `<CR>`. `?` szuka wstecz. `n` przechodzi do następnego dopasowania, a `N` do poprzedniego.",
+        "Wyszukiwanie rozróżnia tu wielkość liter, a wzorce mają składnię Vima: `/\\<cat\\>` znajduje słowo `cat`, ale nie `cats`."
+      ],
+      "does": [
+        "Następne x w wierszu",
+        "Tuż przed następnym x",
+        "To samo, wstecz",
+        "Powtórz ostatnie f lub t",
+        "Powtórz je wstecz",
+        "Szukaj cat do przodu",
+        "Szukaj wstecz",
+        "Następne i poprzednie dopasowanie"
+      ]
+    },
+    "operators-and-counts": {
+      "source": "5a8ab924",
+      "section": "Składanie poleceń",
+      "title": "Operatory i liczby",
+      "summary": "Łącz operator z ruchem i używaj liczb, żeby sięgać dalej.",
+      "body": [
+        "Polecenia takie jak `d` (usuń), `c` (zmień) i `y` (skopiuj) to operatory: czekają na ruch i działają na tekst, przez który ten ruch przechodzi.",
+        "`dw` usuwa do początku następnego słowa, `d$` do końca wiersza, a `dj` usuwa bieżący wiersz i następny.",
+        "`c` działa tak samo, ale zostawia cię w trybie wstawiania, żeby wpisać zamiennik. Niektóre pary mają skrót: `D` to `d$`, a `C` to `c$`.",
+        "Liczba może stać przed operatorem albo przed ruchem: `2dd` i `d2d` usuwają dwa wiersze, a `d3w` usuwa trzy słowa."
+      ],
+      "does": [
+        "Usuń do następnego słowa",
+        "Usuń do końca wiersza",
+        "Zmień do końca wiersza",
+        "Usuń ten wiersz i następny",
+        "Usuń dwa wiersze",
+        "Usuń trzy słowa"
+      ]
+    },
+    "registers": {
+      "source": "428c5a9f",
+      "section": "Składanie poleceń",
+      "title": "Rejestry",
+      "summary": "Kopiuj do nazwanych rejestrów, zachowuj kopię przy usuwaniu i wklejaj całe wiersze.",
+      "body": [
+        "Każde usunięcie i skopiowanie trafia do rejestru. Bez nazwy jest to rejestr nienazwany `\"`, który wkleja `p`.",
+        "Wpisz `\"` i literę przed poleceniem, żeby użyć nazwanego rejestru: `\"ayiw` kopiuje słowo do rejestru `a`, a `\"ap` je wkleja.",
+        "Rejestr pamięta, czy zawiera znaki, czy całe wiersze; wiersze są zawsze wklejane jako osobne wiersze, niezależnie od tego, gdzie w wierszu stoi kursor.",
+        "Usuwanie nadpisuje rejestr nienazwany. Żeby usunąć coś bez utraty tego, co skopiowano, usuń to do czarnej dziury: `\"_dd`."
+      ],
+      "does": [
+        "Skopiuj słowo do rejestru a",
+        "Wklej rejestr a",
+        "Skopiuj dwa wiersze do rejestru b",
+        "Skopiuj wiersz i wklej go pod następnym",
+        "Usuń wiersz bez ruszania żadnego rejestru"
+      ]
+    },
+    "text-objects": {
+      "source": "5804daa4",
+      "section": "Składanie poleceń",
+      "title": "Obiekty tekstowe",
+      "summary": "Działaj na całym słowie albo na wnętrzu cudzysłowów, nawiasów i znaczników, z dowolnego miejsca w nich.",
+      "body": [
+        "Po operatorze `i` oraz `a` wybierają obiekt tekstowy wokół kursora. `iw` to słowo pod kursorem, niezależnie od miejsca w słowie; `aw` bierze też spację za nim.",
+        "`ciw` zmienia całe słowo, więc kursor nie musi stać na jego początku. `diw` je usuwa.",
+        "To samo działa dla par: `i\"` to wnętrze cudzysłowu, `i(` wnętrze nawiasów, a `it` wnętrze znacznika HTML. `a\"`, `a(` i `at` biorą też cudzysłowy, nawiasy albo znaczniki.",
+        "`ci\"cat<Esc>` zastępuje tekst w cudzysłowie i zostawia cudzysłowy. `di(` opróżnia najbliższą parę nawiasów wokół kursora."
+      ],
+      "does": [
+        "Zmień słowo pod kursorem",
+        "Usuń słowo albo słowo ze spacją",
+        "Zmień wnętrze cudzysłowu",
+        "Usuń wnętrze nawiasów",
+        "Zmień wnętrze znacznika HTML",
+        "Usuń cudzysłowy razem z zawartością"
+      ]
+    },
+    "visual-selection": {
+      "source": "ff370142",
+      "section": "Składanie poleceń",
+      "title": "Zaznaczanie wizualne",
+      "summary": "Zaznacz znaki lub wiersze, zobacz obszar i wykonaj na nim operator.",
+      "body": [
+        "`v` zaczyna zaznaczać znaki od kursora, a `V` całe wiersze. Ruchy powiększają potem zaznaczenie, a ono jest podświetlone, więc widzisz dokładnie, czego dotknie operator.",
+        "Oba końce się liczą: `vwe`, zaczęte na `b` w `beta` w tekście `alpha beta gamma`, zaznacza aż do ostatniego `a` w `gamma`.",
+        "Przy zaznaczeniu operator działa od razu: `d` je usuwa, `y` kopiuje, `>` wcina wiersze, a `~` zmienia wielkość liter.",
+        "`o` przeskakuje na drugi koniec zaznaczenia, a `<Esc>` je kończy. Niektóre zadania chcą, żeby zaznaczenie było na końcu nadal aktywne: wtedy naciśnij Sprawdź albo Alt+Enter, póki jest aktywne."
+      ],
+      "does": [
+        "Zaznacz znaki",
+        "Zaznacz wiersze",
+        "Przejdź na drugi koniec zaznaczenia",
+        "Usuń, skopiuj, wetnij, zmień wielkość liter zaznaczenia",
+        "Zakończ zaznaczanie"
+      ]
+    },
+    "undo-and-redo": {
+      "source": "09b08537",
+      "section": "Zmiany w tekście",
+      "title": "Cofanie, ponawianie i powtarzanie",
+      "summary": "Cofnij zmianę, przywróć ją i zrób to samo w innym miejscu przez `.`.",
+      "body": [
+        "`u` cofa ostatnią zmianę, a `<C-r>` ją ponawia. Zmiana to jedno polecenie trybu normalnego razem ze wszystkim, co wpisano w rozpoczętym przez nie trybie wstawiania: `ifoo<Esc>` cofa jedno `u`.",
+        "Cofanie przechodzi wstecz przez twoje zmiany jedna po drugiej, a ponawianie z powrotem do przodu, dopóki nie zrobisz nowej zmiany.",
+        "`:undo` i `:redo` robią to samo z wiersza poleceń.",
+        "`.` powtarza ostatnią zmianę w miejscu kursora: po `ciwblue<Esc>` na jednym słowie `n` przechodzi do następnego dopasowania, a `.` zmienia także je. To najtańszy sposób na tę samą poprawkę w kilku miejscach.",
+        "W tych zadaniach sędzia sprawdza drogę, a nie tylko wynik: ponowne wpisanie usuniętego `!` daje ten sam tekst, ale nie jest cofnięciem."
+      ],
+      "does": [
+        "Cofnij ostatnią zmianę",
+        "Ponów",
+        "Cofnij trzy zmiany",
+        "Cofnij i ponów z wiersza poleceń",
+        "Powtórz ostatnią zmianę"
+      ]
+    },
+    "formatting": {
+      "source": "a6b1aec9",
+      "section": "Zmiany w tekście",
+      "title": "Formatowanie",
+      "summary": "Łącz wiersze, wcinaj je i zmieniaj wielkość liter w słowach i wierszach.",
+      "body": [
+        "`J` dołącza następny wiersz do bieżącego z jedną spacją między nimi; `gJ` łączy bez dodawania spacji. Z liczbą `3J` łączy trzy wiersze.",
+        "`>>` wcina wiersz o jeden poziom, a `<<` cofa wcięcie; tutaj jeden poziom to dwie spacje. Przy zaznaczeniu `>` i `<` wcinają każdy zaznaczony wiersz.",
+        "`gU`, `gu` i `g~` to operatory, które zamieniają tekst na wielkie litery, na małe albo odwracają ich wielkość: `gUiw` zamienia słowo na wielkie litery. Podwojone działają na wiersz: `g~~` odwraca wielkość liter w całym wierszu."
+      ],
+      "does": [
+        "Połącz z następnym wierszem, z jedną spacją",
+        "Połącz bez spacji",
+        "Połącz trzy wiersze bez spacji",
+        "Wetnij wiersz albo cofnij wcięcie",
+        "Słowo wielkimi literami",
+        "Słowo małymi literami",
+        "Odwróć wielkość liter w wierszu"
+      ]
+    },
+    "substitutions": {
+      "source": "7ab5b825",
+      "section": "Polecenia Ex",
+      "title": "Zastępowanie",
+      "summary": "Zastępuj tekst przez `:s`: pierwsze dopasowanie albo wszystkie, całe słowa i części dopasowania wstawione w nowej kolejności.",
+      "body": [
+        "`:s/old/new/` zastępuje pierwsze `old` w bieżącym wierszu. Z `g` na końcu, `:s/old/new/g`, zastępuje każde dopasowanie w wierszu.",
+        "Zakres na początku mówi, w których wierszach: `:%s/old/new/` działa w każdym wierszu, `:2,4s/old/new/` w wierszach od 2 do 4. W każdym wierszu nadal zastępuje tylko pierwsze dopasowanie, chyba że dodasz `g`.",
+        "`\\<` i `\\>` dopasowują początek i koniec słowa, więc `:%s/\\<id\\>/key/g` zmienia `id`, ale nie rusza `id2`.",
+        "`\\(` i `\\)` przechwytują część dopasowania, a `\\1`, `\\2` wstawiają te części w zamienniku: `:s/\\(\\w\\+\\),\\(\\w\\+\\)/\\2 \\1/` zamienia miejscami dwa pola. W zamienniku `&` oznacza całe dopasowanie, a `\\U` … `\\E` zapisuje to, co między nimi, wielkimi literami.",
+        "Zastępowanie, które nic nie znajduje, zgłasza błąd; flaga `e` na końcu go wycisza."
+      ],
+      "does": [
+        "Zastąp pierwsze `a` w wierszu przez `b`",
+        "Zastąp każde `a` w wierszu",
+        "Zastąp każde `a` w każdym wierszu",
+        "Zastąp tylko w wierszach od 2 do 4",
+        "Całe słowo, we wzorcu",
+        "Przechwyć część i wstaw ją z powrotem",
+        "Całe dopasowanie, w zamienniku",
+        "Wielkie litery, w zamienniku"
+      ]
+    },
+    "line-ranges": {
+      "source": "096673b0",
+      "section": "Polecenia Ex",
+      "title": "Zakresy wierszy",
+      "summary": "Pracuj na wielu wierszach naraz: usuwaj, kopiuj, przenoś, sortuj i filtruj je po numerze albo po wzorcu.",
+      "body": [
+        "Polecenia Ex zaczynają się od `:` i przyjmują na początku zakres wierszy: `:2,4d` usuwa wiersze od 2 do 4. W zakresie `.` to bieżący wiersz, `$` ostatni, a `%` oznacza cały plik.",
+        "`:t` kopiuje wiersze, a `:m` je przenosi, w obu przypadkach tuż pod podany wiersz: `:3t0` kopiuje wiersz 3 nad pierwszy wiersz, `:2,3m5` przenosi wiersze 2 i 3 pod wiersz 5.",
+        "Każdy koniec zakresu może być wzorcem: `:/^BEGIN$/,/^END$/` biegnie od następnego wiersza `BEGIN` do `END` za nim, a `+1` lub `-1` przesuwają koniec o jeden wiersz.",
+        "`:sort` sortuje wiersze swojego zakresu. Z `u` usuwa też duplikaty, a z `n` porównuje pierwszą liczbę w każdym wierszu.",
+        "`:g/pattern/` wykonuje polecenie na każdym pasującym wierszu, a `:v/pattern/` na każdym niepasującym: `:g/^DBG /d` usuwa wiersze diagnostyczne, `:v/^OK /d` zostawia tylko wiersze OK."
+      ],
+      "does": [
+        "Usuń wiersze od 2 do 4",
+        "Skopiuj wiersz 3 nad wiersz 1",
+        "Przenieś wiersze 2–3 pod wiersz 5",
+        "Od następnego wiersza z `a` do następnego z `b`",
+        "Posortuj i usuń duplikaty",
+        "Sortuj po pierwszej liczbie",
+        "Usuń pasujące wiersze",
+        "Usuń niepasujące wiersze"
+      ]
+    },
+    "marks-and-jumps": {
+      "source": "4e8f47b7",
+      "section": "Precyzja i automatyzacja",
+      "title": "Znaczniki i skoki",
+      "summary": "Zapamiętaj miejsce i wróć do niego, używaj znaczników jako zakresu i skacz między pasującymi nawiasami.",
+      "body": [
+        "`ma` ustawia znacznik `a` w miejscu kursora. Później klawisz grawis (odwrócony apostrof) i `a` wraca dokładnie do tego znaku, a `'a` na początek jego wiersza.",
+        "Znaczniki wskazują też wiersze w poleceniach Ex: `:'a,'bs/x/y/` zastępuje od wiersza znacznika `a` do wiersza znacznika `b`.",
+        "`%` na nawiasie skacze do pasującego nawiasu, pomijając pary zagnieżdżone w środku."
+      ],
+      "does": [
+        "Ustaw znacznik `a` w miejscu kursora",
+        "Wróć do oznaczonego znaku",
+        "Wróć na początek oznaczonego wiersza",
+        "Wiersze od znacznika `a` do znacznika `b`, w poleceniu Ex",
+        "Do pasującego nawiasu"
+      ]
+    },
+    "columns-and-blocks": {
+      "source": "d613364d",
+      "section": "Precyzja i automatyzacja",
+      "title": "Kolumny i bloki",
+      "summary": "Pracuj na prostokącie tekstu: wstawiaj, usuwaj, zmieniaj i numeruj te same kolumny w wielu wierszach.",
+      "body": [
+        "`<C-v>` zaczyna zaznaczanie blokowe: prostokąt od kursora, powiększany zwykłymi ruchami, na przykład `<C-v>2j` dla kolumny wysokiej na trzy wiersze.",
+        "`I` wstawia wtedy przy lewej krawędzi każdego wiersza bloku; to, co wpiszesz, pojawia się we wszystkich po naciśnięciu `<Esc>`. `x` usuwa blok, a `c` zastępuje go tym, co wpiszesz.",
+        "`g<C-a>` dodaje 1 do pierwszej liczby w pierwszym wierszu bloku, 2 w drugim i tak dalej: szybki sposób na numerowanie wierszy."
+      ],
+      "does": [
+        "Zacznij zaznaczanie blokowe",
+        "Wstaw w każdym wierszu bloku",
+        "Usuń blok",
+        "Zastąp blok w każdym wierszu",
+        "Ponumeruj zaznaczone wiersze 1, 2, 3…"
+      ]
+    },
+    "macros": {
+      "source": "19539fd2",
+      "section": "Precyzja i automatyzacja",
+      "title": "Makra",
+      "summary": "Nagraj ciąg klawiszy raz i odtwórz go na następnym rekordzie.",
+      "body": [
+        "`qa` zaczyna nagrywać klawisze do rejestru `a`, a `q` kończy. `@a` odtwarza je, `2@a` dwa razy, a `@@` powtarza ostatnio odtworzone makro.",
+        "Dobre makro działa na każdym rekordzie. Zacznij je ze znanego miejsca (`0` na początek wiersza), przesuwaj się poleceniami niezależnymi od długości tekstu (`f:` zamiast `5l`) i skończ tam, gdzie powinno zacząć się następne odtworzenie, zwykle przez `j`.",
+        "Polecenia Ex też mogą być częścią makra: `:s` z grupami to często najprostszy sposób, żeby przekształcić jeden rekord."
+      ],
+      "does": [
+        "Nagrywaj do rejestru `a`",
+        "Zakończ nagrywanie",
+        "Odtwórz rejestr `a`",
+        "Odtwórz go dwa razy",
+        "Odtwórz ponownie ostatnie makro"
+      ]
+    },
+    "multi-step-edits": {
+      "source": "82c1e6ee",
+      "section": "Wszystko razem",
+      "title": "Edycje w kilku krokach",
+      "summary": "Zaplanuj edycję, która wymaga kilku poleceń: podziel cel, zawęź zakres i ułóż kroki tak, żeby reszta została nietknięta.",
+      "body": [
+        "Większe edycje łączą to, co już znasz. Najpierw przeczytaj cel i go podziel: co musi się zmienić, co ma zostać i w jakiej kolejności kroki nie będą sobie przeszkadzać.",
+        "Zawęź zakres, zanim go zmienisz: blok między `BEGIN` a `END` albo wiersze, które znajdzie `:g`, żeby tekst poza nim został bez zmian.",
+        "Usuń to, co ma zniknąć, zanim zmienisz to, co zostaje: potem łatwiej policzyć numery wierszy i dopasowania.",
+        "Gdy zadanie wymaga kolejności, na przykład odwiedzenia miejsca przed pierwszą edycją, sędzia śledzi twoje kroki, a nie tylko końcowy tekst."
+      ],
+      "does": [
+        "Do ostatniego znaku dokumentu",
+        "Najpierw usuń wiersze, które mają zniknąć",
+        "Potem zmień całe słowa w tym, co zostało",
+        "Potem usuń jeden poziom wcięcia"
+      ]
+    }
+  }
+}

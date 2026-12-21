@@ -11,6 +11,12 @@
 import type { Expected, StepGoal } from '@vimchallenge/engine';
 import type { BankTask } from './index.ts';
 import type { Lesson } from './lessons.ts';
+import de from '../i18n/de.json' with { type: 'json' };
+import es from '../i18n/es.json' with { type: 'json' };
+import fr from '../i18n/fr.json' with { type: 'json' };
+import it from '../i18n/it.json' with { type: 'json' };
+import pl from '../i18n/pl.json' with { type: 'json' };
+import pt from '../i18n/pt.json' with { type: 'json' };
 
 export interface TaskTranslation {
   source: string;
@@ -117,7 +123,7 @@ export function localizeLesson(lesson: Lesson, tr: LessonTranslation | undefined
  * The translations shipped with the bank, by language. A language joins by a file in `i18n/`
  * imported here.
  */
-export const TRANSLATIONS: Readonly<Record<string, ContentTranslation>> = {};
+export const TRANSLATIONS: Readonly<Record<string, ContentTranslation>> = { pl, de, fr, es, it, pt };
 
 /** Vim notation in backticks, which a translation keeps exactly (sorted, for comparing). */
 const code = (text: string) => [...text.matchAll(/`[^`]*`/g)].map((m) => m[0]).sort();

@@ -8,7 +8,7 @@ import { NonceProvider } from '@/components/Nonce';
 import { SignInLink } from '@/components/SignInLink';
 import { authConfig } from '@/lib/auth/context';
 import { currentUser } from '@/lib/auth/session';
-import { availableLangs, DEFAULT_LANG, isLang, LANG_NAMES, LANGS, localePath, splitLang } from '@/lib/i18n/locales';
+import { availableLangs, BETA_LANGS, DEFAULT_LANG, isLang, LANG_NAMES, LANGS, localePath, splitLang } from '@/lib/i18n/locales';
 import { clientMessages } from '@/lib/i18n/messages';
 import { i18nFor } from '@/lib/i18n/server';
 import '../globals.css';
@@ -149,13 +149,21 @@ function LanguageMenu({ lang, path, label }: { lang: string; path: string; label
         l === lang ? (
           <span key={l} aria-current="true" className="font-semibold text-ink">
             {LANG_NAMES[l]}
+            <Beta lang={l} />
           </span>
         ) : (
           <a key={l} href={`/${l}${path === '/' ? '' : path}`} hrefLang={l} lang={l} className="hover:text-ink hover:underline">
             {LANG_NAMES[l]}
+            <Beta lang={l} />
           </a>
         ),
       )}
     </nav>
   );
+}
+
+/** "beta" after a language whose translation has not been reviewed yet (the same word in every language). */
+function Beta({ lang }: { lang: string }) {
+  if (!BETA_LANGS.has(lang)) return null;
+  return <sup className="ml-0.5 text-[0.65em] font-normal uppercase tracking-wide text-muted">beta</sup>;
 }

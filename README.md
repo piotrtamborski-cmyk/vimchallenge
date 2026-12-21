@@ -230,6 +230,11 @@ what is current, stale or missing; `npm run i18n -- todo <lang>` prints what nee
 the texts and keys the prompts talk about. The tests check that every file lines up with the bank
 and keeps Vim notation in backticks exactly.
 
+The site is in English, German, Spanish, French, Italian, Polish and Brazilian Portuguese. The six
+translations are first drafts, marked "beta" in the language menu until a native speaker who knows
+Vim has reviewed them (`BETA_LANGS` in `locales.ts`); the terms and style they share are in
+`packages/tasks/i18n/GLOSSARY.md`.
+
 ## Content Security Policy
 
 Every page gets a Content Security Policy with a fresh nonce (`apps/web/proxy.ts`, policy in

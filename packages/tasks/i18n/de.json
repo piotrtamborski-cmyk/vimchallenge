@@ -1,0 +1,1583 @@
+{
+  "tasks": {
+    "replace-a-letter": {
+      "source": "f989b4fd",
+      "title": "Einen Buchstaben ersetzen",
+      "prompts": [
+        "Ersetze das `x` unter dem Cursor durch `a`.",
+        "Ersetze das `q` unter dem Cursor durch `o`.",
+        "Ersetze das `i` unter dem Cursor durch `u`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "insert-before": {
+      "source": "39d91f8d",
+      "title": "Vor dem Cursor einfügen",
+      "prompts": [
+        "Füge das fehlende `c` vor dem ersten Buchstaben ein und kehr dann in den Normalmodus zurück.",
+        "Füge das fehlende `b` vor dem ersten Buchstaben ein und kehr dann in den Normalmodus zurück.",
+        "Füge das fehlende `s` vor dem ersten Buchstaben ein und kehr dann in den Normalmodus zurück."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "append-to-a-line": {
+      "source": "f27034ce",
+      "title": "An eine Zeile anhängen",
+      "prompts": [
+        "Beende die Zeile mit einem Ausrufezeichen.",
+        "Beende die Zeile mit einem Fragezeichen.",
+        "Beende die Zeile mit einem Punkt."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-character": {
+      "source": "41e39ea0",
+      "title": "Ein Zeichen löschen",
+      "prompts": [
+        "Lösche das überzählige `s`.",
+        "Lösche das überzählige `l`.",
+        "Lösche das überzählige `e`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "move-with-a-count": {
+      "source": "5b641f2d",
+      "title": "Mit einer Zahl bewegen",
+      "prompts": [
+        "Setz den Cursor auf den Buchstaben `d`.",
+        "Setz den Cursor auf die Ziffer `5`.",
+        "Setz den Cursor auf den Buchstaben `k`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "one-line-down": {
+      "source": "622714bc",
+      "title": "Eine Zeile nach unten",
+      "prompts": [
+        "Geh eine Zeile nach unten und bleib in derselben Spalte.",
+        "Geh eine Zeile nach unten und bleib in derselben Spalte.",
+        "Geh eine Zeile nach unten und bleib in derselben Spalte."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "end-of-line": {
+      "source": "d74e8c27",
+      "title": "Ende der Zeile",
+      "prompts": [
+        "Geh zum letzten Zeichen der Zeile.",
+        "Geh zum letzten Zeichen der Zeile.",
+        "Geh zum letzten Zeichen der Zeile."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "first-non-blank": {
+      "source": "8a1eabe3",
+      "title": "Erstes Nicht-Leerzeichen",
+      "prompts": [
+        "Geh zum ersten Buchstaben nach der Einrückung.",
+        "Geh zum ersten Buchstaben nach der Einrückung.",
+        "Geh zum ersten Zeichen nach der Einrückung."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "next-word": {
+      "source": "3841985b",
+      "title": "Nächstes Wort",
+      "prompts": [
+        "Geh zum Anfang des Worts `is`.",
+        "Geh zum Anfang des Worts `rouge`.",
+        "Geh zum Anfang des Worts `is`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "end-of-a-word": {
+      "source": "bf78b001",
+      "title": "Ende eines Worts",
+      "prompts": [
+        "Halte auf dem letzten Buchstaben des Worts `naïve` an.",
+        "Halte auf dem letzten Buchstaben des Worts `über` an.",
+        "Halte auf dem letzten Buchstaben des Worts `quick` an."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "open-a-line-below": {
+      "source": "50eae83c",
+      "title": "Eine Zeile darunter öffnen",
+      "prompts": [
+        "Füge zwischen Titel und Fußzeile die Zeile `notes` ein.",
+        "Füge zwischen `start` und `end` die Zeile `middle` ein.",
+        "Füge unter `one` die Zeile `two` ein."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-line": {
+      "source": "d593492b",
+      "title": "Eine Zeile löschen",
+      "prompts": [
+        "Lösche die mittlere Zeile samt ihrem Zeilenumbruch.",
+        "Lösche die Zeile `oops` samt ihrem Zeilenumbruch.",
+        "Lösche die erste Zeile samt ihrem Zeilenumbruch."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "duplicate-a-line": {
+      "source": "e14e9efe",
+      "title": "Eine Zeile verdoppeln",
+      "prompts": [
+        "Verdopple die Zeile `one` direkt darunter.",
+        "Verdopple die Zeile `row` direkt darunter.",
+        "Verdopple die Zeile `- [ ] todo` direkt darunter."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "capitalize": {
+      "source": "81687998",
+      "title": "Großschreiben",
+      "prompts": [
+        "Lass den Namen mit einem Großbuchstaben beginnen.",
+        "Lass den Namen mit einem Großbuchstaben beginnen.",
+        "Lass den Satz mit einem Großbuchstaben beginnen."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "find-a-character": {
+      "source": "e804d503",
+      "title": "Ein Zeichen finden",
+      "prompts": [
+        "Spring zum Doppelpunkt in dieser Zeile.",
+        "Spring zum Gleichheitszeichen in dieser Zeile.",
+        "Spring zum Komma in dieser Zeile."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "back-to-the-top": {
+      "source": "274bcc8f",
+      "title": "Zurück nach oben",
+      "prompts": [
+        "Geh vom Ende des Dokuments zurück zum ersten Zeichen der ersten Zeile.",
+        "Geh von der letzten Zeile zurück zum ersten Zeichen der ersten Zeile.",
+        "Geh zurück zum ersten Zeichen der ersten Zeile."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "change-a-word": {
+      "source": "afc66ff2",
+      "title": "Ein Wort ändern",
+      "prompts": [
+        "Ändere das ganze Wort unter dem Cursor in `fast`.",
+        "Ändere das ganze Wort unter dem Cursor in `warm`.",
+        "Ändere das ganze Wort unter dem Cursor in `left`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-word": {
+      "source": "5a4ddb22",
+      "title": "Ein Wort löschen",
+      "prompts": [
+        "Lösche das erste Wort samt dem Leerzeichen danach.",
+        "Lösche das erste Wort samt dem Leerzeichen danach.",
+        "Lösche das Wort `really` samt dem Leerzeichen danach."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-to-end-of-line": {
+      "source": "2d672a23",
+      "title": "Bis zum Zeilenende löschen",
+      "prompts": [
+        "Lösche alles vom `#` bis zum Zeilenende.",
+        "Lösche alles vom `;` bis zum Zeilenende.",
+        "Lösche alles von der `(` bis zum Zeilenende."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-two-lines": {
+      "source": "e8d2a97e",
+      "title": "Zwei Zeilen löschen",
+      "prompts": [
+        "Lösche die beiden mittleren Zeilen.",
+        "Lösche die beiden mittleren Zeilen.",
+        "Lösche die ersten beiden Zeilen."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "jump-two-words": {
+      "source": "b42097a0",
+      "title": "Wörter mit einer Zahl überspringen",
+      "prompts": [
+        "Spring vom ersten Wort zum Anfang des dritten.",
+        "Spring vom ersten Wort zum Anfang des dritten.",
+        "Spring vom ersten Wort zum Anfang des vierten."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "join-lines": {
+      "source": "bba50659",
+      "title": "Zwei Zeilen verbinden",
+      "prompts": [
+        "Verbinde die beiden Zeilen zu einer, mit genau einem Leerzeichen zwischen den Wörtern.",
+        "Verbinde die beiden Zeilen zu einer, mit genau einem Leerzeichen zwischen den Wörtern.",
+        "Verbinde die beiden Zeilen zu einer, mit genau einem Leerzeichen dazwischen."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "search": {
+      "source": "a7600531",
+      "title": "Suchen",
+      "prompts": [
+        "Finde `port` und halte auf seinem ersten Buchstaben an.",
+        "Finde `user` und halte auf seinem ersten Buchstaben an.",
+        "Finde `mode` und halte auf seinem ersten Buchstaben an."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "next-match": {
+      "source": "66b26919",
+      "title": "Nächster Treffer",
+      "prompts": [
+        "Geh zum Anfang des zweiten `cat`.",
+        "Geh zum Anfang des zweiten `ab`.",
+        "Geh zum Anfang des zweiten `log`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "yank-into-a-register": {
+      "source": "4745f796",
+      "title": "In ein Register kopieren",
+      "prompts": [
+        "Kopiere nur das Wort `color` in Register `a`.",
+        "Kopiere nur das Wort `token` in Register `a`.",
+        "Kopiere nur das Wort `blue` in Register `c`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "copy-a-line": {
+      "source": "12321fec",
+      "title": "Eine Zeile kopieren",
+      "prompts": [
+        "Kopiere die erste Zeile ans Ende. Behalte das Original.",
+        "Kopiere die erste Zeile ans Ende. Behalte das Original.",
+        "Kopiere die erste Zeile unter die letzte. Behalte das Original."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "select-characters": {
+      "source": "91e74e89",
+      "title": "Zeichen auswählen",
+      "prompts": [
+        "Wähle die Zeichen `key` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
+        "Wähle die Zeichen `name` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
+        "Wähle die Zeichen `42` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen)."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "indent-lines": {
+      "source": "634455ab",
+      "title": "Eine Auswahl einrücken",
+      "prompts": [
+        "Rücke die ersten beiden Zeilen um eine Stufe ein.",
+        "Rücke die letzten beiden Zeilen um eine Stufe ein.",
+        "Rücke alle drei Zeilen um eine Stufe ein."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "undo-a-change": {
+      "source": "63dd5027",
+      "title": "Eine Änderung rückgängig machen",
+      "prompts": [
+        "Lösche das `!` und hol es dann zurück, indem du diese Änderung rückgängig machst.",
+        "Lösche das `?` und hol es dann zurück, indem du diese Änderung rückgängig machst.",
+        "Lösche das Wort `not` und hol es dann zurück, indem du diese Änderung rückgängig machst."
+      ],
+      "steps": [
+        [
+          "Lösche das `!`.",
+          "Mach das Löschen rückgängig, um das `!` zurückzubekommen."
+        ],
+        [
+          "Lösche das `?`.",
+          "Mach das Löschen rückgängig, um das `?` zurückzubekommen."
+        ],
+        [
+          "Lösche das Wort `not`.",
+          "Mach das Löschen rückgängig, um `not` zurückzubekommen."
+        ]
+      ]
+    },
+    "increment-a-number": {
+      "source": "a37e2a29",
+      "title": "Eins zu einer Zahl addieren",
+      "prompts": [
+        "Erhöhe die Anzahl der Dateien um eins.",
+        "Erhöhe die Versionsnummer um eins.",
+        "Erhöhe den Zähler auf 10."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "insert-at-the-indent": {
+      "source": "67aadb5e",
+      "title": "An der Einrückung einfügen",
+      "prompts": [
+        "Füge `# ` direkt vor `host` ein und behalte die Einrückung.",
+        "Füge `# ` direkt vor `port` ein und behalte die Einrückung.",
+        "Füge `# ` direkt vor `mode` ein und behalte die Einrückung."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "uppercase-a-word": {
+      "source": "723f346c",
+      "title": "Ein Wort großschreiben",
+      "prompts": [
+        "Schreib das zweite Wort in Großbuchstaben.",
+        "Schreib das erste Wort in Großbuchstaben.",
+        "Schreib das Wort unter dem Cursor in Großbuchstaben."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "visit-the-end-first": {
+      "source": "86cdfe50",
+      "title": "Zuerst ans Ende",
+      "prompts": [
+        "Geh zuerst zum letzten Zeichen des Dokuments. Ändere dann das vorletzte Wort des letzten Satzes von `old` in `new`.",
+        "Geh zuerst zum letzten Zeichen des Dokuments. Ändere dann das vorletzte Wort des letzten Satzes von `red` in `green`.",
+        "Geh zuerst zum letzten Zeichen des Dokuments. Ändere dann das vorletzte Wort des letzten Satzes von `five` in `six`."
+      ],
+      "steps": [
+        [
+          "Geh vor deiner ersten Änderung zum letzten Zeichen des Dokuments."
+        ],
+        [
+          "Geh vor deiner ersten Änderung zum letzten Zeichen des Dokuments."
+        ],
+        [
+          "Geh vor deiner ersten Änderung zum letzten Zeichen des Dokuments."
+        ]
+      ]
+    },
+    "change-inside-quotes": {
+      "source": "eefcb2be",
+      "title": "In Anführungszeichen",
+      "prompts": [
+        "Ersetze den Text in den Anführungszeichen durch `cat`. Behalte beide Anführungszeichen.",
+        "Ersetze den Text in den Anführungszeichen durch `en`. Behalte beide Anführungszeichen.",
+        "Ersetze den Text in den Anführungszeichen durch `ok`. Behalte beide Anführungszeichen."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "empty-inner-parentheses": {
+      "source": "c1379843",
+      "title": "In Klammern",
+      "prompts": [
+        "Leere nur das innere Klammerpaar.",
+        "Leere nur das innere Klammerpaar.",
+        "Leere die Klammern."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "change-tag-content": {
+      "source": "64127f62",
+      "title": "In einem Tag",
+      "prompts": [
+        "Ersetze den Inhalt des HTML-Elements durch `fox`. Behalte beide Tags.",
+        "Ersetze den Inhalt des HTML-Elements durch `Hi`. Behalte beide Tags.",
+        "Ersetze den Text des Links durch `docs`. Behalte beide Tags."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "select-words": {
+      "source": "63c09ce1",
+      "title": "Bis zum Wortende auswählen",
+      "prompts": [
+        "Wähle die Zeichen vom `b` in `beta` bis einschließlich zum letzten `a` in `gamma` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
+        "Wähle die Zeichen vom `q` in `quick` bis einschließlich zum letzten Buchstaben von `brown` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen).",
+        "Wähle die Zeichen vom `o` in `one` bis einschließlich zum letzten Buchstaben von `two` aus und schick ab, solange die Auswahl noch aktiv ist (Alt+Enter oder Prüfen)."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "find-and-delete-a-line": {
+      "source": "15ef5386",
+      "title": "Eine Zeile finden und löschen",
+      "prompts": [
+        "Finde die Zeile `DROP` und lösche die ganze Zeile.",
+        "Finde die Zeile, die genau `DROP` lautet, und lösche sie.",
+        "Finde die Zeile `DROP` und lösche die ganze Zeile."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "return-to-a-mark": {
+      "source": "8a14d7de",
+      "title": "Zu einer Marke zurückkehren",
+      "prompts": [
+        "Merk dir die Position des `e` mit Marke `a`, besuche die letzte Zeile und spring dann genau zu diesem Buchstaben zurück.",
+        "Merk dir die Position des `e` in `red` mit Marke `a`, besuche die letzte Zeile und spring dann genau zu diesem Buchstaben zurück.",
+        "Merk dir die Position des `s` in `first` mit Marke `a`, besuche die letzte Zeile und spring dann genau zu diesem Buchstaben zurück."
+      ],
+      "steps": [
+        [
+          "Setz Marke `a` auf das `e`.",
+          "Besuche dann die letzte Zeile.",
+          "Spring dann mit der Marke genau zu diesem Buchstaben zurück: ein Backtick, dann `a`."
+        ],
+        [
+          "Setz Marke `a` auf das `e`.",
+          "Besuche dann die letzte Zeile.",
+          "Spring dann mit der Marke genau zu diesem Buchstaben zurück: ein Backtick, dann `a`."
+        ],
+        [
+          "Setz Marke `a` auf das `s`.",
+          "Besuche dann die letzte Zeile.",
+          "Spring dann mit der Marke genau zu diesem Buchstaben zurück: ein Backtick, dann `a`."
+        ]
+      ]
+    },
+    "move-a-line": {
+      "source": "9818fbe4",
+      "title": "Eine Zeile verschieben",
+      "prompts": [
+        "Verschiebe die Zeile `B` unter `C`.",
+        "Verschiebe die Zeile `2` unter `3`.",
+        "Verschiebe die Zeile `beta` unter `alpha`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "repeat-a-change": {
+      "source": "4d834ca2",
+      "title": "Eine Änderung wiederholen",
+      "prompts": [
+        "Ändere `red` in beiden Zeilen in `blue`. Wiederhole für die zweite die erste Änderung mit `.`.",
+        "Ändere `cat` in allen drei Zeilen in `dog`. Wiederhole die Änderung nach der ersten mit `.`.",
+        "Ändere beide Vorkommen von `small` in `large`. Wiederhole für das zweite die erste Änderung mit `.`."
+      ],
+      "steps": [
+        [
+          "Mach die letzte Änderung, indem du die erste mit `.` wiederholst."
+        ],
+        [
+          "Mach die letzte Änderung, indem du die erste mit `.` wiederholst."
+        ],
+        [
+          "Mach die letzte Änderung, indem du die erste mit `.` wiederholst."
+        ]
+      ]
+    },
+    "substitute-the-first-match": {
+      "source": "974cfe7e",
+      "title": "Den ersten Treffer ersetzen",
+      "prompts": [
+        "Ersetze in jeder Zeile nur das erste `old` durch `new`.",
+        "Ersetze in jeder Zeile nur das erste `-` durch `+`.",
+        "Ersetze in jeder Zeile nur das erste `cat` durch `cow`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-a-range-of-lines": {
+      "source": "6eb4007b",
+      "title": "Einen Zeilenbereich löschen",
+      "prompts": [
+        "Lösche die Zeilen 2 bis 4.",
+        "Lösche die Zeilen 2 bis 5.",
+        "Lösche die Zeilen 3 bis 4."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-around-brackets": {
+      "source": "52fe2d76",
+      "title": "Samt Klammern löschen",
+      "prompts": [
+        "Lösche die eckigen Klammern mit allem, was darin steht, sodass die Buchstaben auf beiden Seiten zusammenstoßen.",
+        "Lösche das erste Paar eckiger Klammern samt Inhalt.",
+        "Lösche die eckigen Klammern mit allem, was darin steht."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "yank-lines-into-a-register": {
+      "source": "62019526",
+      "title": "Zeilen in einem Register",
+      "prompts": [
+        "Leg die ersten beiden ganzen Zeilen in Register `b`, bereit zum Einfügen als Zeilen.",
+        "Leg die letzten beiden ganzen Zeilen in Register `b`, bereit zum Einfügen als Zeilen.",
+        "Leg die ersten drei ganzen Zeilen in Register `x`, bereit zum Einfügen als Zeilen."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "toggle-case-of-a-line": {
+      "source": "51d0730a",
+      "title": "Schreibung in einer Zeile wechseln",
+      "prompts": [
+        "Wechsle die Groß- und Kleinschreibung jedes Buchstabens nur in der ersten Zeile.",
+        "Wechsle die Groß- und Kleinschreibung jedes Buchstabens nur in der zweiten Zeile.",
+        "Wechsle die Groß- und Kleinschreibung jedes Buchstabens in der Zeile."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "jump-to-the-matching-bracket": {
+      "source": "af5c27d4",
+      "title": "Zur passenden Klammer springen",
+      "prompts": [
+        "Spring von der öffnenden Klammer von `call` zu der Klammer, die sie schließt.",
+        "Spring vom ersten `(` zu der Klammer, die es schließt.",
+        "Spring vom ersten `[` zu der Klammer, die es schließt."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "copy-a-line-to-a-place": {
+      "source": "20e3d37f",
+      "title": "Eine Zeile an eine Stelle kopieren",
+      "prompts": [
+        "Kopiere Zeile 3 über die erste Zeile. Behalte das Original.",
+        "Kopiere Zeile 1 unter die letzte Zeile. Behalte das Original.",
+        "Kopiere Zeile 2 unter Zeile 4. Behalte das Original."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "substitute-whole-words": {
+      "source": "b4a0ae48",
+      "title": "Ganze Wörter ersetzen",
+      "prompts": [
+        "Ersetze jedes ganze Wort `id` durch `key`; lass `id2` in Ruhe.",
+        "Ersetze jedes ganze Wort `cat` durch `dog`; lass `catalog` in Ruhe.",
+        "Ersetze jedes ganze Wort `x` durch `y`; lass `x1` in Ruhe."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "substitute-in-a-range": {
+      "source": "ab81a3af",
+      "title": "In einem Bereich ersetzen",
+      "prompts": [
+        "Ändere nur in den Zeilen 2–3 jedes `a` in `x`.",
+        "Ändere nur in den Zeilen 3–4 das `-` in `*`.",
+        "Ändere nur in den Zeilen 1–2 jeden `.` in `-`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "swap-two-fields": {
+      "source": "a77ce404",
+      "title": "Zwei Felder tauschen",
+      "prompts": [
+        "Mach aus jedem Datensatz `surname,name` ein `name surname`.",
+        "Mach aus jedem Datensatz `colour,fruit` ein `fruit colour`.",
+        "Mach aus jedem Datensatz `letter,digit` ein `digit letter`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-matching-lines": {
+      "source": "d6f44bcd",
+      "title": "Passende Zeilen löschen",
+      "prompts": [
+        "Lösche jeden Eintrag, der mit `DBG ` beginnt.",
+        "Lösche jede Zeile, die mit `#` beginnt.",
+        "Lösche jede Zeile, die mit `tmp` beginnt."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "keep-only-matching-lines": {
+      "source": "578e6d1a",
+      "title": "Nur passende Zeilen behalten",
+      "prompts": [
+        "Behalte nur die Zeilen, die mit `OK ` beginnen, in ihrer Reihenfolge.",
+        "Behalte nur die Zeilen, die mit `want` beginnen.",
+        "Behalte nur die Zeilen, die auf `log` enden."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "insert-in-a-column": {
+      "source": "aa8c13ff",
+      "title": "In einer Spalte einfügen",
+      "prompts": [
+        "Füge mit einem einzigen Block-Einfügen `# ` vor allen drei Zeilen ein.",
+        "Füge mit einem einzigen Block-Einfügen `- ` vor allen vier Zeilen ein.",
+        "Füge mit einem einzigen Block-Einfügen `* ` vor allen drei Zeilen ein."
+      ],
+      "steps": [
+        [
+          "Füge in alle Zeilen auf einmal ein: Wähle die Spalte mit `<C-v>` aus, dann `I`."
+        ],
+        [
+          "Füge in alle Zeilen auf einmal ein: Wähle die Spalte mit `<C-v>` aus, dann `I`."
+        ],
+        [
+          "Füge in alle Zeilen auf einmal ein: Wähle die Spalte mit `<C-v>` aus, dann `I`."
+        ]
+      ]
+    },
+    "delete-a-column": {
+      "source": "27fc85cc",
+      "title": "Eine Spalte löschen",
+      "prompts": [
+        "Lösche die mittlere Spalte der drei Zeilen als einen Block.",
+        "Lösche die Spalte aus `|` als einen Block.",
+        "Lösche die Spalte aus Bindestrichen als einen Block."
+      ],
+      "steps": [
+        [
+          "Lösche die ganze Spalte mit einer Taste auf einer Blockauswahl (`<C-v>`)."
+        ],
+        [
+          "Lösche die ganze Spalte mit einer Taste auf einer Blockauswahl (`<C-v>`)."
+        ],
+        [
+          "Lösche die ganze Spalte mit einer Taste auf einer Blockauswahl (`<C-v>`)."
+        ]
+      ]
+    },
+    "sort-and-dedupe-a-range": {
+      "source": "8c14d085",
+      "title": "Einen Bereich ohne Duplikate sortieren",
+      "prompts": [
+        "Sortiere die vier Datenzeilen und entferne Duplikate. Kopf- und Fußzeile bleiben, wo sie sind.",
+        "Sortiere die vier Obstzeilen und entferne Duplikate. Kopf- und Fußzeile bleiben, wo sie sind.",
+        "Sortiere die vier Wörter zwischen den Kommentaren und entferne Duplikate."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "move-lines-to-a-place": {
+      "source": "bbc2bf32",
+      "title": "Zeilen an eine Stelle verschieben",
+      "prompts": [
+        "Verschiebe die Zeilen `b` und `c` unter `e` und behalte ihre Reihenfolge.",
+        "Verschiebe die Zeilen 1 und 2 unter die letzte Zeile und behalte ihre Reihenfolge.",
+        "Verschiebe die Zeile `z` über `x`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "append-to-a-register": {
+      "source": "1612467a",
+      "title": "An ein Register anhängen",
+      "prompts": [
+        "Sammle die Wörter beider Zeilen in Register `a`, in Lesereihenfolge, ohne etwas dazwischen.",
+        "Sammle die Wörter beider Zeilen in Register `a`, in Lesereihenfolge, ohne etwas dazwischen.",
+        "Sammle die Wörter beider Zeilen in Register `a`, in Lesereihenfolge, ohne etwas dazwischen."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "delete-without-losing-a-yank": {
+      "source": "a59dc70e",
+      "title": "Ins Schwarze Loch löschen",
+      "prompts": [
+        "Kopiere `keep` ins unbenannte Register. Lösche dann die Zeile `trash` so, dass `keep` weiterhin in diesem Register steht.",
+        "Kopiere `save` ins unbenannte Register. Lösche dann die Zeile `junk` so, dass `save` weiterhin in diesem Register steht.",
+        "Kopiere `id` ins unbenannte Register. Lösche dann die Zeile `temp` so, dass `id` weiterhin in diesem Register steht."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "record-a-macro": {
+      "source": "cbc755fb",
+      "title": "Ein Makro aufnehmen",
+      "prompts": [
+        "Nimm in Register `q` ein Makro auf, das `- ` an den Zeilenanfang setzt und eine Zeile nach unten geht, und spiel es dann auf den anderen Zeilen ab.",
+        "Nimm in Register `q` ein Makro auf, das `- ` an den Zeilenanfang setzt und eine Zeile nach unten geht, und spiel es dann auf den anderen Zeilen ab.",
+        "Nimm in Register `q` ein Makro auf, das `* ` an den Zeilenanfang setzt und eine Zeile nach unten geht, und spiel es dann auf den anderen Zeilen ab."
+      ],
+      "steps": [
+        [
+          "Mach die letzte Änderung, indem du das Makro mit `@q` abspielst."
+        ],
+        [
+          "Mach die letzte Änderung, indem du das Makro mit `@q` abspielst."
+        ],
+        [
+          "Mach die letzte Änderung, indem du das Makro mit `@q` abspielst."
+        ]
+      ]
+    },
+    "undo-and-redo": {
+      "source": "0261e57b",
+      "title": "Rückgängig und wiederherstellen",
+      "prompts": [
+        "Füge die Zeile `B` hinzu, mach das rückgängig und hol sie dann mit Wiederherstellen zurück.",
+        "Füge die Zeile `end` hinzu, mach das rückgängig und hol sie dann mit Wiederherstellen zurück.",
+        "Lösche die Zeile `x`, mach das rückgängig und lösche sie dann mit Wiederherstellen erneut."
+      ],
+      "steps": [
+        [
+          "Füge die Zeile `B` hinzu.",
+          "Mach das Hinzufügen rückgängig.",
+          "Hol sie mit Wiederherstellen zurück."
+        ],
+        [
+          "Füge die Zeile `end` hinzu.",
+          "Mach das Hinzufügen rückgängig.",
+          "Hol sie mit Wiederherstellen zurück."
+        ],
+        [
+          "Lösche die Zeile `x`.",
+          "Mach das Löschen rückgängig.",
+          "Lösche sie mit Wiederherstellen erneut."
+        ]
+      ]
+    },
+    "substitute-between-marks": {
+      "source": "0fca4701",
+      "title": "Zwischen Marken ersetzen",
+      "prompts": [
+        "Setz die Marken `a` und `b` an den Anfang der Zeilen 1 und 3. Ändere dann `x` in `y` in den Zeilen von `a` bis `b`.",
+        "Setz die Marken `a` und `b` an den Anfang der Zeilen 2 und 4. Ändere dann `x` in `y` in den Zeilen von `a` bis `b`.",
+        "Setz die Marken `a` und `b` an den Anfang der Zeilen 1 und 2. Ändere dann jedes `x` in `y` in den Zeilen von `a` bis `b`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "search-backwards": {
+      "source": "06a2e88a",
+      "title": "Rückwärts suchen",
+      "prompts": [
+        "Suche vom Ende des Dokuments rückwärts nacheinander beide Überschriften `ERR` und hör bei der ersten auf.",
+        "Suche vom Ende des Dokuments rückwärts nacheinander jedes `WARN` und hör beim ersten auf.",
+        "Suche vom Ende des Dokuments rückwärts nacheinander beide `TODO`-Zeilen und hör bei der ersten auf."
+      ],
+      "steps": [
+        [
+          "Suche mit `?` vom Ende rückwärts: Der erste Treffer ist das `ERR` in Zeile 3.",
+          "Wiederhole dann die Suche mit `n` bis zum `ERR` in Zeile 1."
+        ],
+        [
+          "Suche mit `?` vom Ende rückwärts: Der erste Treffer ist das `WARN` in Zeile 5.",
+          "Wiederhole dann die Suche mit `n` bis zum `WARN` in Zeile 3.",
+          "Wiederhole dann die Suche mit `n` bis zum `WARN` in Zeile 1."
+        ],
+        [
+          "Suche mit `?` vom Ende rückwärts: Der erste Treffer ist das `TODO` in Zeile 3.",
+          "Wiederhole dann die Suche mit `n` bis zum `TODO` in Zeile 1."
+        ]
+      ]
+    },
+    "join-without-spaces": {
+      "source": "ee9a5117",
+      "title": "Ohne Leerzeichen verbinden",
+      "prompts": [
+        "Verbinde die drei Zeilen des Paketnamens ganz ohne Leerzeichen. Die Zeile `x` bleibt für sich.",
+        "Verbinde die zwei Zeilen der Zahl ganz ohne Leerzeichen.",
+        "Verbinde die drei Teile der Adresse ganz ohne Leerzeichen. Die Zeile `end` bleibt für sich."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "rename-a-key": {
+      "source": "b3c291f9",
+      "title": "Einen Schlüssel umbenennen",
+      "prompts": [
+        "Benenne in den Zeilen 2–4 den Schlüssel `old` in `new` um. Behalte die Einrückung und lass den Wert von `note` in Ruhe.",
+        "Benenne in den Zeilen 2–3 den Schlüssel `port` in `listen` um. Behalte die Einrückung.",
+        "Benenne in den Zeilen 2–4 den Schlüssel `name` in `title` um. Behalte die Einrückung und lass den Wert von `label` in Ruhe."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "macro-on-records": {
+      "source": "812f86bf",
+      "title": "Ein Makro für Datensätze",
+      "prompts": [
+        "Nimm in `a` ein Makro auf, das einen Datensatz `name:role` in `role (name)` umwandelt und zur nächsten Zeile geht. Spiel es auf den nächsten zwei Datensätzen ab.",
+        "Nimm in `a` ein Makro auf, das einen Datensatz `key:value` in `value (key)` umwandelt und zur nächsten Zeile geht. Spiel es auf den nächsten zwei Datensätzen ab.",
+        "Nimm in `a` ein Makro auf, das einen Datensatz `letter:digit` in `digit (letter)` umwandelt und zur nächsten Zeile geht. Spiel es auf den nächsten drei Datensätzen ab."
+      ],
+      "steps": [
+        [
+          "Mach die letzte Änderung, indem du das Makro mit `@a` abspielst."
+        ],
+        [
+          "Mach die letzte Änderung, indem du das Makro mit `@a` abspielst."
+        ],
+        [
+          "Mach die letzte Änderung, indem du das Makro mit `@a` abspielst."
+        ]
+      ]
+    },
+    "substitute-on-matching-lines": {
+      "source": "3739e1a6",
+      "title": "In passenden Zeilen ersetzen",
+      "prompts": [
+        "Setz das letzte Wort jeder Zeile, die mit `X` beginnt, in eckige Klammern.",
+        "Setz das letzte Wort jeder Zeile, die mit `A` beginnt, in eckige Klammern.",
+        "Setz das letzte Wort jeder Zeile, die mit `T:` beginnt, in eckige Klammern."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "trim-a-block": {
+      "source": "489137e1",
+      "title": "Einen Block säubern",
+      "prompts": [
+        "Entferne Leerzeichen am Zeilenende nur zwischen `BEGIN` und `END`. Behalte leere Zeilen und Einrückung.",
+        "Entferne Leerzeichen am Zeilenende nur zwischen `BEGIN` und `END`.",
+        "Entferne Leerzeichen am Zeilenende nur zwischen `BEGIN` und `END`. Behalte die Einrückung."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "swap-two-values": {
+      "source": "01aa9729",
+      "title": "Zwei Werte tauschen",
+      "prompts": [
+        "Tausche die Werte von `staging` und `prod`. Behalte ihre ursprünglichen Werte in den Registern `a` und `b`.",
+        "Tausche die Werte von `left` und `right`. Behalte ihre ursprünglichen Werte in den Registern `a` und `b`.",
+        "Tausche die Werte von `from` und `to`. Behalte ihre ursprünglichen Werte in den Registern `a` und `b`."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "clean-a-block": {
+      "source": "8631b4a4",
+      "title": "Einen Block aufräumen",
+      "prompts": [
+        "Lösche zwischen den Überschriften die Kommentare, die mit `#` beginnen, entferne Duplikate und sortiere die übrigen Zeilen.",
+        "Lösche zwischen den Überschriften die Kommentare, die mit `#` beginnen, entferne Duplikate und sortiere die übrigen Zeilen.",
+        "Lösche zwischen den Überschriften die Kommentare, die mit `#` beginnen, entferne Duplikate und sortiere die übrigen Zeilen."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "number-a-column": {
+      "source": "9d402474",
+      "title": "Eine Spalte nummerieren",
+      "prompts": [
+        "Wähle die Spalte aus Nullen aus und nummeriere die Zeilen ab 1.",
+        "Wähle die Spalte aus Nullen aus und nummeriere die Zeilen ab 1.",
+        "Wähle die Spalte aus Nullen aus und nummeriere die Zeilen ab 1."
+      ],
+      "steps": [
+        [
+          "Nummeriere alle Zeilen auf einmal mit `g<C-a>` auf einer Blockauswahl (`<C-v>`) der Nullen."
+        ],
+        [
+          "Nummeriere alle Zeilen auf einmal mit `g<C-a>` auf einer Blockauswahl (`<C-v>`) der Nullen."
+        ],
+        [
+          "Nummeriere alle Zeilen auf einmal mit `g<C-a>` auf einer Blockauswahl (`<C-v>`) der Nullen."
+        ]
+      ]
+    },
+    "collapse-doubled-words": {
+      "source": "a57a1d40",
+      "title": "Doppelte Wörter zusammenfassen",
+      "prompts": [
+        "Mach aus jedem Paar gleicher benachbarter Wörter eines.",
+        "Mach aus jedem Paar gleicher benachbarter Wörter eines.",
+        "Mach aus jedem Paar gleicher benachbarter Wörter eines."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "strip-comments-and-sort": {
+      "source": "c7677851",
+      "title": "Kommentare entfernen und sortieren",
+      "prompts": [
+        "Lösche die Kommentare, die mit zwei Leerzeichen und `#` beginnen, behalte das `#` innerhalb von Werten und sortiere die Einträge.",
+        "Lösche die Kommentare, die mit zwei Leerzeichen und `#` beginnen, behalte das `#` innerhalb von Werten und sortiere die Einträge.",
+        "Lösche die Kommentare, die mit zwei Leerzeichen und `#` beginnen, behalte das `#` innerhalb von Werten und sortiere die Einträge."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "uppercase-flag-values": {
+      "source": "405bb274",
+      "title": "Flag-Werte großschreiben",
+      "prompts": [
+        "Schreib in den Zeilen, deren Schlüssel mit `flag_` beginnt, den Wert in Großbuchstaben. Behalte die Kommentare.",
+        "Schreib in den Zeilen, deren Schlüssel mit `flag_` beginnt, den Wert in Großbuchstaben. Behalte die Kommentare.",
+        "Schreib in den Zeilen, deren Schlüssel mit `flag_` beginnt, den Wert in Großbuchstaben. Behalte die Kommentare."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "copy-matching-lines-to-the-end": {
+      "source": "116137ac",
+      "title": "Passende Zeilen ans Ende kopieren",
+      "prompts": [
+        "Kopiere die Zeilen mit dem Präfix `@ ` ans Ende und entferne das Präfix nur aus den Kopien.",
+        "Kopiere die Zeilen mit dem Präfix `@ ` ans Ende und entferne das Präfix nur aus den Kopien.",
+        "Kopiere die Zeilen mit dem Präfix `@ ` ans Ende und entferne das Präfix nur aus den Kopien."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "change-a-block": {
+      "source": "b7502de2",
+      "title": "Einen Block ändern",
+      "prompts": [
+        "Ersetze in den drei Datenzeilen die Ziffern mit einer einzigen rechteckigen Auswahl durch `--`.",
+        "Ersetze in allen drei Zeilen die Ziffern mit einer einzigen rechteckigen Auswahl durch `--`.",
+        "Ersetze in den zwei Datenzeilen die Ziffern mit einer einzigen rechteckigen Auswahl durch `--`."
+      ],
+      "steps": [
+        [
+          "Ändere die Ziffern aller Zeilen auf einmal mit `c` auf einer einzigen Blockauswahl (`<C-v>`)."
+        ],
+        [
+          "Ändere die Ziffern aller Zeilen auf einmal mit `c` auf einer einzigen Blockauswahl (`<C-v>`)."
+        ],
+        [
+          "Ändere die Ziffern aller Zeilen auf einmal mit `c` auf einer einzigen Blockauswahl (`<C-v>`)."
+        ]
+      ]
+    },
+    "mark-fix-and-return": {
+      "source": "5fe714dc",
+      "title": "Markieren, korrigieren, zurückkehren",
+      "prompts": [
+        "Setz Marke `a` auf den Buchstaben unter dem Cursor. Ändere `(bad)` in beiden Zuweisungen in `(ok)` und kehr genau zum markierten Buchstaben zurück.",
+        "Setz Marke `a` auf den Buchstaben unter dem Cursor. Ändere `(no)` in beiden Zuweisungen in `(yes)` und kehr genau zum markierten Buchstaben zurück.",
+        "Setz Marke `a` auf den Buchstaben unter dem Cursor. Ändere `(old)` in beiden Zuweisungen in `(new)` und kehr genau zum markierten Buchstaben zurück."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "macro-for-key-values": {
+      "source": "4b0b6887",
+      "title": "Ein Makro für Schlüssel-Wert-Paare",
+      "prompts": [
+        "Nimm in `a` ein Makro auf, das `key: value` in `key=value` umwandelt und an den Anfang der nächsten Zeile geht. Wende es auf alle drei Datensätze an.",
+        "Nimm in `a` ein Makro auf, das `key: value` in `key=value` umwandelt und an den Anfang der nächsten Zeile geht. Wende es auf beide Datensätze an.",
+        "Nimm in `a` ein Makro auf, das `key: value` in `key=value` umwandelt und an den Anfang der nächsten Zeile geht. Wende es auf alle vier Datensätze an."
+      ],
+      "steps": [
+        [
+          "Mach die letzte Änderung, indem du das Makro mit `@a` abspielst, das am Anfang der nächsten Zeile endet."
+        ],
+        [
+          "Mach die letzte Änderung, indem du das Makro mit `@a` abspielst, das am Anfang der nächsten Zeile endet."
+        ],
+        [
+          "Mach die letzte Änderung, indem du das Makro mit `@a` abspielst, das am Anfang der nächsten Zeile endet."
+        ]
+      ]
+    },
+    "sort-numbers-and-mark-runs": {
+      "source": "24e7a068",
+      "title": "Zahlen sortieren und Läufe markieren",
+      "prompts": [
+        "Sortiere die Job-Zeilen nach ihrer ersten Zahl, entferne identische Duplikate und schreib die Operation `run` in Großbuchstaben.",
+        "Sortiere die Job-Zeilen nach ihrer ersten Zahl, entferne identische Duplikate und schreib die Operation `run` in Großbuchstaben.",
+        "Sortiere die Job-Zeilen nach ihrer ersten Zahl, entferne identische Duplikate und schreib die Operation `run` in Großbuchstaben."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    },
+    "refactor-a-block": {
+      "source": "d2188e42",
+      "title": "Einen Block umbauen",
+      "prompts": [
+        "Bau nur den Block `BEGIN`–`END` um: Lösche die Zeile `DEBUG`, ändere jedes ganze Wort `old` in `new` und entferne eine Einrückungsstufe.",
+        "Bau nur den Block `BEGIN`–`END` um: Lösche die Zeile `DEBUG`, ändere jedes ganze Wort `old` in `new` und entferne eine Einrückungsstufe.",
+        "Bau nur den Block `BEGIN`–`END` um: Lösche die Zeile `DEBUG`, ändere jedes ganze Wort `old` in `new` und entferne eine Einrückungsstufe."
+      ],
+      "steps": [
+        [],
+        [],
+        []
+      ]
+    }
+  },
+  "lessons": {
+    "modes-and-typing": {
+      "source": "a5d8bf2e",
+      "section": "Die ersten Minuten",
+      "title": "Modi und Tippen",
+      "summary": "Wechsle zwischen Normal- und Einfügemodus, tippe vor oder hinter dem Cursor und öffne eine neue Zeile.",
+      "body": [
+        "Vim startet im Normalmodus. Dort sind Tasten Befehle, kein Text: `x` löscht ein Zeichen und `j` geht nach unten. Die Zeile unter dem Editor zeigt den Modus, z. B. `-- NORMAL --`.",
+        "Um Text zu tippen, wechsle in den Einfügemodus. `i` fügt vor dem Cursor ein und `a` hängt dahinter an. `I` und `A` tun dasselbe am Anfang und am Ende der Zeile.",
+        "`o` öffnet eine neue Zeile unter dem Cursor und `O` eine darüber, beide bereit zum Tippen.",
+        "`<Esc>` bringt dich immer zurück in den Normalmodus. Die meisten Aufgaben erwarten, dass du dort aufhörst."
+      ],
+      "does": [
+        "Vor dem Cursor einfügen",
+        "Hinter dem Cursor anhängen",
+        "Vor dem ersten Nicht-Leerzeichen der Zeile einfügen",
+        "Am Ende der Zeile anhängen",
+        "Neue Zeile darunter öffnen",
+        "Neue Zeile darüber öffnen",
+        "Zurück in den Normalmodus"
+      ]
+    },
+    "moving-the-cursor": {
+      "source": "d86d8068",
+      "section": "Die ersten Minuten",
+      "title": "Den Cursor bewegen",
+      "summary": "Bewege dich um Zeichen und Zeilen und springe an die Enden einer Zeile und der Datei.",
+      "body": [
+        "Im Normalmodus bewegen `h`, `j`, `k` und `l` den Cursor nach links, unten, oben und rechts. Sie liegen unter deiner rechten Hand, du musst also nicht zu den Pfeiltasten greifen.",
+        "Eine Zahl vor einer Bewegung wiederholt sie: `3l` geht drei Zeichen nach rechts und `2j` zwei Zeilen nach unten.",
+        "`0` geht in die erste Spalte der Zeile, `^` zu ihrem ersten Nicht-Leerzeichen und `$` zu ihrem letzten Zeichen.",
+        "`gg` springt in die erste Zeile der Datei und `G` in die letzte. Mit einer Zahl geht `G` in diese Zeile: `5G` ist Zeile 5."
+      ],
+      "does": [
+        "Links, unten, oben, rechts",
+        "Drei Zeichen nach rechts",
+        "Erste Spalte der Zeile",
+        "Erstes Nicht-Leerzeichen der Zeile",
+        "Letztes Zeichen der Zeile",
+        "Erste Zeile der Datei",
+        "Letzte Zeile der Datei",
+        "Zeile 5"
+      ]
+    },
+    "editing-characters": {
+      "source": "bf6b6fa4",
+      "section": "Die ersten Minuten",
+      "title": "Einzelne Zeichen bearbeiten",
+      "summary": "Ersetze, lösche ein Zeichen und ändere seine Groß- und Kleinschreibung, und ändere eine Zahl.",
+      "body": [
+        "Viele Korrekturen betreffen ein einzelnes Zeichen, und Vim hat für jede einen Befehl, bei dem du im Normalmodus bleibst.",
+        "`r` gefolgt von einem Zeichen ersetzt das Zeichen unter dem Cursor: `ra` setzt dort ein `a`. `x` löscht das Zeichen unter dem Cursor und `X` das davor.",
+        "`~` wechselt die Groß- und Kleinschreibung des Zeichens unter dem Cursor und geht weiter, `~~~` wechselt also drei.",
+        "`<C-a>` addiert eins zur Zahl unter oder hinter dem Cursor und `<C-x>` zieht eins ab. Mit einer Zahl davor ändert sie sich um mehr: `5<C-a>` addiert fünf."
+      ],
+      "does": [
+        "Das Zeichen unter dem Cursor durch a ersetzen",
+        "Das Zeichen unter dem Cursor löschen",
+        "Das Zeichen vor dem Cursor löschen",
+        "Groß-/Kleinschreibung wechseln und weitergehen",
+        "Eins zur Zahl addieren",
+        "Eins von der Zahl abziehen"
+      ]
+    },
+    "words": {
+      "source": "3414064a",
+      "section": "Bewegen",
+      "title": "Wörter",
+      "summary": "Bewege dich wortweise: zum Anfang des nächsten Worts, zum Ende eines Worts und zurück.",
+      "body": [
+        "Zeichen für Zeichen voranzukommen ist langsam. Wortbewegungen springen über ganze Wörter.",
+        "`w` geht zum Anfang des nächsten Worts, `e` zum Ende des aktuellen oder nächsten Worts und `b` zurück zum Anfang des vorigen.",
+        "Satzzeichen sind ein eigenes Wort: Nach `end` in `end.` hält `w` beim `.` an. `W`, `E` und `B` behandeln alles zwischen Leerzeichen als ein Wort.",
+        "Zahlen funktionieren auch hier: `2w` überspringt zwei Wörter. Buchstaben mit Akzenten, wie das `é` in `café`, gehören zum Wort."
+      ],
+      "does": [
+        "Anfang des nächsten Worts",
+        "Ende des Worts",
+        "Anfang des vorigen Worts",
+        "Dasselbe, mit Wörtern nur durch Leerzeichen getrennt",
+        "Zwei Wörter vorwärts"
+      ]
+    },
+    "lines": {
+      "source": "dc31bf77",
+      "section": "Bewegen",
+      "title": "Zeilen",
+      "summary": "Öffne, lösche, kopiere und verschiebe ganze Zeilen.",
+      "body": [
+        "Ein verdoppelter Operator wirkt auf die ganze Zeile: `dd` löscht die aktuelle Zeile und `yy` kopiert sie (engl. *yank*).",
+        "`p` fügt ein, was du gelöscht oder kopiert hast, und zwar hinter dem Cursor; bei ganzen Zeilen heißt das unter der aktuellen Zeile. `P` fügt darüber ein.",
+        "`ddp` tauscht also eine Zeile mit der darunter, und `yyp` verdoppelt eine Zeile.",
+        "`o` und `O` öffnen eine neue Zeile darunter oder darüber, bereit zum Tippen."
+      ],
+      "does": [
+        "Zeile löschen",
+        "Zeile kopieren",
+        "Unter der Zeile einfügen (bei Zeichen hinter dem Cursor)",
+        "Über der Zeile einfügen",
+        "Zeile mit der nächsten tauschen",
+        "Zeile verdoppeln"
+      ]
+    },
+    "search": {
+      "source": "c423333d",
+      "section": "Bewegen",
+      "title": "Suchen",
+      "summary": "Finde ein Zeichen in der Zeile, durchsuche die Datei nach einem Muster und geh zum nächsten Treffer.",
+      "body": [
+        "`f` gefolgt von einem Zeichen geht zu dessen nächstem Vorkommen in der Zeile: `fx` springt zum nächsten `x`. `t` hält direkt davor an, und `F` und `T` suchen rückwärts.",
+        "`;` wiederholt das letzte `f` oder `t`, und `,` wiederholt es in die andere Richtung.",
+        "`/` durchsucht die ganze Datei: Tippe ein Muster und drück `<CR>`. `?` sucht rückwärts. `n` geht zum nächsten Treffer und `N` zum vorigen.",
+        "Die Suche unterscheidet hier Groß- und Kleinschreibung, und Muster verwenden die Syntax von Vim: `/\\<cat\\>` findet das Wort `cat`, aber nicht `cats`."
+      ],
+      "does": [
+        "Nächstes x in der Zeile",
+        "Direkt vor dem nächsten x",
+        "Dasselbe, rückwärts",
+        "Letztes f oder t wiederholen",
+        "Rückwärts wiederholen",
+        "Vorwärts nach cat suchen",
+        "Rückwärts suchen",
+        "Nächster und voriger Treffer"
+      ]
+    },
+    "operators-and-counts": {
+      "source": "5a8ab924",
+      "section": "Befehle kombinieren",
+      "title": "Operatoren und Zahlen",
+      "summary": "Kombiniere einen Operator mit einer Bewegung und nutze Zahlen, um weiter zu kommen.",
+      "body": [
+        "Befehle wie `d` (löschen), `c` (ändern) und `y` (kopieren) sind Operatoren: Sie warten auf eine Bewegung und wirken auf den Text, über den sie geht.",
+        "`dw` löscht bis zum Anfang des nächsten Worts, `d$` bis zum Zeilenende, und `dj` löscht die aktuelle und die nächste Zeile.",
+        "`c` funktioniert genauso, lässt dich aber im Einfügemodus, damit du den Ersatz tippst. Manche Paare haben eine Abkürzung: `D` ist `d$` und `C` ist `c$`.",
+        "Eine Zahl kann vor dem Operator oder vor der Bewegung stehen: `2dd` und `d2d` löschen beide zwei Zeilen, und `d3w` löscht drei Wörter."
+      ],
+      "does": [
+        "Bis zum nächsten Wort löschen",
+        "Bis zum Zeilenende löschen",
+        "Bis zum Zeilenende ändern",
+        "Diese und die nächste Zeile löschen",
+        "Zwei Zeilen löschen",
+        "Drei Wörter löschen"
+      ]
+    },
+    "registers": {
+      "source": "428c5a9f",
+      "section": "Befehle kombinieren",
+      "title": "Register",
+      "summary": "Kopiere in benannte Register, behalte beim Löschen eine Kopie und füge ganze Zeilen ein.",
+      "body": [
+        "Jedes Löschen und Kopieren landet in einem Register. Ohne Namen ist es das unbenannte Register `\"`, das `p` wieder einfügt.",
+        "Tippe `\"` und einen Buchstaben vor einem Befehl, um ein benanntes Register zu nutzen: `\"ayiw` kopiert ein Wort in Register `a`, und `\"ap` fügt es ein.",
+        "Ein Register merkt sich, ob es Zeichen oder ganze Zeilen enthält; Zeilen werden immer als eigene Zeilen eingefügt, egal wo in der Zeile der Cursor steht.",
+        "Löschen überschreibt das unbenannte Register. Um zu löschen, ohne zu verlieren, was du kopiert hast, lösche ins Schwarze-Loch-Register: `\"_dd`."
+      ],
+      "does": [
+        "Das Wort in Register a kopieren",
+        "Register a einfügen",
+        "Zwei Zeilen in Register b kopieren",
+        "Eine Zeile kopieren und unter der nächsten einfügen",
+        "Die Zeile löschen, ohne ein Register anzurühren"
+      ]
+    },
+    "text-objects": {
+      "source": "5804daa4",
+      "section": "Befehle kombinieren",
+      "title": "Textobjekte",
+      "summary": "Wirke auf ein ganzes Wort oder auf das Innere von Anführungszeichen, Klammern und Tags, egal wo der Cursor darin steht.",
+      "body": [
+        "Nach einem Operator wählen `i` und `a` ein Textobjekt um den Cursor. `iw` ist das Wort unter dem Cursor, egal an welcher Stelle im Wort; `aw` nimmt auch das Leerzeichen danach mit.",
+        "`ciw` ändert das ganze Wort, der Cursor muss also nicht an seinem Anfang stehen. `diw` löscht es.",
+        "Dasselbe geht mit Paaren: `i\"` ist das Innere der Anführungszeichen, `i(` das Innere der Klammern und `it` das Innere eines HTML-Tags. `a\"`, `a(` und `at` nehmen auch die Anführungszeichen, Klammern oder Tags mit.",
+        "`ci\"cat<Esc>` ersetzt den Text in Anführungszeichen und behält die Anführungszeichen. `di(` leert das innerste Klammerpaar um den Cursor."
+      ],
+      "does": [
+        "Das Wort unter dem Cursor ändern",
+        "Das Wort löschen, oder das Wort mit seinem Leerzeichen",
+        "Innerhalb der Anführungszeichen ändern",
+        "Innerhalb der Klammern löschen",
+        "Innerhalb des HTML-Tags ändern",
+        "Die Anführungszeichen samt Inhalt löschen"
+      ]
+    },
+    "visual-selection": {
+      "source": "ff370142",
+      "section": "Befehle kombinieren",
+      "title": "Visuelle Auswahl",
+      "summary": "Wähle Zeichen oder Zeilen aus, sieh den Bereich und führe einen Operator darauf aus.",
+      "body": [
+        "`v` beginnt, ab dem Cursor Zeichen auszuwählen, und `V` ganze Zeilen. Bewegungen erweitern dann die Auswahl, und sie ist hervorgehoben, sodass du genau siehst, was ein Operator berührt.",
+        "Beide Enden gehören dazu: `vwe`, begonnen auf dem `b` von `beta` in `alpha beta gamma`, wählt bis zum letzten `a` von `gamma` aus.",
+        "Mit einer Auswahl wirkt ein Operator sofort darauf: `d` löscht sie, `y` kopiert sie, `>` rückt die Zeilen ein und `~` wechselt die Groß- und Kleinschreibung.",
+        "`o` springt ans andere Ende der Auswahl und `<Esc>` beendet sie. Manche Aufgaben wollen, dass die Auswahl am Ende noch aktiv ist: Drück dann Prüfen oder Alt+Enter, solange sie aktiv ist."
+      ],
+      "does": [
+        "Zeichen auswählen",
+        "Zeilen auswählen",
+        "Ans andere Ende der Auswahl gehen",
+        "Auswahl löschen, kopieren, einrücken, Groß-/Kleinschreibung wechseln",
+        "Auswahl beenden"
+      ]
+    },
+    "undo-and-redo": {
+      "source": "09b08537",
+      "section": "Text ändern",
+      "title": "Rückgängig, wiederherstellen und wiederholen",
+      "summary": "Nimm eine Änderung zurück, stell sie wieder her und mach sie mit `.` an anderer Stelle noch einmal.",
+      "body": [
+        "`u` macht die letzte Änderung rückgängig und `<C-r>` stellt sie wieder her. Eine Änderung ist ein Befehl im Normalmodus zusammen mit allem, was im dadurch begonnenen Einfügemodus getippt wurde: `ifoo<Esc>` wird mit einem einzigen `u` rückgängig gemacht.",
+        "Rückgängig geht deine Änderungen eine nach der anderen zurück, Wiederherstellen wieder vorwärts, bis du eine neue Änderung machst.",
+        "`:undo` und `:redo` tun dasselbe von der Befehlszeile aus.",
+        "`.` wiederholt die letzte Änderung am Cursor: Nach `ciwblue<Esc>` auf einem Wort gehst du mit `n` zum nächsten Treffer, und `.` ändert auch diesen. Das ist der günstigste Weg, dieselbe Korrektur an mehreren Stellen zu machen.",
+        "In diesen Aufgaben prüft der Schiedsrichter den Weg, nicht nur das Ergebnis: Ein gelöschtes `!` neu zu tippen ergibt denselben Text, ist aber kein Rückgängigmachen."
+      ],
+      "does": [
+        "Letzte Änderung rückgängig machen",
+        "Wiederherstellen",
+        "Drei Änderungen rückgängig machen",
+        "Rückgängig und wiederherstellen von der Befehlszeile",
+        "Letzte Änderung wiederholen"
+      ]
+    },
+    "formatting": {
+      "source": "a6b1aec9",
+      "section": "Text ändern",
+      "title": "Formatieren",
+      "summary": "Verbinde Zeilen, rücke sie ein und ändere die Groß- und Kleinschreibung von Wörtern und Zeilen.",
+      "body": [
+        "`J` hängt die nächste Zeile mit genau einem Leerzeichen an die aktuelle an; `gJ` verbindet, ohne ein Leerzeichen einzufügen. Mit einer Zahl verbindet `3J` drei Zeilen.",
+        "`>>` rückt die Zeile um eine Stufe ein und `<<` nimmt die Einrückung zurück; hier ist eine Stufe zwei Leerzeichen. Mit einer Auswahl rücken `>` und `<` jede ausgewählte Zeile ein.",
+        "`gU`, `gu` und `g~` sind Operatoren, die Text in Groß- oder Kleinbuchstaben umwandeln oder die Schreibung wechseln: `gUiw` schreibt ein Wort groß. Verdoppelt wirken sie auf die Zeile: `g~~` wechselt die Schreibung der ganzen Zeile."
+      ],
+      "does": [
+        "Mit der nächsten Zeile verbinden, mit einem Leerzeichen",
+        "Ohne Leerzeichen verbinden",
+        "Drei Zeilen ohne Leerzeichen verbinden",
+        "Zeile einrücken oder Einrückung zurücknehmen",
+        "Wort in Großbuchstaben",
+        "Wort in Kleinbuchstaben",
+        "Groß-/Kleinschreibung der Zeile wechseln"
+      ]
+    },
+    "substitutions": {
+      "source": "7ab5b825",
+      "section": "Ex-Befehle",
+      "title": "Ersetzungen",
+      "summary": "Ersetze Text mit `:s`: den ersten Treffer oder alle, ganze Wörter, und Teile des Treffers in neuer Reihenfolge.",
+      "body": [
+        "`:s/old/new/` ersetzt das erste `old` in der aktuellen Zeile. Mit `g` am Ende, `:s/old/new/g`, ersetzt es jeden Treffer in der Zeile.",
+        "Ein Bereich davor sagt, welche Zeilen: `:%s/old/new/` wirkt auf jede Zeile, `:2,4s/old/new/` auf die Zeilen 2 bis 4. In jeder Zeile ersetzt es trotzdem nur den ersten Treffer, außer du fügst `g` hinzu.",
+        "`\\<` und `\\>` treffen Anfang und Ende eines Worts, also ändert `:%s/\\<id\\>/key/g` zwar `id`, lässt aber `id2` in Ruhe.",
+        "`\\(` und `\\)` fangen einen Teil des Treffers ein, und `\\1`, `\\2` setzen die Teile im Ersatz wieder ein: `:s/\\(\\w\\+\\),\\(\\w\\+\\)/\\2 \\1/` tauscht zwei Felder. Im Ersatz steht `&` für den ganzen Treffer, und `\\U` … `\\E` schreibt, was dazwischen steht, in Großbuchstaben.",
+        "Eine Ersetzung, die nichts findet, meldet einen Fehler; das Flag `e` am Ende macht sie still."
+      ],
+      "does": [
+        "Das erste `a` in der Zeile durch `b` ersetzen",
+        "Jedes `a` in der Zeile ersetzen",
+        "Jedes `a` in jeder Zeile ersetzen",
+        "Nur in den Zeilen 2 bis 4 ersetzen",
+        "Ein ganzes Wort, in einem Muster",
+        "Einen Teil einfangen und wieder einsetzen",
+        "Der ganze Treffer, im Ersatz",
+        "Großbuchstaben, im Ersatz"
+      ]
+    },
+    "line-ranges": {
+      "source": "096673b0",
+      "section": "Ex-Befehle",
+      "title": "Zeilenbereiche",
+      "summary": "Arbeite mit vielen Zeilen auf einmal: lösche, kopiere, verschiebe, sortiere und filtere sie nach Nummer oder Muster.",
+      "body": [
+        "Ex-Befehle beginnen mit `:` und nehmen davor einen Zeilenbereich: `:2,4d` löscht die Zeilen 2 bis 4. In einem Bereich ist `.` die aktuelle Zeile, `$` die letzte, und `%` bedeutet die ganze Datei.",
+        "`:t` kopiert Zeilen und `:m` verschiebt sie, beide direkt unter die angegebene Zeile: `:3t0` kopiert Zeile 3 über die erste Zeile, `:2,3m5` verschiebt die Zeilen 2 und 3 unter Zeile 5.",
+        "Jedes Ende eines Bereichs kann ein Muster sein: `:/^BEGIN$/,/^END$/` reicht von der nächsten Zeile `BEGIN` bis zum `END` danach, und `+1` oder `-1` verschieben ein Ende um eine Zeile.",
+        "`:sort` sortiert die Zeilen seines Bereichs. Mit `u` entfernt es auch Duplikate, und mit `n` vergleicht es die erste Zahl in jeder Zeile.",
+        "`:g/pattern/` führt einen Befehl auf jeder passenden Zeile aus und `:v/pattern/` auf jeder nicht passenden: `:g/^DBG /d` löscht die Debug-Zeilen, `:v/^OK /d` behält nur die OK-Zeilen."
+      ],
+      "does": [
+        "Zeilen 2 bis 4 löschen",
+        "Zeile 3 über Zeile 1 kopieren",
+        "Zeilen 2–3 unter Zeile 5 verschieben",
+        "Von der nächsten Zeile mit `a` bis zur nächsten mit `b`",
+        "Sortieren und Duplikate entfernen",
+        "Nach der ersten Zahl sortieren",
+        "Passende Zeilen löschen",
+        "Nicht passende Zeilen löschen"
+      ]
+    },
+    "marks-and-jumps": {
+      "source": "4e8f47b7",
+      "section": "Präzision und Automatisierung",
+      "title": "Marken und Sprünge",
+      "summary": "Merk dir eine Stelle und kehr zu ihr zurück, nutze Marken als Bereich und spring zwischen zusammengehörigen Klammern.",
+      "body": [
+        "`ma` setzt Marke `a` am Cursor. Später springt die Backtick-Taste (Gravis) gefolgt von `a` genau zu diesem Zeichen zurück, und `'a` an den Anfang seiner Zeile. Auf deutschen Tastaturen ist der Gravis eine Tottaste: erst Shift+´, dann die Leertaste, danach a.",
+        "Marken benennen auch Zeilen in Ex-Befehlen: `:'a,'bs/x/y/` ersetzt von der Zeile der Marke `a` bis zur Zeile der Marke `b`.",
+        "`%` auf einer Klammer springt zur passenden Klammer und überspringt die darin verschachtelten Paare."
+      ],
+      "does": [
+        "Marke `a` am Cursor setzen",
+        "Zurück zum markierten Zeichen",
+        "Zurück zum Anfang der markierten Zeile",
+        "Die Zeilen von Marke `a` bis Marke `b`, in einem Ex-Befehl",
+        "Zur passenden Klammer"
+      ]
+    },
+    "columns-and-blocks": {
+      "source": "d613364d",
+      "section": "Präzision und Automatisierung",
+      "title": "Spalten und Blöcke",
+      "summary": "Arbeite an einem Textrechteck: füge in vielen Zeilen in dieselben Spalten ein, lösche, ändere und nummeriere sie.",
+      "body": [
+        "`<C-v>` beginnt eine Blockauswahl: ein Rechteck ab dem Cursor, mit den üblichen Bewegungen vergrößert, z. B. `<C-v>2j` für eine drei Zeilen hohe Spalte.",
+        "`I` fügt dann am linken Rand jeder Zeile des Blocks ein; was du tippst, erscheint in allen, sobald du `<Esc>` drückst. `x` löscht den Block, und `c` ersetzt ihn durch das, was du tippst.",
+        "`g<C-a>` addiert 1 zur ersten Zahl in der ersten Zeile des Blocks, 2 in der zweiten und so weiter: ein schneller Weg, Zeilen zu nummerieren."
+      ],
+      "does": [
+        "Blockauswahl beginnen",
+        "In jeder Zeile des Blocks einfügen",
+        "Block löschen",
+        "Block in jeder Zeile ersetzen",
+        "Die ausgewählten Zeilen mit 1, 2, 3… nummerieren"
+      ]
+    },
+    "macros": {
+      "source": "19539fd2",
+      "section": "Präzision und Automatisierung",
+      "title": "Makros",
+      "summary": "Nimm eine Tastenfolge einmal auf und spiel sie am nächsten Datensatz wieder ab.",
+      "body": [
+        "`qa` beginnt, deine Tasten in Register `a` aufzunehmen, und `q` hört auf. `@a` spielt sie wieder ab, `2@a` zweimal, und `@@` wiederholt das zuletzt abgespielte Makro.",
+        "Ein gutes Makro funktioniert bei jedem Datensatz. Starte es an einer bekannten Stelle (`0` für den Zeilenanfang), bewege dich mit Befehlen, die nicht von der Textlänge abhängen (`f:` statt `5l`), und ende dort, wo der nächste Durchlauf beginnen soll, meist mit `j`.",
+        "Auch Ex-Befehle können Teil eines Makros sein: Ein `:s` mit Gruppen ist oft der einfachste Weg, einen Datensatz umzuformen."
+      ],
+      "does": [
+        "In Register `a` aufnehmen",
+        "Aufnahme beenden",
+        "Register `a` abspielen",
+        "Zweimal abspielen",
+        "Das letzte Makro noch einmal abspielen"
+      ]
+    },
+    "multi-step-edits": {
+      "source": "82c1e6ee",
+      "section": "Alles zusammen",
+      "title": "Bearbeitungen in mehreren Schritten",
+      "summary": "Plane eine Bearbeitung, die mehrere Befehle braucht: Teile das Ziel auf, grenze den Bereich ein und bring die Schritte in eine Reihenfolge, die den Rest unberührt lässt.",
+      "body": [
+        "Größere Bearbeitungen kombinieren, was du schon kannst. Lies zuerst das Ziel und teile es auf: was sich ändern muss, was bleiben muss und in welcher Reihenfolge sich die Schritte nicht in die Quere kommen.",
+        "Grenze den Bereich ein, bevor du ihn änderst: einen Block zwischen `BEGIN` und `END` oder die Zeilen, die `:g` findet, damit der Text außerhalb bleibt, wie er ist.",
+        "Lösche, was weg soll, bevor du änderst, was bleibt: Zeilennummern und Treffer lassen sich danach leichter zählen.",
+        "Wenn eine Aufgabe eine Reihenfolge verlangt, etwa eine Stelle vor der ersten Änderung zu besuchen, folgt der Schiedsrichter deinen Schritten, nicht nur dem Endtext."
+      ],
+      "does": [
+        "Zum letzten Zeichen des Dokuments",
+        "Zuerst die Zeilen löschen, die wegfallen",
+        "Dann ganze Wörter im Rest ändern",
+        "Dann eine Einrückungsstufe entfernen"
+      ]
+    }
+  }
+}
