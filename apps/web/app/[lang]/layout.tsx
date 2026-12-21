@@ -128,6 +128,15 @@ export default async function RootLayout({ children, params }: Props) {
             <Link className="underline" href={href('/privacy')}>
               {m.footer.privacy}
             </Link>
+            {i.lang !== DEFAULT_LANG && (
+              <>
+                {' '}
+                ·{' '}
+                <a className="underline" href={translationIssueUrl(i.lang, path)}>
+                  {m.footer.reportTranslation}
+                </a>
+              </>
+            )}
           </span>
           <LanguageMenu lang={i.lang} path={path} label={m.lang.menu} />
         </footer>
@@ -166,4 +175,18 @@ function LanguageMenu({ lang, path, label }: { lang: string; path: string; label
 function Beta({ lang }: { lang: string }) {
   if (!BETA_LANGS.has(lang)) return null;
   return <sup className="ml-0.5 text-[0.65em] font-normal uppercase tracking-wide text-muted">beta</sup>;
+}
+
+/**
+ * A new issue from `.github/ISSUE_TEMPLATE/translation.yml` with the language and the page filled in.
+ * Only the address of the page goes along (without its query), nothing about the player.
+ */
+function translationIssueUrl(lang: string, path: string): string {
+  const q = new URLSearchParams({
+    template: 'translation.yml',
+    title: `[translation] [${lang}] `,
+    language: lang,
+    page: localePath(lang, path.split('?')[0]!),
+  });
+  return `https://github.com/piotrtamborski-cmyk/vimchallenge/issues/new?${q}`;
 }

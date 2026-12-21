@@ -356,8 +356,9 @@ spacja”.
 > **Stan 2026-12-21:** etapy 3 i 4 mają pierwszą wersję: interfejs, 18 lekcji i 80 zadań po polsku, niemiecku,
 > francusku, hiszpańsku, włosku i portugalsku (pt-BR), wszystkie w `LANGS` i oznaczone w przełączniku jako „beta”
 > (`BETA_LANGS`), dopóki ktoś znający język i Vima ich nie przejdzie. Glosariusz i zasady stylu, których się trzymają,
-> są w `packages/tasks/i18n/GLOSSARY.md`. Do zrobienia: recenzje (polski — Ty, na .250), zdjęcie „beta” po recenzji,
-> szablon zgłaszania błędów w tłumaczeniu i sitemap (etap 5).
+> są w `packages/tasks/i18n/GLOSSARY.md`. Do zrobienia: recenzje (polski — Ty, na .250), zdjęcie „beta” po recenzji
+> i sitemap (etap 5). Szablon zgłaszania błędów jest w `.github/ISSUE_TEMPLATE/translation.yml`; każda strona w innym
+> języku niż angielski ma w stopce link, który otwiera go z wypełnionym językiem i adresem strony.
 >
 > **Stan 2026-11-28:** etap 2 jest zrobiony na gałęzi `claude/i18n-content`: pliki `packages/tasks/i18n/{lang}.json`,
 > tłumaczenie stron, widoków pokoju i wyzwania dnia (JSON i SSE, według cookie `vc_lang`), e-mail w języku gracza, testy

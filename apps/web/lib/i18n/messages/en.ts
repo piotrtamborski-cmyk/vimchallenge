@@ -22,6 +22,7 @@ export const en = {
   footer: {
     license: 'Open source under AGPL-3.0',
     privacy: 'Privacy',
+    reportTranslation: 'Report a translation error',
   },
   notFound: {
     title: 'Page not found',

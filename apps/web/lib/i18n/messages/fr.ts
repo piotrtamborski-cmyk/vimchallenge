@@ -16,6 +16,7 @@ export const fr: Messages = {
   footer: {
     license: 'Open source sous licence AGPL-3.0',
     privacy: 'Confidentialité',
+    reportTranslation: 'Signaler une erreur de traduction',
   },
   notFound: {
     title: 'Page introuvable',

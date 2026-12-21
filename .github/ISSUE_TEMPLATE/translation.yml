@@ -1,0 +1,43 @@
+name: Translation error
+description: A wrong, unclear or awkward text in one of the site's languages
+title: "[translation] "
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. You can write this report in English or in the language of the page.
+        The terms and style the translations follow are in [packages/tasks/i18n/GLOSSARY.md](https://github.com/piotrtamborski-cmyk/vimchallenge/blob/main/packages/tasks/i18n/GLOSSARY.md).
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: "The language code: de, es, fr, it, pl or pt."
+      placeholder: pl
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page with the text, for example /pl/lessons/marks-and-jumps.
+      placeholder: /pl/lessons/marks-and-jumps
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: The text as it is
+      description: Copy the wrong text from the page, a whole sentence if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What it should say
+      description: Your suggested wording, if you have one.
+  - type: textarea
+    id: why
+    attributes:
+      label: What is wrong with it
+      description: "For example: wrong meaning, wrong Vim term, unnatural wording, a typo, text left in English."

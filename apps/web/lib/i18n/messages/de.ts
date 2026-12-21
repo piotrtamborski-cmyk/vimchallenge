@@ -16,6 +16,7 @@ export const de: Messages = {
   footer: {
     license: 'Open Source unter AGPL-3.0',
     privacy: 'Datenschutz',
+    reportTranslation: 'Übersetzungsfehler melden',
   },
   notFound: {
     title: 'Seite nicht gefunden',

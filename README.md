@@ -233,7 +233,9 @@ and keeps Vim notation in backticks exactly.
 The site is in English, German, Spanish, French, Italian, Polish and Brazilian Portuguese. The six
 translations are first drafts, marked "beta" in the language menu until a native speaker who knows
 Vim has reviewed them (`BETA_LANGS` in `locales.ts`); the terms and style they share are in
-`packages/tasks/i18n/GLOSSARY.md`.
+`packages/tasks/i18n/GLOSSARY.md`. Every page in a language other than English has a "Report a
+translation error" link in the footer: it opens a new issue from
+`.github/ISSUE_TEMPLATE/translation.yml` with the language and the page's address filled in.
 
 ## Content Security Policy
 
