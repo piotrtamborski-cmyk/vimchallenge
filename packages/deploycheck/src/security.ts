@@ -11,6 +11,7 @@ import {
   cookieProblems,
   directives,
   equal,
+  forgedAddressHeld,
   isLoopback,
   leaks,
   location,
@@ -78,13 +79,12 @@ function closed(host: string, port: number): Promise<boolean> {
   });
 }
 
-/** Sends judge runs until the rate limit answers 429; how many it took, or undefined. */
-async function untilLimited(site: Site, max: number, headers: (i: number) => Record<string, string>): Promise<{ at?: number; reply?: Reply }> {
-  for (let i = 1; i <= max; i++) {
-    const r = await postJson(site, '/api/judge', UNDO, { headers: headers(i), noRetry: true });
-    if (r.status === 429) return { at: i, reply: r };
-  }
-  return {};
+/** Sends judge runs until the rate limit answers 429, at most `max`; the replies, in order. */
+async function untilLimited(site: Site, max: number, headers: (i: number) => Record<string, string>): Promise<Reply[]> {
+  const replies: Reply[] = [];
+  while (replies.length < max && replies.at(-1)?.status !== 429)
+    replies.push(await postJson(site, '/api/judge', UNDO, { headers: headers(replies.length + 1), noRetry: true }));
+  return replies;
 }
 
 const randomIp = (i: number) => `198.51.100.${(i % 250) + 1}`;
@@ -490,10 +490,11 @@ export const securityChecks = (): Check[] => [
 
   check(G, 'rate limit: the judge refuses a flood', async (site) => {
     if (!site.rateLimits) throw new Skip('--no-rate-limits');
-    const { at, reply } = await untilLimited(site, 60, () => ({}));
-    assert(at, '60 runs in a row were all judged');
-    assert(Number(reply!.headers.get('retry-after')) > 0, '429 without Retry-After');
-    return `429 after ${at} runs`;
+    const replies = await untilLimited(site, 60, () => ({}));
+    const last = replies.at(-1)!;
+    assert(last.status === 429, `60 runs in a row were never limited (the last: HTTP ${last.status})`);
+    assert(Number(last.headers.get('retry-after')) > 0, '429 without Retry-After');
+    return `429 after ${replies.length} runs`;
   }),
 
   check(G, 'rate limit: forged client-address headers do not escape it', async (site) => {
@@ -503,8 +504,8 @@ export const securityChecks = (): Check[] => [
     for (const name of ['x-forwarded-for', 'x-real-ip', 'cf-connecting-ip', 'true-client-ip', 'forwarded', 'x-vc-client-address']) {
       // The limit is used up by the check before; a forged address must not get a fresh allowance.
       const value = (i: number) => (name === 'forwarded' ? `for=${randomIp(i)}` : randomIp(i));
-      const { at } = await untilLimited(site, 3, (i) => ({ [name]: value(i) }));
-      if (!at) failures.push(name);
+      const replies = await untilLimited(site, 3, (i) => ({ [name]: value(i) }));
+      if (!forgedAddressHeld(name, replies)) failures.push(name);
     }
     assert(
       failures.length === 0,

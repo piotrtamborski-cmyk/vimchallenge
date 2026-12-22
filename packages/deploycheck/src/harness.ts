@@ -143,6 +143,17 @@ export const postForm = (site: Site, path: string, fields: Record<string, string
     body: new URLSearchParams(fields).toString(),
   });
 
+/**
+ * Whether a forged client-address header fails to give a fresh allowance, going by the replies to
+ * requests sent with it once the limit was used up. The app answers 429 when it did not take the
+ * header. Cloudflare refuses a request that brings its own `CF-Connecting-IP` with 403 before the
+ * app sees it, which is as good; from anything else a 403 says nothing about the limit.
+ */
+export function forgedAddressHeld(header: string, replies: readonly Pick<Reply, 'status' | 'headers'>[]): boolean {
+  if (replies.some((r) => r.status === 429)) return true;
+  return header === 'cf-connecting-ip' && replies.length > 0 && replies.every((r) => r.status === 403 && r.headers.has('cf-ray'));
+}
+
 /** The redirect target of a reply as a URL, resolved against the site. */
 export function location(site: Site, reply: Reply): URL {
   const to = reply.headers.get('location');

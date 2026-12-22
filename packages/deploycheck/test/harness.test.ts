@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { contentSecurityPolicy } from '../../../apps/web/lib/csp.ts';
-import { cookieProblems, directives, leaks, parseSetCookie, policyNonce, runChecks, scriptTags, Skip, Warn, check, assert, type Site } from '../src/harness.ts';
+import { cookieProblems, directives, forgedAddressHeld, leaks, parseSetCookie, policyNonce, runChecks, scriptTags, Skip, Warn, check, assert, type Site } from '../src/harness.ts';
 
 const site: Site = { url: new URL('http://127.0.0.1:1'), publicUrl: new URL('https://vimchallenge.com'), rateLimits: false, timeoutMs: 100 };
 
@@ -27,6 +27,29 @@ describe('cookies', () => {
     ]);
     // Over plain HTTP (a test server) Secure and the prefix cannot be had.
     expect(cookieProblems(parseSetCookie('vc_guest=x; Path=/; HttpOnly; SameSite=Lax'), { secure: false, httpOnly: true, hostPrefix: true })).toEqual([]);
+  });
+});
+
+describe('a forged client address', () => {
+  const reply = (status: number, headers: Record<string, string> = {}) => ({ status, headers: new Headers(headers) });
+  const cloudflare = { 'cf-ray': '8f00000000000000-WAW' };
+
+  it('held when the limit still answers', () => {
+    expect(forgedAddressHeld('x-forwarded-for', [reply(429)])).toBe(true);
+    expect(forgedAddressHeld('cf-connecting-ip', [reply(200), reply(429)])).toBe(true);
+  });
+
+  it('escaped when every run was judged', () => {
+    expect(forgedAddressHeld('x-forwarded-for', [reply(200), reply(200), reply(200)])).toBe(false);
+    expect(forgedAddressHeld('cf-connecting-ip', [reply(200, cloudflare), reply(200, cloudflare)])).toBe(false);
+  });
+
+  it('held when Cloudflare refuses its own header, and only then', () => {
+    expect(forgedAddressHeld('cf-connecting-ip', [reply(403, cloudflare), reply(403, cloudflare)])).toBe(true);
+    expect(forgedAddressHeld('cf-connecting-ip', [reply(403, cloudflare), reply(200, cloudflare)])).toBe(false);
+    expect(forgedAddressHeld('cf-connecting-ip', [reply(403)])).toBe(false);
+    expect(forgedAddressHeld('x-real-ip', [reply(403, cloudflare)])).toBe(false);
+    expect(forgedAddressHeld('cf-connecting-ip', [])).toBe(false);
   });
 });
 
