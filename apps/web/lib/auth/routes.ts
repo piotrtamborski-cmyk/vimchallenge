@@ -12,6 +12,7 @@ import { LANG_NAMES, localePath, requestLang, splitLang } from '../i18n/locales.
 import { messagesFor } from '../i18n/messages/index.ts';
 import { forbidden, sameOrigin } from '../origin.ts';
 import { clientKey, RateLimiter } from '../rate-limit.ts';
+import { EMAIL_LINKS_PER_DAY } from './config.ts';
 import { clearCookie, flowCookie, readCookie, sessionCookie, setCookie } from './cookies.ts';
 import { requestUser, type AuthContext } from './context.ts';
 
@@ -156,6 +157,13 @@ export async function requestEmailLink(request: Request, ctx: AuthContext): Prom
   const email = normalEmail(field(form, 'email'));
   if (!email) return fail('email-invalid');
   if (ctx.accounts.emailLinksWithin(email, HOUR) >= EMAIL_LINKS_PER_HOUR) return fail('email-limit');
+  // The limits above are per visitor and per address; this one keeps many of them together from using
+  // up the mail provider's day. The other sign-in methods still work, as the message says.
+  const perDay = ctx.config.emailLinksPerDay ?? EMAIL_LINKS_PER_DAY;
+  if (ctx.accounts.emailLinksToday() >= perDay) {
+    console.error(`sign-in email not sent: the site's limit of ${perDay} a day is reached (EMAIL_LINKS_PER_DAY)`);
+    return fail('email-failed');
+  }
 
   const token = ctx.accounts.createEmailLink(email, { linkTo: user?.id, returnTo });
   // In the language the player asked in, and leading back to it.

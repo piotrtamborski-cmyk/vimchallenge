@@ -472,6 +472,9 @@ export const pt: Messages = {
   },
   privacy: {
     title: 'Privacidade',
+    operatorTitle: 'Quem mantém este site',
+    operator:
+      '{operator} mantém este site e responde pelos dados descritos aqui (é o “controlador”, nos termos do GDPR). Para tirar dúvidas, ou para ver, corrigir ou excluir dados sobre você, escreva para {contact}. Você também pode reclamar à autoridade de proteção de dados do seu país.',
     guestTitle: 'Jogar sem conta',
     guest:
       'Nada fica guardado. Suas teclas são avaliadas no seu navegador; quando você resolve uma tarefa, o servidor as reproduz para confirmar a solução e depois as esquece. Para limitar com que frequência uma rede pode pedir verificações, o servidor web conta na memória, por alguns minutos, as requisições por endereço de rede; essa contagem nunca é gravada.',

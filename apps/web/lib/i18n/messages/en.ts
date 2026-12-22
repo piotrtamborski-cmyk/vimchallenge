@@ -473,6 +473,9 @@ export const en = {
   },
   privacy: {
     title: 'Privacy',
+    operatorTitle: 'Who runs this site',
+    operator:
+      '{operator} runs this site and is responsible for the data described here (the “controller” in the GDPR’s terms). For questions, or to see, correct or delete data about you, write to {contact}. You can also complain to the data protection authority where you live.',
     guestTitle: 'Playing without an account',
     guest:
       'Nothing is stored. Your keys are judged in your browser; when you solve a task, the server replays them to confirm the solve and then forgets them. To limit how often a network can ask for checks, the web server counts requests per network address in its memory for a few minutes; the count is never written down.',

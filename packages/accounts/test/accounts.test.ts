@@ -160,6 +160,16 @@ describe('email links', () => {
     expect(accounts.emailLinksWithin('ada@example.com', 3_600_000)).toBe(2);
     expect(accounts.emailLinksWithin('ada@example.com', 60_000)).toBe(1);
   });
+
+  it('are counted over a day for the whole site', () => {
+    const { accounts, clock } = setup();
+    accounts.createEmailLink('ada@example.com', { returnTo: '/' });
+    clock.advance(23 * 3_600_000);
+    accounts.useEmailLink(accounts.createEmailLink('bob@example.com', { returnTo: '/' }));
+    expect(accounts.emailLinksToday()).toBe(2);
+    clock.advance(3_600_000);
+    expect(accounts.emailLinksToday()).toBe(1);
+  });
 });
 
 describe('OAuth flows', () => {

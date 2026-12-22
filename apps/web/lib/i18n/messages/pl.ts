@@ -499,6 +499,9 @@ export const pl: Messages = {
   },
   privacy: {
     title: 'Prywatność',
+    operatorTitle: 'Kto prowadzi tę stronę',
+    operator:
+      'Stronę prowadzi {operator} i odpowiada za opisane tu dane (jako „administrator” w rozumieniu RODO). Jeśli masz pytania albo chcesz zobaczyć, poprawić lub usunąć swoje dane, napisz na adres {contact}. Możesz też złożyć skargę do organu ochrony danych w swoim kraju.',
     guestTitle: 'Gra bez konta',
     guest:
       'Nic nie jest zapisywane. Twoje klawisze ocenia przeglądarka; gdy rozwiążesz zadanie, serwer odtwarza je, żeby potwierdzić rozwiązanie, a potem o nich zapomina. Żeby ograniczyć, jak często jedna sieć może prosić o sprawdzenie, serwer WWW przez kilka minut liczy w pamięci żądania z każdego adresu sieciowego; ta liczba nigdy nie jest nigdzie zapisywana.',

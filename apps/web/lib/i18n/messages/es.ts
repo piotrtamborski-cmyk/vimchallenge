@@ -472,6 +472,9 @@ export const es: Messages = {
   },
   privacy: {
     title: 'Privacidad',
+    operatorTitle: 'Quién gestiona este sitio',
+    operator:
+      '{operator} gestiona este sitio y responde de los datos descritos aquí (es el «responsable del tratamiento» según el RGPD). Si tienes preguntas, o quieres ver, corregir o eliminar datos sobre ti, escribe a {contact}. También puedes reclamar ante la autoridad de protección de datos de tu país.',
     guestTitle: 'Jugar sin cuenta',
     guest:
       'No se guarda nada. Tus teclas se evalúan en tu navegador; cuando resuelves una tarea, el servidor las reproduce para confirmar la solución y luego las olvida. Para limitar con qué frecuencia una red puede pedir comprobaciones, el servidor web cuenta en su memoria, durante unos minutos, las peticiones por dirección de red; esa cuenta nunca se escribe en ningún sitio.',

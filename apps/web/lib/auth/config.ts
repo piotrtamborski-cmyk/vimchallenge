@@ -15,7 +15,14 @@ export interface AuthConfig {
   github?: ClientConfig;
   google?: ClientConfig;
   mailer?: Mailer;
+  /** Sign-in emails the site sends in a day, to all addresses together (default EMAIL_LINKS_PER_DAY). */
+  emailLinksPerDay?: number;
+  /** Who runs the site and where to write to them, shown on the privacy page when both are set. */
+  operator?: { name: string; contact: string };
 }
+
+/** Below the 100 emails a day of Resend's free plan, which other sites of the same account may share. */
+export const EMAIL_LINKS_PER_DAY = 60;
 
 const client = (id?: string, secret?: string): ClientConfig | undefined =>
   id && secret ? { clientId: id, clientSecret: secret } : undefined;
@@ -30,6 +37,15 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env, warn: (line:
     if (publicUrl.protocol === 'https:') warn('MAIL_TO_LOG is ignored: PUBLIC_URL is HTTPS, a public site; set up Resend instead');
     else mailer = logMailer();
   }
+  let emailLinksPerDay = EMAIL_LINKS_PER_DAY;
+  if (env.EMAIL_LINKS_PER_DAY) {
+    const n = Number(env.EMAIL_LINKS_PER_DAY);
+    if (Number.isInteger(n) && n > 0) emailLinksPerDay = n;
+    else warn(`EMAIL_LINKS_PER_DAY is not a positive whole number; the limit stays ${EMAIL_LINKS_PER_DAY}`);
+  }
+  const name = env.SITE_OPERATOR?.trim();
+  const contact = env.SITE_CONTACT?.trim();
+  if (!name !== !contact) warn('SITE_OPERATOR and SITE_CONTACT go together: the privacy page shows neither until both are set');
   return {
     publicUrl,
     secure: publicUrl.protocol === 'https:',
@@ -37,5 +53,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env, warn: (line:
     github: client(env.GITHUB_CLIENT_ID, env.GITHUB_CLIENT_SECRET),
     google: client(env.GOOGLE_CLIENT_ID, env.GOOGLE_CLIENT_SECRET),
     mailer,
+    emailLinksPerDay,
+    operator: name && contact ? { name, contact } : undefined,
   };
 }

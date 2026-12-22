@@ -475,6 +475,9 @@ export const it: Messages = {
   },
   privacy: {
     title: 'Privacy',
+    operatorTitle: 'Chi gestisce questo sito',
+    operator:
+      '{operator} gestisce questo sito e risponde dei dati descritti qui (è il «titolare del trattamento» ai sensi del GDPR). Per domande, o per vedere, correggere o eliminare i dati che ti riguardano, scrivi a {contact}. Puoi anche presentare un reclamo all’autorità per la protezione dei dati del tuo paese.',
     guestTitle: 'Giocare senza account',
     guest:
       'Non viene salvato nulla. I tuoi tasti vengono valutati nel tuo browser; quando risolvi una prova, il server li riesegue per confermare la soluzione e poi li dimentica. Per limitare quanto spesso una rete può chiedere verifiche, il server web conta in memoria per qualche minuto le richieste per indirizzo di rete; il conteggio non viene mai scritto da nessuna parte.',

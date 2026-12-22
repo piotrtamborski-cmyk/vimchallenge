@@ -82,6 +82,11 @@ export const functionalChecks = (): Check[] => [
     });
   }),
 
+  check(G, 'privacy page says who runs the site', async (site) => {
+    if (site.publicUrl.protocol !== 'https:') throw new Skip('not a public (HTTPS) site');
+    if (!(await page(site, '/privacy')).includes('href="mailto:')) throw new Warn('no contact on /privacy: set SITE_OPERATOR and SITE_CONTACT');
+  }),
+
   check(G, `every task page renders (${tasks.length})`, async (site) => {
     await every(tasks, async (t) => {
       const html = await page(site, `/tasks/${t.id}`);

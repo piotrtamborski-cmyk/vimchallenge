@@ -472,6 +472,9 @@ export const fr: Messages = {
   },
   privacy: {
     title: 'Confidentialité',
+    operatorTitle: 'Qui gère ce site',
+    operator:
+      '{operator} gère ce site et répond des données décrites ici (« responsable du traitement » au sens du RGPD). Pour toute question, ou pour consulter, corriger ou supprimer les données qui te concernent, écris à {contact}. Tu peux aussi déposer une réclamation auprès de l’autorité de protection des données de ton pays.',
     guestTitle: 'Jouer sans compte',
     guest:
       'Rien n’est enregistré. Tes touches sont évaluées dans ton navigateur ; quand tu réussis une tâche, le serveur les rejoue pour confirmer la réussite, puis les oublie. Pour limiter la fréquence des vérifications demandées par un même réseau, le serveur web compte les requêtes par adresse réseau dans sa mémoire pendant quelques minutes ; ce compte n’est jamais écrit nulle part.',

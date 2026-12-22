@@ -160,6 +160,15 @@ describe('sign-in with an email link', () => {
     expect(s.mails).toHaveLength(5);
   });
 
+  it('sends no more links in a day than the site may, whoever asks', async () => {
+    const s = site();
+    s.ctx.config.emailLinksPerDay = 3;
+    const ask = async (email: string) => s.where(await requestEmailLink(s.post('/api/auth/email', { email }), s.ctx));
+    for (const n of [1, 2, 3]) expect(await ask(`player${n}@example.com`)).toBe('/sign-in?sent=1');
+    expect(await ask('player4@example.com')).toBe('/sign-in?error=email-failed');
+    expect(s.mails).toHaveLength(3);
+  });
+
   it('accepts forms from this site only', async () => {
     const s = site();
     expect((await requestEmailLink(s.post('/api/auth/email', { email: 'ada@example.com' }, 'https://evil.example'), s.ctx)).status).toBe(403);

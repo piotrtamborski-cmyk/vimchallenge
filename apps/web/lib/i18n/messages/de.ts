@@ -472,6 +472,9 @@ export const de: Messages = {
   },
   privacy: {
     title: 'Datenschutz',
+    operatorTitle: 'Wer diese Seite betreibt',
+    operator:
+      '{operator} betreibt diese Seite und ist für die hier beschriebenen Daten verantwortlich („Verantwortlicher“ im Sinne der DSGVO). Wenn du Fragen hast oder Daten über dich einsehen, berichtigen oder löschen lassen möchtest, schreib an {contact}. Du kannst dich auch bei der Datenschutzbehörde an deinem Wohnort beschweren.',
     guestTitle: 'Spielen ohne Konto',
     guest:
       'Es wird nichts gespeichert. Deine Tasten werden in deinem Browser bewertet; wenn du eine Aufgabe löst, spielt der Server sie nach, um die Lösung zu bestätigen, und vergisst sie dann. Um zu begrenzen, wie oft ein Netzwerk Prüfungen anfordern kann, zählt der Webserver für ein paar Minuten die Anfragen pro Netzwerkadresse im Arbeitsspeicher; der Zähler wird nie aufgeschrieben.',

@@ -244,6 +244,11 @@ export class Accounts {
     return Number(this.db.prepare('SELECT count(*) AS n FROM email_links WHERE email = ? AND created_at > ?').get(email, this.now() - ms)!.n);
   }
 
+  /** Links sent to all addresses in the last day (older ones are deleted), for the site's daily limit. */
+  emailLinksToday(): number {
+    return Number(this.db.prepare('SELECT count(*) AS n FROM email_links WHERE created_at > ?').get(this.now() - DAY)!.n);
+  }
+
   /** What a link would do, without using it up (the page asks the player to confirm first). */
   peekEmailLink(token: string): { email: string; linkTo: string | null; returnTo: string } | undefined {
     const row = this.db
