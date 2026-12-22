@@ -114,6 +114,25 @@ describe.skipIf(!hasAge)('offsite.sh', () => {
     expect(readdirSync(config).sort()).toEqual(['20260915', '20261015', '20261120', '20261129'].map((d) => `config-${d}.tar.gz.age`));
   });
 
+  it('keeps nothing past 14 days unless told to, as the privacy page says', () => {
+    const { dir, run } = setup();
+    writeFileSync(join(dir, 'backups', 'vimchallenge-20261129T121700Z.db'), 'x');
+    const db = join(dir, 'target', 'db');
+    const config = join(dir, 'target', 'config');
+    mkdirSync(db);
+    mkdirSync(config);
+    for (const n of ['20261116T231700Z', '20261115T111700Z', '20261031T231700Z']) {
+      writeFileSync(join(db, `vimchallenge-${n}.db.age`), '');
+      writeFileSync(join(db, `vimchallenge-${n}.db.sha256`), '');
+    }
+    for (const d of ['20261116', '20261115', '20261031']) writeFileSync(join(config, `config-${d}.tar.gz.age`), '');
+
+    const result = run({ VC_NOW: at('2026-11-29T12:20:00Z') });
+    expect(result.status, result.stderr).toBe(0);
+    expect(readdirSync(db).filter((n) => n.endsWith('.age')).sort()).toEqual(['20261116T231700Z', '20261129T121700Z'].map((n) => `vimchallenge-${n}.db.age`));
+    expect(readdirSync(config).sort()).toEqual(['20261116', '20261129'].map((d) => `config-${d}.tar.gz.age`));
+  });
+
   it('works over ssh', () => {
     const { dir, run } = setup();
     writeFileSync(join(dir, 'backups', 'vimchallenge-20261129T121700Z.db'), 'over ssh');

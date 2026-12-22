@@ -71,6 +71,19 @@ It clones `main` into `~/releases/`, runs `npm ci` and `npm run build`, and poin
 That takes about half a minute and 700 MB of disk per release. If `next build` is killed for lack of
 memory, run it with `NODE_OPTIONS=--max-old-space-size=1024` in front of `bash`.
 
+**On a host shared with another site**, keep the build from taking the memory and processor that
+site needs. It passes in 1000 MB and is killed in 700 MB, so have about 1300 MB available
+(`free -m`). As root, with a limit and a low processor share:
+
+```bash
+systemd-run --wait --pipe --uid=vimchallenge --gid=vimchallenge -p MemoryMax=1100M -p CPUWeight=20 \
+  -E HOME=/home/vimchallenge -p WorkingDirectory=/home/vimchallenge \
+  bash -c 'git clone -q --depth 1 https://github.com/piotrtamborski-cmyk/vimchallenge.git /tmp/vc-bootstrap && bash /tmp/vc-bootstrap/deploy/release.sh'
+readlink /home/vimchallenge/current && rm -rf /tmp/vc-bootstrap
+```
+
+Later releases the same way, with `bash /home/vimchallenge/current/deploy/release.sh` as the command.
+
 ## 4. Services and sandbox
 
 ```bash
@@ -91,6 +104,17 @@ systemctl status vimchallenge-judge vimchallenge-web --no-pager
 judge logs `judge on http://127.0.0.1:3101 with 1 workers`, the web app `Ready in …`. The web app
 creates `/var/lib/vimchallenge/accounts.db` the first time it needs it.
 
+On a host shared with another site, also give the services a smaller share of the processor than the
+100 every service has by default. It counts only when the processor is busy: one check may take
+the judge 2 seconds, and on a single core a few visitors could otherwise slow the other site down.
+
+```bash
+printf '[Service]\nCPUWeight=50\n' > /etc/systemd/system/vimchallenge-web.service.d/cpu.conf
+printf '[Service]\nCPUWeight=25\n' > /etc/systemd/system/vimchallenge-judge.service.d/cpu.conf
+systemctl daemon-reload && systemctl restart vimchallenge-judge vimchallenge-web
+systemctl show vimchallenge-web vimchallenge-judge -p CPUWeight
+```
+
 If a service fails with `status=226/NAMESPACE`, the container does not allow mount namespaces. Remove
 that drop-in from both services and keep the rest of the sandbox:
 
@@ -104,7 +128,24 @@ the plain service.
 
 ## 5. Public hostname
 
-In the Cloudflare dashboard: **Zero Trust → Networks → Tunnels**, open the tunnel that already runs on
+**Start closed.** Before the name exists, add a rule under **Security → Security rules** (a custom
+WAF rule) for the zone that blocks everyone except your own address:
+
+```text
+not ip.src in {203.0.113.7}
+```
+
+Install, sign in and run the checks and the [load test](#load-test) behind it, then disable the rule
+to open the site. Keep it: enabling it again closes the site at once. While it is on, the second half
+of `check.sh` (through the public address) fails on the host, whose address is blocked too; run
+`run.ts --url https://vimchallenge.com` from the address you let in instead.
+
+**Zone settings.** Turn on *Always Use HTTPS* (off by default). Leave off *Rocket Loader*, *Email
+Address Obfuscation*, *Bot Fight Mode* and the automatic setup of *Web Analytics*: they put
+scripts into the pages or change them, which the Content Security Policy blocks or React trips over,
+Bot Fight Mode may also stop the checks, and the privacy page promises no analytics.
+
+**A tunnel set up in the dashboard:** **Zero Trust → Networks → Tunnels**, open the tunnel that already runs on
 this host, **Public Hostname → Add a public hostname**:
 
 | Field | Value |
@@ -114,7 +155,27 @@ this host, **Public Hostname → Add a public hostname**:
 | Type | `HTTP` |
 | URL | `127.0.0.1:3100` |
 
-Cloudflare creates the proxied DNS record for the name. The judge gets no hostname. For `www`, add a
+Cloudflare creates the proxied DNS record for the name.
+
+**A tunnel with a configuration file** (`/etc/cloudflared/config.yml`; the dashboard then cannot edit
+it): copy the file first, and add the name to `ingress` above the last rule, which catches the rest:
+
+```yaml
+  - hostname: vimchallenge.com
+    service: http://127.0.0.1:3100
+  - service: http_status:404
+```
+
+```bash
+cloudflared tunnel ingress validate && systemctl restart cloudflared
+```
+
+The restart interrupts every site of that tunnel for a few seconds. Then add the DNS record by hand:
+`CNAME`, name `@`, target `<tunnel id>.cfargotunnel.com` (the id is the `tunnel:` line of the file),
+proxied. `cloudflared tunnel route dns` works in the zone its certificate was made for, so with a
+tunnel made for another site the record could end up there.
+
+The judge gets no hostname. For `www`, add a
 proxied `CNAME www → vimchallenge.com` and a redirect rule to the apex, as for the other sites.
 
 The web unit sets `CLIENT_IP_HEADER=cf-connecting-ip`: behind the tunnel every request comes from
@@ -171,7 +232,12 @@ GOOGLE_CLIENT_ID=....apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=...
 RESEND_API_KEY=re_...
 MAIL_FROM=vimchallenge <sign-in@vimchallenge.com>
+SITE_OPERATOR=...
+SITE_CONTACT=support@vimchallenge.com
 ```
+
+`SITE_OPERATOR` (a person or a company) and `SITE_CONTACT` (an address that is read) say on the privacy
+page who is responsible for the data. Without both the page leaves the section out, and `check.sh` warns.
 
 ```bash
 systemctl restart vimchallenge-web
@@ -286,7 +352,7 @@ unit's `PUBLIC_URL` (the tunnel, or the network on a test server). It takes abou
 | Group | What it checks |
 |---|---|
 | Functional | `/api/health` (judge up, database answers, the commit of `~/current`); every page renders: the main pages, each task and its variants, each lesson and its first exercise, each leaderboard period; 404s; language redirects; static files cached for good; the judge passes, fails, refuses old versions and stops a run at its time limit; every text of every task passes on the judge (on the host only); the daily set is out and hides its tasks; two guests play a room round by round, over the event stream, to the end. |
-| Security | Headers on every page (CSP with a fresh nonce on every script, no `unsafe-eval`, `frame-ancestors 'none'`, `X-Frame-Options`, `nosniff`, HSTS on HTTPS) and on the API (JSON, `no-store`); no CORS; cookie flags (`HttpOnly`, `SameSite`, `Secure` and `__Host-` on HTTPS); every write refuses another Origin, `null`, none, and a look-alike; JSON endpoints refuse other content types; actions without an identity; outsiders in a room; names with markup; body limits (declared and chunked), malformed JSON, the judge's key cap; open redirects after sign-in; a forged Host; OAuth callbacks and email links with forged state; reflected text escaped; no stack traces, paths or secrets in errors; no files outside the app (`.env`, `.git`, the database, `..`); no source maps or development endpoints; methods; the judge port closed to the network; HTTP to HTTPS; the judge's rate limit, also with forged `X-Forwarded-For`, `CF-Connecting-IP` and the like (through the public address only). |
+| Security | Headers on every page (CSP with a fresh nonce on every script, no `unsafe-eval`, `frame-ancestors 'none'`, `X-Frame-Options`, `nosniff`, HSTS on HTTPS) and on the API (JSON, `no-store`); no CORS; cookie flags (`HttpOnly`, `SameSite`, `Secure` and `__Host-` on HTTPS); every write refuses another Origin, `null`, none, and a look-alike; JSON endpoints refuse other content types; actions without an identity; outsiders in a room; names with markup; body limits (declared and chunked), malformed JSON, the judge's key cap; open redirects after sign-in; a forged Host; OAuth callbacks and email links with forged state; reflected text escaped; no stack traces, paths or secrets in errors; no files outside the app (`.env`, `.git`, the database, `..`); no source maps or development endpoints; methods; the judge port closed to the network; HTTP to HTTPS; the judge's rate limit, also with forged `X-Forwarded-For`, `CF-Connecting-IP` and the like (through the public address only; Cloudflare refusing the last one itself counts). |
 
 Each check prints `PASS`, `FAIL`, `WARN` (worth a look, not a reason to roll back) or `SKIP` with the
 reason (HSTS over HTTP, the network checks on the host). The script exits with 1 when one failed,
@@ -403,9 +469,10 @@ config/config-<UTC day>.tar.gz.age      the configuration, with MANIFEST.txt (re
 ```
 
 Each file goes to `.incoming/` first and is moved into place only when its checksum matches there.
-Every copy stays for 48 hours, then the last copy of each day for 30 days and the last of each month
-for 12 months (`OFFSITE_KEEP_DAYS`, `OFFSITE_KEEP_MONTHS`). Pruning runs only after a verified
-upload. That is about 80 copies; a copy compresses poorly once encrypted, so plan for 80 times the
+Every copy stays for 48 hours, then the last copy of each day for 14 days, as on the host: the privacy
+page says that deleted data leaves the copies within two weeks. `OFFSITE_KEEP_DAYS` and
+`OFFSITE_KEEP_MONTHS` (the last copy of each month, none by default) keep them longer; change that text
+first. Pruning runs only after a verified upload. That is about 60 copies; a copy compresses poorly once encrypted, so plan for 60 times the
 database size.
 
 **The key pair.** Make it on your own computer, not on a server:
@@ -596,6 +663,8 @@ Environment=JUDGE_WORKERS=2
 | web | `JUDGE_RATE_BURST`, `JUDGE_RATE_PER_MINUTE` | `20`, `30` | Checks per visitor address on `/api/judge`. |
 | web | `ROOM_STREAMS_PER_CLIENT`, `ROOM_STREAMS_TOTAL` | `50`, `1000` | Room event streams open at once per visitor address and in all (each holds about 0.1 MB); a room takes 64. A page refused one asks for the room every 4 seconds instead. Raise the first for a school behind one address. |
 | web | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `RESEND_API_KEY`, `MAIL_FROM` | in `/etc/vimchallenge/web.env` | Sign-in methods (step 6). |
+| web | `EMAIL_LINKS_PER_DAY` | `60` | Sign-in emails in 24 hours, to all addresses together. Keep it under what the mail provider allows, less what other sites of the same account send; Resend's free plan allows 100 a day. Past it, email sign-in says to try later or use another method, and the journal says why. |
+| web | `SITE_OPERATOR`, `SITE_CONTACT` | in `/etc/vimchallenge/web.env` | Who runs the site and their email address, for the privacy page (step 6). |
 | web | `MAIL_TO_LOG` | unset | `1` on a test server without Resend: sign-in links go to the journal instead of an inbox. Ignored when `PUBLIC_URL` is `https`: whoever reads the log could sign in as anyone. |
 
 Run limits of the judge (keys, text size, time, worker heap) are part of its version and live in

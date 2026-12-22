@@ -10,9 +10,12 @@
 #   OFFSITE_SSH_KEY      private key for the ssh target (default /etc/vimchallenge/offsite-key)
 #   OFFSITE_SSH_PORT     default 22
 #   OFFSITE_RECIPIENTS   age public keys, one per line (default /etc/vimchallenge/offsite-recipients.txt)
-#   OFFSITE_KEEP_DAYS    the last copy of each day stays this many days (default 30)
-#   OFFSITE_KEEP_MONTHS  and the last copy of each of this many months (default 12)
+#   OFFSITE_KEEP_DAYS    the last copy of each day stays this many days (default 14)
+#   OFFSITE_KEEP_MONTHS  and the last copy of each of this many months (default 0)
 #   OFFSITE_MAX_AGE_HOURS  a newest local copy older than this fails the run (default 3)
+#
+# The defaults keep the promise of the site's privacy page: deleted data leaves the copies within two
+# weeks. Longer ones need another text there.
 #
 # The host holds only the public key: what is sent cannot be read there or on the target. The
 # private key stays off the servers (deploy/README.md, Off-host copies).
@@ -33,8 +36,8 @@ target=${OFFSITE_TARGET:-}
 key=${OFFSITE_SSH_KEY:-/etc/vimchallenge/offsite-key}
 port=${OFFSITE_SSH_PORT:-22}
 recipients=${OFFSITE_RECIPIENTS:-/etc/vimchallenge/offsite-recipients.txt}
-keep_days=${OFFSITE_KEEP_DAYS:-30}
-keep_months=${OFFSITE_KEEP_MONTHS:-12}
+keep_days=${OFFSITE_KEEP_DAYS:-14}
+keep_months=${OFFSITE_KEEP_MONTHS:-0}
 max_age_h=${OFFSITE_MAX_AGE_HOURS:-3}
 now=${VC_NOW:-$(date -u +%s)}
 # Paths that exist are packed; globs are fine. VC_CONFIG_PATHS (space-separated) replaces the list.
